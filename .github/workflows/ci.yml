@@ -82,7 +82,7 @@ jobs:
         run: bin/rails test
 
       - name: Run JavaScript tests
-        run: node --test test/javascript/
+        run: node --test test/javascript/*.mjs
 
   system-test:
     runs-on: ubuntu-latest

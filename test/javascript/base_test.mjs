@@ -1,4 +1,4 @@
-// Run with: node --test test/javascript/
+// Run with: node --test test/javascript/*.mjs
 // Plain Node test runner, no extra packages.
 import { test } from "node:test"
 import assert from "node:assert/strict"

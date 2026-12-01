@@ -27,7 +27,7 @@ The following timings were measured on the project owner's machine (8 cores): th
 4. **Do not run the full suite after every change.** Recommended order: add or update the test and confirm it fails; implement the change; run relevant nearby tests; run the full suite once before considering the task complete.
 5. **Do not run two Rails test suites simultaneously.** Tests run in parallel using `parallelize(workers: :number_of_processors)` and create databases `mind_at_play_test_0` through `mind_at_play_test_7`. Concurrent runs can interfere with each other.
 6. **Inspect concise output.** Full test output can be long. When a test fails, locate `Failure:` or `Error:` and inspect the relevant lines.
-7. Tests in `test/system` and JavaScript tests in `test/javascript/` are not included in `bin/rails test`. Run JavaScript tests separately with `node --test test/javascript/`.
+7. Tests in `test/system` and JavaScript tests in `test/javascript/` are not included in `bin/rails test`. Run JavaScript tests separately with `node --test test/javascript/*.mjs`.
 
 If a test fails and the task did not modify that test or its relevant behavior, stop and report the failure. Do not fix unrelated failures without approval.
 
