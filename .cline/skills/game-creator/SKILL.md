@@ -110,14 +110,15 @@ Games owns game-specific result structure, validation, scoring, and metric seman
 
 Follow docs/architecture/decisions/0001-analytics-data-contract.md:
 
-- point is one scalar measurement for a session.
-- series is an ordered set of measurements within one session; each sample has an x-coordinate and value, with optional phase metadata.
-- A game may have both shapes. These are data contracts, not chart types.
+- **points** is the collection of session-level scalar metrics; each individual entry is a **point** with a metric identifier, value, and unit.
+- **series** represents a metric as an ordered progression within one session. Each series has a metric identifier and unit.
+- **measurements** are the entries within a series. Each measurement has an x-coordinate and value, with optional phase metadata.
+- A game may provide both points and series for the same session. They are two representations of metrics, not separate metric categories.
+- Do not use **samples** as the contract term for series entries.
 - Do not claim that different games' metrics are comparable.
-- Do not introduce chart configuration or presentation logic into a game strategy.
+- These are data contracts, not chart types. Do not introduce chart configuration or presentation logic into a game strategy.
 
 The ADR defines the accepted boundary; inspect the current implementation before assuming a complete analytics provider API already exists. Add only the integration required by the task and current code. Do not invent a new universal analytics abstraction.
-
 ## 8. Tests and verification
 
 Add tests that reflect the game's rules, not just that the page renders.
