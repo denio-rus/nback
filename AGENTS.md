@@ -7,6 +7,8 @@ Technical documentation and implementation plans should be written in English. C
 Current implementation plan: `docs/superpowers/plans/2026-11-22-mind-at-play-mvp.md`.
 Work log: `docs/superpowers/plans/work_log.md`.
 
+When creating or extending a game, follow the project skill at `.cline/skills/game-creator/SKILL.md`. Use the existing Rails game generator and strategy contract; do not invent a parallel workflow.
+
 ## Test execution
 
 The following timings were measured on the project owner's machine (8 cores): the full `bin/rails test` suite takes about 27 seconds, `bin/rubocop` about 8 seconds, and a single test file about 15–20 seconds. A single tool invocation may time out after 30 seconds. An interrupted command does not provide a reliable result; do not assume it completed.
