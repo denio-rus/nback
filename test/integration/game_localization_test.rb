@@ -59,7 +59,9 @@ class GameLocalizationTest < ActionDispatch::IntegrationTest
       assert_no_match(/\p{Cyrillic}/, partial.gsub(/<%#.*?%>/m, ""), "partial has Cyrillic text")
       assert_no_match(/\p{Cyrillic}/, js.gsub(%r{//.*$}, ""), "controller has Cyrillic text")
       assert_no_match(%r{/games/\$\{}, js, "controller builds the submit path by hand")
-      assert_no_match(/fetch\(/, js, "controller should use submitResult from base.js")
+      assert_match(/submitResult\(this\.submitUrlValue/, js, "controller should use submitResult from base.js")
+      assert_match(/fetch\(this\.nextForeperiodUrlValue/, js, "controller should request one server-generated foreperiod")
+      assert_equal 1, js.scan(/\bfetch\(/).size, "controller should only fetch the next foreperiod"
       assert_no_match(/setTimeout\(/, js, "controller should use timers from base.js")
       assert_no_match(/gameIdValue|gameSessionIdValue/, js)
     end
