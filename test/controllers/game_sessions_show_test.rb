@@ -28,10 +28,13 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
   test "owner sees session" do
     sign_in_as(@user)
-    get game_session_path(finished_session(trials: (1..10).map { |i| trial(200 + i * 10) }))
+    get game_session_path(finished_session(
+      trials: (1..10).map { |i| trial(200 + i * 10) },
+      metric: 255.0, metric_secondary: 0.0
+    ))
 
     assert_response :success
-    assert_equal "255 ms (missed: 0)", metric_text
+    assert_equal "255 ms (misses: 0)", metric_text
     assert_select "h1", text: @game.title
   end
 
