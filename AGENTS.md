@@ -50,7 +50,7 @@ If a test fails and the task did not modify that test or its relevant behavior, 
 
 ## Development workflow
 
-- Before starting a planned task, read its description and relevant acceptance criteria in the implementation plan.
+- Before starting a task, read its issue or task description and the acceptance criteria relevant to that task.
 - Follow TDD where applicable: write or update a failing test first, then implement the change.
 - Work through plan stages one at a time. Ask the project owner before starting a new stage when the plan requires stage-by-stage approval.
 - Read only the documentation, source files, and tests relevant to the current task. Follow links from `AGENTS.md` as needed rather than loading all project documentation by default.
