@@ -37,6 +37,11 @@ class UserTest < ActiveSupport::TestCase
     assert_not_includes User.column_names, "email_address"
   end
 
+  test "demographic data is not part of the user record" do
+    assert_not_includes User.column_names, "gender"
+    assert_not_includes User.column_names, "age_decade"
+  end
+
   test "setting email sets the digest" do
     user = User.new(email: "x@example.com")
 
@@ -90,18 +95,6 @@ class UserTest < ActiveSupport::TestCase
 
   test "email digest must be unique" do
     assert_not build_user(email: "one@example.com").valid?
-  end
-
-  test "gender is one of the list or empty" do
-    %w[female male other].each { |gender| assert build_user(gender: gender).valid?, gender }
-    assert build_user(gender: nil).valid?
-    assert_not build_user(gender: "robot").valid?
-  end
-
-  test "age decade is 10 to 90 in steps of ten or empty" do
-    (10..90).step(10) { |age| assert build_user(age_decade: age).valid?, age }
-    assert build_user(age_decade: nil).valid?
-    [ 0, 15, 100, -10 ].each { |age| assert_not build_user(age_decade: age).valid?, age }
   end
 
   test "confirmed? follows confirmed_at" do

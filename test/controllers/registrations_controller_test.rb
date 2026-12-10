@@ -15,8 +15,10 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[name=?]", "user[email_confirmation]"
     assert_select "input[name=?][type=password]", "user[password]"
     assert_select "input[name=?][type=password]", "user[password_confirmation]"
-    assert_select "select[name=?] option[value='']", "user[gender]"
-    assert_select "select[name=?] option[value='']", "user[age_decade]"
+    assert_select "input[name=?]", "user[gender]", count: 0
+    assert_select "input[name=?]", "user[age_decade]", count: 0
+    assert_select "select[name=?]", "user[gender]", count: 0
+    assert_select "select[name=?]", "user[age_decade]", count: 0
     assert_select "body", /real name/i
   end
 
@@ -58,6 +60,14 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     row = User.connection.select_one("SELECT * FROM users WHERE lower(nickname) = 'newbie'")
     assert_not_includes row.values.map(&:to_s).join(" ").downcase, "typed.address"
     assert_equal User.email_digest_for("typed.address@example.com"), row["email_digest"]
+  end
+
+  test "demographic params are ignored and never persisted" do
+    post registrations_path, params: valid_params(gender: "female", age_decade: "30")
+
+    user = User.find_by!(nickname: "newbie")
+    assert_not_includes user.attributes.keys, "gender"
+    assert_not_includes user.attributes.keys, "age_decade"
   end
 
   test "deliver_now used: no job is queued with the address" do
@@ -142,16 +152,6 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
       post registrations_path, params: valid_params(nickname: "ONE")
     end
     assert_response :unprocessable_entity
-  end
-
-  test "gender and age are saved when given and optional otherwise" do
-    post registrations_path, params: valid_params(gender: "female", age_decade: "30")
-    assert_equal [ "female", 30 ], User.find_by!(nickname: "newbie").then { |u| [ u.gender, u.age_decade ] }
-
-    post registrations_path, params: valid_params(nickname: "second", email: "second@example.com", email_confirmation: "second@example.com", gender: "", age_decade: "")
-    second = User.find_by!(nickname: "second")
-    assert_nil second.gender
-    assert_nil second.age_decade
   end
 
   test "role, confirmation and activity cannot be set by the form" do

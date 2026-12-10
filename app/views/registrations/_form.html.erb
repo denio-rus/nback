@@ -38,8 +38,6 @@
     <%= form.password_field :password_confirmation, maxlength: 72, autocomplete: "new-password", class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-line focus:outline-accent": user.errors[:password_confirmation].none?, "border-danger focus:outline-danger": user.errors[:password_confirmation].any?}] %>
   </div>
 
-  <%= render "users/optional_fields", form: form, user: user %>
-
   <div class="inline">
     <%= form.submit t(".submit"), class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-accent hover:opacity-90 text-accent-ink inline-block font-medium cursor-pointer" %>
   </div>

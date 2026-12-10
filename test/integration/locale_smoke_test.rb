@@ -35,7 +35,6 @@ class LocaleSmokeTest < ActionDispatch::IntegrationTest
   def signed_in_paths(locale)
     [
       user_path(users(:one), locale: locale),
-      edit_user_path(users(:one), locale: locale),
       new_game_game_session_path(@game, locale: locale),
       game_session_path(finished_session, locale: locale),
       insights_path(locale: locale),

@@ -16,7 +16,7 @@ Rails.application.routes.draw do
     resources :email_confirmations, only: :show, param: :token
     resources :passwords, param: :token
 
-    resources :users, only: [ :show, :edit, :update, :destroy ]
+    resources :users, only: [ :show, :destroy ]
 
     namespace :admin do
       # No new/create: an account needs an email that only its owner can confirm.

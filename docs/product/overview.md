@@ -121,7 +121,7 @@ The product should collect only the data required by the features a user chooses
 In particular:
 - sign-in uses a nickname rather than a publicly displayed real name;
 - an email address is needed for registration confirmation and account recovery; the database stores its HMAC digest rather than the original address;
-- gender and age decade are optional;
+- sex and age are not collected;
 - account deletion should remove the personal sessions and check-ins associated with that account.
 
 Data processing, retention periods, backups, and legal grounds must be reviewed separately in technical and legal documentation. Do not promise users privacy properties that have not been verified in the implementation.
