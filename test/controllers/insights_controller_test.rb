@@ -66,7 +66,7 @@ class InsightsControllerTest < ActionDispatch::IntegrationTest
     play(312, secondary: 4)
     get insight_path(@game)
 
-    assert_select "[data-chart=dates] a[data-point] title", text: /312 ms \(missed: 4\)/
+    assert_select "[data-chart=dates] a[data-point] title", text: /312 ms \(misses: 4\)/
   end
 
   test "show hides median under 5 points" do
