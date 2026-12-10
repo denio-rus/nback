@@ -5,17 +5,6 @@ class UsersController < ApplicationController
   def show
   end
 
-  def edit
-  end
-
-  def update
-    if @user.update(user_params)
-      redirect_to user_path(@user), notice: t(".success"), status: :see_other
-    else
-      render :edit, status: :unprocessable_content
-    end
-  end
-
   # Deleting needs the password again: a stolen session must not be enough.
   def destroy
     if @user.authenticate(params[:password].to_s)
@@ -32,10 +21,5 @@ class UsersController < ApplicationController
     def set_user
       @user = Current.user
       raise ActiveRecord::RecordNotFound unless @user && params[:id].to_s == @user.id.to_s
-    end
-
-    # Nickname and email cannot be changed here.
-    def user_params
-      params.expect(user: [ :gender, :age_decade ])
     end
 end

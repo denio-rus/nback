@@ -1,7 +1,5 @@
 class User < ApplicationRecord
   NICKNAME_FORMAT = /\A[A-Za-z0-9_.\-]{3,20}\z/
-  GENDERS = %w[female male other].freeze
-  AGE_DECADES = (10..90).step(10).to_a.freeze
 
   rolify
   has_secure_password
@@ -17,9 +15,6 @@ class User < ApplicationRecord
     password_salt&.last(10)
   end
 
-  # The form sends an empty string for "prefer not to say".
-  normalizes :gender, with: ->(value) { value.presence }
-
   validates :nickname, format: { with: NICKNAME_FORMAT }
   validates :nickname, uniqueness: { case_sensitive: false }
   validates :email_digest, presence: true, uniqueness: true
@@ -27,8 +22,6 @@ class User < ApplicationRecord
   # Typed twice at sign up; the second copy is only compared, never stored.
   validates :email, confirmation: { case_sensitive: false }
   validates :email_confirmation, presence: true, on: :registration
-  validates :gender, inclusion: { in: GENDERS }, allow_nil: true
-  validates :age_decade, inclusion: { in: AGE_DECADES }, allow_nil: true
 
   class << self
     def email_digest_for(email)
