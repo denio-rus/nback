@@ -2,7 +2,7 @@
 
 Простой сайт самонаблюдения на Ruby on Rails: короткие когнитивные тесты, необязательная отметка состояния перед ними и описательные графики «я против меня». Без оценок, норм и сравнения с другими. Результаты не медицинские и не научные.
 
-Дизайн: `docs/superpowers/specs/2026-11-22-self-observation-mvp-design.md`. План разработки: `docs/superpowers/plans/2026-11-22-mind-at-play-mvp.md`.
+Описание продукта: [docs/product/overview.md](docs/product/overview.md). План оставшейся работы до MVP: [docs/roadmap/mvp.md](docs/roadmap/mvp.md).
 
 ## Требования
 
@@ -26,7 +26,7 @@
 bin/rails db:create db:schema:load
 bin/rails test
 bin/rubocop
-node --test test/javascript/
+node --test test/javascript/*.mjs
 ```
 
 Последняя команда проверяет общий клиентский каркас игр `app/javascript/controllers/games/base.js`. Нужен Node.js 18 или новее, дополнительные пакеты не требуются.
