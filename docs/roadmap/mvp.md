@@ -8,9 +8,7 @@ It is a high-level coordination document, not an implementation plan. Do not exe
 
 ## Current baseline
 
-The original MVP implementation plan is `docs/superpowers/plans/2026-11-22-mind-at-play-mvp.md`. Its work log is `docs/superpowers/plans/work_log.md`.
-
-The work log records implementation of the main application foundation, games, Check-in, Insights, account flows, feedback, About, articles, and administration. Treat this as historical evidence, not proof that every item is still correct or complete. Verify the current code and tests before relying on it.
+Historical implementation records are archived under `docs/archive/`. They are not part of the active development workflow and should be consulted only when a specific historical detail is needed.
 
 The following accepted architecture decisions govern remaining work:
 
@@ -29,10 +27,9 @@ The following game work items are currently tracked separately:
 
 ### Phase 0. Reconcile the existing implementation with the current decisions
 
-Inspect the current repository, the original implementation plan, its work log, the accepted ADRs, and open GitHub issues.
+Inspect the current repository, the accepted ADRs, and open GitHub issues.
 
-- Identify which original plan items are already implemented, incomplete, obsolete, or superseded by later decisions.
-- Identify any conflicts between the original plan and ADRs 0001–0003.
+- Identify concrete gaps between the current implementation and ADRs 0001–0003.
 - Do not redo completed work.
 - Do not rewrite the original plan or work log merely to make them match this roadmap.
 - Record only concrete remaining gaps that affect the MVP.
