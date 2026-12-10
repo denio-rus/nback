@@ -25,7 +25,12 @@ Then inspect the closest existing implementation. Choose examples by mechanics, 
 - config/locales/games/<example>.en.yml and .ru.yml — translations.
 - test/models/games/<example>_strategy_test.rb, test/system/<example>_game_test.rb, and relevant JavaScript tests.
 
-Also read AGENTS.md and docs/architecture/decisions/0001-analytics-data-contract.md. Inspect current call sites before relying on any API described in documentation.
+Start with AGENTS.md and follow the relevant links in the development workflow. Read the applicable architecture decisions, especially:
+
+- docs/architecture/decisions/0001-analytics-data-contract.md — normalized server results consumed by Insights.
+- docs/architecture/decisions/0003-game-submission-contract.md — the common browser submission envelope and game-specific payload boundary.
+
+Inspect current call sites before relying on any API described in documentation.
 
 Do not read every game implementation by default. Inspect one close example and another only when it clarifies a different pattern.
 
@@ -36,9 +41,11 @@ Before running the generator, make sure the requirements define:
 - What the player sees and does; the core gameplay loop.
 - Stimuli, answer options, timing, trial/round/phase structure, and completion conditions.
 - Correct-answer rules, misses, invalid actions, and any adaptive/difficulty rules.
-- What is generated at session creation and what the browser receives.
-- What the browser reports for each trial.
-- Which values the server can independently verify or recompute.
+- What is generated at session creation and stored in the session setup.
+- What the browser receives from that setup and what it must keep client-side.
+- What the browser reports for each trial in the game's own submission payload.
+- Which submitted values the server can independently verify or recompute.
+- How the game-specific payload fits the common `session_id` + `submission` envelope.
 - Primary and optional secondary metrics, their units, and how they are calculated.
 - Whether within-session progression or phases are meaningful.
 - User-facing title, short description, and instructions.
@@ -78,7 +85,7 @@ Required metadata and hooks are defined by Games::BaseStrategy. At minimum, prov
 
 Use optional hooks such as phases, switch_cost_phases, trial_outcome, and article_slug only when the game needs them. Preserve the shared result handling in BaseStrategy#handle_result; do not override it to bypass the common whitelist, trial limit, validation, or score merge.
 
-The browser payload should contain only information the client must report (for example, an answer and reaction time). The server owns the authoritative interpretation. Record one trial per presented stimulus when omissions matter; represent a miss explicitly and consistently.
+The browser sends the common submission envelope (`session_id` plus `submission`); the contents of `submission` remain specific to the game. Keep that payload limited to information the server needs to validate the play-through and calculate results (for example, answers and reaction times). The server validates it against the persisted session setup and owns the authoritative interpretation. Do not send client-calculated aggregate metrics as authoritative data. Record one trial per presented stimulus when omissions matter; represent a miss explicitly and consistently.
 
 Keep game-specific rules and metric meaning in the game's strategy. Do not add game-specific branching to BaseStrategy, the registry, or Insights just to accommodate one game.
 
@@ -91,7 +98,7 @@ Complete the generated partial and Stimulus controller.
 - Use controllers/games/base helpers where applicable: t, createTimers, and submitResult.
 - Initialize controller state in connect(); clean up timers and global event listeners in disconnect().
 - Keep the client responsible for presentation and input capture, not authoritative scoring.
-- Submit the result using the shared submitResult helper and handle failed/duplicate/network submissions deliberately. Do not show completion as successfully saved before the response confirms it.
+- Submit the common envelope using the shared submitResult helper and handle failed, duplicate, and network submissions deliberately. Keep the game-specific payload aligned with the strategy's permitted input and validation rules. Do not show completion as successfully saved before the response confirms it.
 - Use existing theme token classes for colors and existing UI conventions. Avoid introducing dependencies or a new client-side framework.
 
 The controller is auto-loaded through Stimulus. Do not add a manual registration entry unless the current loading configuration has changed.
@@ -108,7 +115,12 @@ The controller is auto-loaded through Stimulus. Do not add a manual registration
 
 Games owns game-specific result structure, validation, scoring, and metric semantics. Insights must not inspect a game's raw result payload or learn game-specific rules.
 
-Follow docs/architecture/decisions/0001-analytics-data-contract.md:
+Follow both contracts, which describe different boundaries:
+
+- docs/architecture/decisions/0003-game-submission-contract.md defines Browser → Server: a common session envelope containing a game-specific submission payload. Do not force different games into one universal payload schema.
+- docs/architecture/decisions/0001-analytics-data-contract.md defines Server → Insights: normalized `points` and `series`.
+
+For the normalized analytics contract:
 
 - **points** is the collection of session-level scalar metrics; each individual entry is a **point** with a metric identifier, value, and unit.
 - **series** represents a metric as an ordered progression within one session. Each series has a metric identifier and unit.
@@ -118,19 +130,21 @@ Follow docs/architecture/decisions/0001-analytics-data-contract.md:
 - Do not claim that different games' metrics are comparable.
 - These are data contracts, not chart types. Do not introduce chart configuration or presentation logic into a game strategy.
 
-The ADR defines the accepted boundary; inspect the current implementation before assuming a complete analytics provider API already exists. Add only the integration required by the task and current code. Do not invent a new universal analytics abstraction.
+These ADRs define accepted boundaries; inspect the current implementation before assuming a complete submission or analytics provider API already exists. Add only the integration required by the task and current code. Do not invent a new universal payload schema or analytics abstraction.
 ## 8. Tests and verification
 
 Add tests that reflect the game's rules, not just that the page renders.
 
 1. Strategy unit tests in test/models/games/<system_name>_strategy_test.rb:
-   - valid sample payload;
+   - valid sample payload and common submission envelope;
    - correct and incorrect answers, including misses;
-   - invalid types/ranges/counts/order;
-   - tampered stimulus/phase/setup mismatches;
+   - invalid types/ranges/counts/order and disallowed payload keys;
+   - tampered stimulus/phase/setup mismatches and envelope/session mismatches;
    - server-recomputed scores and metrics;
    - relevant phase/trial outcome behavior.
-2. Shared contract: test/models/games/strategy_contract_test.rb automatically exercises every registered strategy. Ensure the sample payload produces valid setup/result and numeric primary metric (and secondary metric when declared).
+2. Submission and shared contracts:
+   - test the HTTP submission envelope and session ownership/association at the request boundary;
+   - test/models/games/strategy_contract_test.rb automatically exercises every registered strategy. Ensure the sample game-specific payload produces a valid result for its setup and a numeric primary metric (and secondary metric when declared).
 3. System test in test/system/<system_name>_game_test.rb:
    - game can be opened and started;
    - English and Russian UI;
@@ -146,7 +160,8 @@ Run focused tests first, then the relevant Rails tests, system test, JavaScript 
 Before declaring the game complete, verify:
 
 - [ ] The generator was used and all generated TODOs were resolved.
-- [ ] Strategy metadata, setup, whitelist, validation, scoring, and metrics are implemented.
+- [ ] Strategy metadata, setup, game-specific submission payload whitelist, validation, scoring, and metrics are implemented.
+- [ ] Browser submission uses the common session envelope; server validation and result calculation remain authoritative.
 - [ ] Client/server responsibilities are respected; server scoring is authoritative.
 - [ ] Partial, Stimulus controller, route value, and cleanup work together.
 - [ ] English and Russian translations are present and aligned.
