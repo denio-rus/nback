@@ -60,8 +60,12 @@ class GameLocalizationTest < ActionDispatch::IntegrationTest
       assert_no_match(/\p{Cyrillic}/, js.gsub(%r{//.*$}, ""), "controller has Cyrillic text")
       assert_no_match(%r{/games/\$\{}, js, "controller builds the submit path by hand")
       assert_match(/submitResult\(this\.submitUrlValue/, js, "controller should use submitResult from base.js")
-      assert_match(/fetch\(this\.nextForeperiodUrlValue/, js, "controller should request one server-generated foreperiod")
-      assert_equal 1, js.scan(/\bfetch\(/).size, "controller should only fetch the next foreperiod"
+      if system_name == "reaction_time"
+        assert_match(/fetch\(this\.nextForeperiodUrlValue/, js, "controller should request the next server-generated foreperiod")
+        assert_equal 1, js.scan(/\bfetch\(/).size, "controller should only fetch the next foreperiod")
+      else
+        assert_no_match(/nextForeperiodUrlValue/, js, "only Reaction Time uses server-generated foreperiods")
+      end
       assert_no_match(/setTimeout\(/, js, "controller should use timers from base.js")
       assert_no_match(/gameIdValue|gameSessionIdValue/, js)
     end
