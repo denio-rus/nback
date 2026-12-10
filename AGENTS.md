@@ -9,8 +9,6 @@ Historical planning documents are kept in `docs/archive/`. Do not read them by d
 
 The roadmap describes the remaining path to MVP. Always verify the current repository state rather than treating historical records as outstanding work.
 
-When creating or extending a game, follow the project skill at `.cline/skills/game-creator/SKILL.md`. Use the existing Rails game generator and strategy contract; do not invent a parallel workflow.
-
 ## Testing
 
 Follow `docs/development/test-strategy.md` for testing principles, TDD, test selection, and verification commands.
@@ -23,6 +21,4 @@ Never create a commit without explicit authorization from the project owner.
 
 ## Development workflow
 
-- Before starting a task, read its issue or task description and the acceptance criteria relevant to that task.
-- Work through plan stages one at a time. Ask the project owner before starting a new stage when the plan requires stage-by-stage approval.
-- Read only the documentation, source files, and tests relevant to the current task. Follow links from `AGENTS.md` as needed rather than loading all project documentation by default.
+Follow `docs/development/development-workflow.md` for task investigation, planning, implementation, and project-specific workflows.
