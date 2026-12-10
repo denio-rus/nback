@@ -4,8 +4,11 @@ Project: `mind_at_play`, Rails 8.1, Ruby 3.4.4, PostgreSQL.
 
 Technical documentation and implementation plans should be written in English. Code comments should also be in English. Keep user-facing UI localized. Conversations with the project owner may be in Russian.
 
-Current implementation plan: `docs/superpowers/plans/2026-11-22-mind-at-play-mvp.md`.
-Work log: `docs/superpowers/plans/work_log.md`.
+MVP roadmap: `docs/roadmap/mvp.md`.
+Original detailed implementation plan: `docs/superpowers/plans/2026-11-22-mind-at-play-mvp.md`.
+Work log for the original implementation: `docs/superpowers/plans/work_log.md`.
+
+The roadmap describes the remaining path to MVP. The original implementation plan and work log describe the initial build; inspect the current repository before treating any historical task as still outstanding.
 
 When creating or extending a game, follow the project skill at `.cline/skills/game-creator/SKILL.md`. Use the existing Rails game generator and strategy contract; do not invent a parallel workflow.
 
@@ -26,6 +29,7 @@ The following timings were measured on the project owner's machine (8 cores): th
    - File: `timeout 28 bin/rails test test/controllers/admin/feedback_messages_controller_test.rb`
    - Individual test: append `:<line>`, for example `test/models/user_test.rb:42`.
    Use `tail -15` or `grep -E 'runs|Failure|Error'` to inspect concise output.
+
 4. **Do not run the full suite after every change.** Recommended order: add or update the test and confirm it fails; implement the change; run relevant nearby tests; run the full suite once before considering the task complete.
 5. **Do not run two Rails test suites simultaneously.** Tests run in parallel using `parallelize(workers: :number_of_processors)` and create databases `mind_at_play_test_0` through `mind_at_play_test_7`. Concurrent runs can interfere with each other.
 6. **Inspect concise output.** Full test output can be long. When a test fails, locate `Failure:` or `Error:` and inspect the relevant lines.
