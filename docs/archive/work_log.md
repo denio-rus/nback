@@ -1,3 +1,5 @@
+> Historical work log for the initial MVP implementation. Not an active development checklist.
+
 # Журнал работы
 
 Формат: время коммита и одно предложение. Запись добавляется, когда коммит готов, и попадает в следующий коммит.
