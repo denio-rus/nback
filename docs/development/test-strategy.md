@@ -142,7 +142,7 @@ Do not assume a model-level validation or a Ruby check is sufficient under concu
 Run JavaScript unit tests with:
 
 ```sh
-node --test test/javascript/
+node --test test/javascript/*.mjs
 ```
 
 Use Node tests for browser-independent helpers and logic, including:
@@ -289,7 +289,7 @@ bin/rails test test/models/games/base_strategy_test.rb
 bin/rails test test/models/games/base_strategy_test.rb:42
 
 # JavaScript tests
-node --test test/javascript/
+node --test test/javascript/*.mjs
 
 # Browser system tests
 bin/rails test:system
@@ -307,13 +307,15 @@ bin/importmap audit
 
 The current CI runs Rails tests, JavaScript tests, system tests, RuboCop, Brakeman, bundler-audit, and Importmap audit in separate jobs. Keep local verification aligned with CI.
 
-The local `AGENTS.md` contains machine-specific timing and background-run guidance for the current development environment. Follow it when running long commands locally, but do not copy machine-specific paths or timeout assumptions into this general test strategy.
+Local command execution limits vary by environment. Adapt how long-running commands are run to the available tools; do not assume machine-specific paths, timing, or timeout limits.
 
 Do not run two full Rails test suites against the same local test databases simultaneously. The suite uses parallel workers and creates worker-specific test databases.
 
 ## 12. Flaky Tests and Failure Diagnosis
 
 A flaky test is a defect in the test, the application, or an uncontrolled dependency until understood. Do not permanently skip, quarantine, or add broad retries to hide it.
+
+If a test fails and the task did not modify that test or its relevant behavior, report the failure without fixing unrelated issues unless the project owner approves.
 
 When a test is intermittent:
 1. record the exact command, environment, and failure;
@@ -346,6 +348,6 @@ Not every change requires every test group. Select the checks based on the compo
 
 Update this document when the test stack, CI commands, test boundaries, or reliability guarantees change.
 
-Keep machine-specific instructions in `AGENTS.md`; keep component responsibilities in `docs/architecture/components.md`; keep product behavior and user-facing requirements in `docs/product/overview.md`.
+Keep component responsibilities in `docs/architecture/components.md`; keep product behavior and user-facing requirements in `docs/product/overview.md`.
 
 When documenting a reliability guarantee, verify that it is enforced by code and covered by tests. A requirement in this document is not proof that the implementation already satisfies it.

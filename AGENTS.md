@@ -11,30 +11,9 @@ The roadmap describes the remaining path to MVP. Always verify the current repos
 
 When creating or extending a game, follow the project skill at `.cline/skills/game-creator/SKILL.md`. Use the existing Rails game generator and strategy contract; do not invent a parallel workflow.
 
-## Test execution
+## Testing
 
-The following timings were measured on the project owner's machine (8 cores): the full `bin/rails test` suite takes about 27 seconds, `bin/rubocop` about 8 seconds, and a single test file about 15–20 seconds. A single tool invocation may time out after 30 seconds. An interrupted command does not provide a reliable result; do not assume it completed.
-
-1. **Run the full test suite in the background and write its output to a log.** Do not run `bin/rails test` directly in a single invocation when it may approach the timeout.
-
-   ```sh
-   cd /home/denio/my_prj/self_test/nback && (bin/rails test > /tmp/nback_test.log 2>&1; echo done >> /tmp/nback_test.log) &
-   ```
-
-   Then read the log in a separate invocation, for example: `sleep 25; tail -15 /tmp/nback_test.log`. The run is complete when the last line is `done`. The summary should report `N runs, N assertions, 0 failures, 0 errors`. If `done` is not present, read the log again; do not start another test run.
-
-2. **Run RuboCop** on changed paths where practical, for example: `bin/rubocop app config test`. It can also run alongside the test suite in the background, with both outputs written to logs.
-3. **Run an individual test file or test directly** when appropriate, using a timeout below the tool limit:
-   - File: `timeout 28 bin/rails test test/controllers/admin/feedback_messages_controller_test.rb`
-   - Individual test: append `:<line>`, for example `test/models/user_test.rb:42`.
-   Use `tail -15` or `grep -E 'runs|Failure|Error'` to inspect concise output.
-
-4. **Do not run the full suite after every change.** Recommended order: add or update the test and confirm it fails; implement the change; run relevant nearby tests; run the full suite once before considering the task complete.
-5. **Do not run two Rails test suites simultaneously.** Tests run in parallel using `parallelize(workers: :number_of_processors)` and create databases `mind_at_play_test_0` through `mind_at_play_test_7`. Concurrent runs can interfere with each other.
-6. **Inspect concise output.** Full test output can be long. When a test fails, locate `Failure:` or `Error:` and inspect the relevant lines.
-7. Tests in `test/system` and JavaScript tests in `test/javascript/` are not included in `bin/rails test`. Run JavaScript tests separately with `node --test test/javascript/*.mjs`.
-
-If a test fails and the task did not modify that test or its relevant behavior, stop and report the failure. Do not fix unrelated failures without approval.
+Follow `docs/development/test-strategy.md` for testing principles, TDD, test selection, and verification commands.
 
 ## Git and commit rules
 
@@ -51,6 +30,5 @@ If a test fails and the task did not modify that test or its relevant behavior, 
 ## Development workflow
 
 - Before starting a task, read its issue or task description and the acceptance criteria relevant to that task.
-- Follow TDD where applicable: write or update a failing test first, then implement the change.
 - Work through plan stages one at a time. Ask the project owner before starting a new stage when the plan requires stage-by-stage approval.
 - Read only the documentation, source files, and tests relevant to the current task. Follow links from `AGENTS.md` as needed rather than loading all project documentation by default.
