@@ -5,10 +5,9 @@ Project: `mind_at_play`, Rails 8.1, Ruby 3.4.4, PostgreSQL.
 Technical documentation and implementation plans should be written in English. Code comments should also be in English. Keep user-facing UI localized. Conversations with the project owner may be in Russian.
 
 MVP roadmap: `docs/roadmap/mvp.md`.
-Original detailed implementation plan: `docs/superpowers/plans/2026-11-22-mind-at-play-mvp.md`.
-Work log for the original implementation: `docs/superpowers/plans/work_log.md`.
+Historical planning documents are kept in `docs/archive/`. Do not read them by default; consult them only when a specific historical detail is relevant.
 
-The roadmap describes the remaining path to MVP. The original implementation plan and work log describe the initial build; inspect the current repository before treating any historical task as still outstanding.
+The roadmap describes the remaining path to MVP. Always verify the current repository state rather than treating historical records as outstanding work.
 
 When creating or extending a game, follow the project skill at `.cline/skills/game-creator/SKILL.md`. Use the existing Rails game generator and strategy contract; do not invent a parallel workflow.
 
