@@ -1,6 +1,6 @@
 # Development Workflow
 
-This document defines the default workflow for investigating, planning, and implementing changes in Mind at Play. It is intended for all contributors and coding agents, independent of the agent platform.
+This document defines the default workflow for investigating, planning, implementing, and reviewing changes in Mind at Play. It is intended for all contributors and coding agents, independent of the agent platform.
 
 ## 1. Understand the Task
 
@@ -91,7 +91,20 @@ After implementation, assess whether the change makes any existing documentation
 
 State clearly which checks were run and which were not.
 
-## 7. Keep Scope and Ownership Clear
+## 7. Review Is an Independent Responsibility
+
+Every proposed code change must receive a review before it is accepted.
+
+- The developer is responsible for understanding and following the existing architecture while implementing the change.
+- The reviewer is independently responsible for verifying that the actual implementation conforms to the applicable architecture, ADRs, and component contracts. This is a required part of review, not an optional quality check.
+- The reviewer must follow `docs/development/code-review.md`. Read it at the start of the review, not during unrelated implementation work.
+- Passing tests do not establish architectural correctness. A change that contradicts an accepted architectural decision or contract must not be approved even if its tests pass.
+- Do not treat the developer's summary or claimed ADR compliance as proof. Verify the relevant behavior in the diff and current code.
+- If a change appears to require departing from an accepted ADR, stop and request an explicit architecture decision before approving the implementation. Do not approve a local workaround as a substitute.
+
+The reviewer should report findings with actionable evidence and distinguish blocking issues from non-blocking suggestions. The project owner retains final decision authority.
+
+## 8. Keep Scope and Ownership Clear
 
 - Do not change unrelated files or include unrelated working-tree changes.
 - Do not make product, architecture, or data-contract decisions that require owner approval.
