@@ -8,24 +8,16 @@ Before changing code:
 
 - Read the GitHub issue or task description and its acceptance criteria.
 - Identify the behavior or defect the task is intended to address.
-- Check relevant accepted architecture decisions and product documentation.
-- Inspect the current implementation and tests. Do not assume that a roadmap, issue, or historical work log accurately describes the current repository state.
+- Check whether the task belongs to a current roadmap phase and whether that phase has a plan.
 - Identify dependencies and boundaries that may be affected by the change.
 
 If the task is ambiguous in a way that affects product behavior, stored data, contracts, or acceptance criteria, ask the project owner before making that decision. Do not silently expand the task.
 
-## 2. Plan the Work
-
-- Use the appropriate installed planning and implementation skills when the task calls for them. Follow their actual instructions rather than relying on remembered workflows.
-- For substantial work, prepare a concise implementation plan based on the current code, with small steps, acceptance criteria, and verification commands.
-- Keep plans proportional to the task. A small, well-defined change does not need a large planning artifact.
-- Work through plan stages one at a time. When the task or plan requires stage-by-stage approval, ask the project owner before starting the next stage.
-- Do not begin a later phase merely because its work is visible or convenient.
-
-## 3. Read Only Relevant Context
+## 2. Investigate Relevant Context
 
 Start with `AGENTS.md` and follow the links relevant to the task.
 
+- Inspect the current implementation and tests. Do not assume that a roadmap, issue, or historical work log accurately describes the current repository state.
 - Read the source files, tests, architecture decisions, and product documentation that directly inform the change.
 - Follow references when a contract or dependency requires more context.
 - Avoid loading all documentation, all game implementations, or archived planning records by default.
@@ -43,6 +35,18 @@ Read architecture documentation according to the scope of the task; do not load 
 - For a new substantial feature or a change to component responsibilities or shared contracts, consult both documents as relevant, along with the applicable ADRs.
 
 The goal is sufficient context to make a correct change, not exhaustive reading.
+
+## 3. Plan the Work
+
+Planning happens at two levels:
+
+- The roadmap defines phases and intended outcomes. A phase plan breaks a phase into tasks and establishes their scope, dependencies, and order.
+- For a task already sufficiently defined by its issue and phase plan, do not create a duplicate task plan.
+- For a small, well-defined task, a brief sequence of actions is enough.
+- For substantial, uncertain, or multi-component work, prepare a concise implementation plan based on the current code, with small steps and verification criteria. It should complement, not repeat, the phase plan, and need not be a separate file.
+- If investigation reveals new dependencies or work outside the task's scope, propose updating the phase plan or creating a separate task before expanding the work.
+
+Use the appropriate installed planning and implementation skills when the task calls for them. Follow their actual instructions rather than relying on remembered workflows. When the task or plan requires stage-by-stage approval, ask the project owner before starting the next stage. Do not begin a later phase merely because its work is visible or convenient.
 
 ## 4. Creating or Extending a Game
 
@@ -67,7 +71,7 @@ For unrelated tasks, do not load the game-creator skill.
 - Do not refactor neighboring code merely because it could be improved. Separate necessary shared fixes from unrelated cleanup.
 - Keep technical documentation, plans, and code comments in English. Keep user-facing UI localized according to the existing locale conventions.
 
-## 6. Verify the Change
+## 6. Verify and Review Documentation
 
 Follow `docs/development/test-strategy.md` for testing principles, TDD, test selection, and verification commands.
 
@@ -75,7 +79,15 @@ Follow `docs/development/test-strategy.md` for testing principles, TDD, test sel
 - Run focused checks first, then the relevant broader suites and static checks.
 - Verify the actual output of each command. Do not report a check as passing unless it completed successfully.
 - If an unrelated existing failure appears, report it and do not fix it without the project owner's approval.
-- Review the final diff for scope, accidental changes, weakened tests, debug code, and stale documentation.
+- Review the final diff for scope, accidental changes, weakened tests, and debug code.
+
+After implementation, assess whether the change makes any existing documentation inaccurate. This is a relevance check, not a requirement to reread architecture documents for every task.
+
+- If the task did not affect documented architecture facts, no architecture documentation update is needed.
+- If component responsibilities, interfaces, dependencies, or interactions changed, update the relevant sections of `components.md`.
+- If the overall system structure or major boundaries changed, update `overview.md`.
+- If an accepted architectural decision changes, record a new ADR; do not rewrite the historical decision.
+- When checking or updating architecture documentation, read only the sections relevant to the change.
 
 State clearly which checks were run and which were not.
 
