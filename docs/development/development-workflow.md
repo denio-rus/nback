@@ -32,6 +32,16 @@ Start with `AGENTS.md` and follow the links relevant to the task.
 - Consult `docs/archive/` only when a specific historical detail is relevant.
 - Verify current call sites and behavior before relying on documentation examples; implementation may have changed.
 
+### Architecture Documentation
+
+Read architecture documentation according to the scope of the task; do not load both documents automatically.
+
+- Read `docs/architecture/overview.md` when you need to understand the application's overall structure, major boundaries, or where a feature belongs.
+- Read the relevant sections of `docs/architecture/components.md` when you need details about a component's responsibilities, interfaces, dependencies, or interactions.
+- For changes that cross component boundaries, use the overview to understand the system and the components reference to inspect the affected interactions.
+- For a local bug or small change inside a well-understood component, start with the implementation and tests. Consult architecture documentation only if the investigation reveals a need.
+- For a new substantial feature or a change to component responsibilities or shared contracts, consult both documents as relevant, along with the applicable ADRs.
+
 The goal is sufficient context to make a correct change, not exhaustive reading.
 
 ## 4. Creating or Extending a Game
