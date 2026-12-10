@@ -1,3 +1,5 @@
+> Historical product and implementation design dated 2026-11-22. This document is retained for historical context only; it is superseded by `docs/product/overview.md`, the accepted architecture decisions, and `docs/roadmap/mvp.md`. Do not treat it as current requirements.
+
 # Сайт самонаблюдения: дизайн MVP
 
 Дата: 2026-11-22. Основа: существующее Rails-приложение `/home/denio/my_prj/self_test/nback` (Rails 8.1, Ruby 3.4.4, PostgreSQL, Stimulus + importmap, Tailwind, Minitest).

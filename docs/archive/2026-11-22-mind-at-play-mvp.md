@@ -11,7 +11,7 @@
 
 **Tech Stack:** Ruby 3.4.4, Rails 8.1, PostgreSQL (jsonb), Stimulus + importmap, Tailwind 4, Minitest, solid_queue. Новые зависимости: `commonmarker` (статьи), позже `rails-i18n`.
 
-**Spec:** `/home/denio/my_prj/self_test/nback/docs/superpowers/specs/2026-11-22-self-observation-mvp-design.md`
+**Spec:** `docs/archive/2026-11-22-self-observation-mvp-design.md`
 
 ## Теги сложности
 

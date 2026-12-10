@@ -1,6 +1,6 @@
 # Architecture Components
 
-> A component-level guide to the current application. Read this together with [Architecture Overview](overview.md): that document explains the system shape; this one explains the responsibilities and interactions of the main components.
+> A detailed reference for the responsibilities and interactions of the application's main components. Start with [Architecture Overview](overview.md) for a high-level map; consult this document when a task needs component-level detail.
 
 This document describes the implementation currently present in the repository. It is not a target architecture, and it does not authorize new abstractions or features.
 
@@ -255,62 +255,7 @@ I18n locale files provide interface text, game descriptions, instructions, and g
 
 When adding or changing visible text, update the relevant locale files and preserve the configured locale fallback behavior.
 
-## 10. Extension Workflows
-
-### 10.1. Adding a Game
-
-A typical game addition touches several components:
-
-1. Add a concrete strategy under `app/models/games/` implementing the base contract.
-2. Add the matching Stimulus controller and game partial.
-3. Add locale strings for the game title, description, instructions, and runtime messages.
-4. Add or update tests for setup, payload filtering, validation, scoring, metrics, and the browser interaction.
-5. Run the registry synchronization path so the catalog record reflects the strategy metadata.
-6. Update product or architecture documentation only when the supported product behavior or shared architecture changes.
-
-The registry discovers strategy files, so a new game should not require a hand-maintained strategy mapping. Still, verify the system name, partial, controller identifier, locale keys, and catalog record agree.
-
-### 10.2. Changing a Shared Game Contract
-
-Changes to `Games::BaseStrategy`, trial structure, result format, or shared browser helpers affect multiple games. Before editing:
-- inspect every concrete strategy;
-- inspect all readers of stored results;
-- review existing contract and request tests;
-- decide how historical results remain readable;
-- update tests for every affected strategy and flow.
-
-Do not change a shared contract based only on one game's implementation.
-
-### 10.3. Changing Personal Trends
-
-A change to trend grouping or metrics should be reviewed across:
-- the source session query and user scoping;
-- check-in association semantics;
-- minimum sample-size behavior;
-- metric units and missing values;
-- chart labels and explanatory copy;
-- tests for groups with and without context.
-
-Avoid introducing cross-user comparisons or causal interpretations without an explicit product decision.
-
-## 11. Testing Boundaries
-
-Use tests at the layer that owns the behavior:
-
-| Component | Useful test level |
-|---|---|
-| Concrete strategy and shared strategy contract | Active Support unit tests |
-| Registry and game catalog synchronization | Model/integration tests |
-| Session creation, ownership, submission, and HTTP responses | Controller/request integration tests |
-| Stimulus-independent JavaScript helpers | Node tests |
-| Browser interaction and full game flow | Rails system tests |
-| Insights grouping and user scoping | Model tests plus controller/request tests |
-
-For a cross-layer change, test the contract at both sides of the boundary. For example, a new result field may need strategy validation tests, request tests, JavaScript tests, and a browser-level test.
-
-See the project's test strategy documentation when available; this table identifies ownership boundaries, not a replacement for the detailed test commands or release checks.
-
-## 12. Source of Truth and Maintenance
+## 10. Source of Truth and Maintenance
 
 This document is a guide to component responsibilities, not a substitute for source code. For exact behavior, consult the implementation and tests.
 
@@ -319,8 +264,8 @@ When code and this document disagree:
 2. determine whether the difference is an intentional change, incomplete work, or documentation drift;
 3. update the relevant document in the same change when the architecture or component contract has changed.
 
-Keep this file focused on component responsibilities and their interactions. Put product intent in `docs/product/overview.md`, system-wide structure in `docs/architecture/overview.md`, detailed schema relationships in a future data-model reference, and significant historical decisions in ADRs.
+Keep this file focused on component responsibilities and their interactions. Put product intent in `docs/product/overview.md`, system context and high-level structure in `docs/architecture/overview.md`, and accepted architectural decisions in ADRs. Consult migrations and `db/schema.rb` for exact persistence details.
 
-## 13. Architecture Decision Records
+## 11. Architecture Decision Records
 
 Significant architectural decisions are recorded in [Architecture Decision Records](decisions/), including the [Games–Insights analytics data contract](decisions/0001-analytics-data-contract.md).

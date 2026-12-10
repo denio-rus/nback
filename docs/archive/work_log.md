@@ -1,8 +1,6 @@
-> Historical work log for the initial MVP implementation. Not an active development checklist.
+> Historical work log for the initial MVP implementation. Git history is the authoritative record of commits; do not continue maintaining this file.
 
 # Журнал работы
-
-Формат: время коммита и одно предложение. Запись добавляется, когда коммит готов, и попадает в следующий коммит.
 
 - 2026-11-22 14:35 Добавлен дизайн-документ MVP сайта самонаблюдения.
 - 2026-11-22 14:42 В дизайн добавлена локализация через Rails I18n.

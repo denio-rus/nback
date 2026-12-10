@@ -4,7 +4,7 @@
 
 This roadmap describes the remaining work required to release the first usable MVP of Mind at Play.
 
-It is a high-level coordination document, not an implementation plan. Do not execute the entire roadmap as one task. Before each phase, inspect the current repository state and create a phase-specific implementation plan using the installed Superpowers workflow and the project's custom agent instructions.
+It is a high-level coordination document, not an implementation plan. Do not execute the entire roadmap as one task. Before each phase, inspect the current repository state and create a phase-specific implementation plan. Follow [the development workflow](../development/development-workflow.md) for general task, planning, and execution rules.
 
 ## Current baseline
 
@@ -31,7 +31,6 @@ Inspect the current repository, the accepted ADRs, and open GitHub issues.
 
 - Identify concrete gaps between the current implementation and ADRs 0001–0003.
 - Do not redo completed work.
-- Do not rewrite the original plan or work log merely to make them match this roadmap.
 - Record only concrete remaining gaps that affect the MVP.
 
 **Exit criteria:** There is a reviewed list of remaining work, with completed work excluded and dependencies made explicit.
@@ -86,7 +85,7 @@ Check the existing Check-in and Insights implementation against the current prod
 Review the complete application as a deployable MVP.
 
 - Verify the main user journeys end to end: registration and confirmation, sign-in, optional Check-in, game execution, result submission, Insights, and account deletion.
-- Verify email delivery in production; the original design document records production SMTP as not configured.
+- Verify email delivery in production and configure SMTP if required.
 - Review security checks, dependency vulnerabilities, authorization, privacy-sensitive data handling, and deletion behavior.
 - Verify production configuration, recurring jobs, database setup, and deployment instructions.
 - Run the relevant automated test suites, JavaScript tests, system/browser tests, and static checks.
@@ -94,20 +93,6 @@ Review the complete application as a deployable MVP.
 - Fix release-blocking defects. Record non-blocking issues separately instead of expanding MVP scope.
 
 **Exit criteria:** The application is deployable, production-critical configuration is in place, and the core user journeys pass verification.
-
-## Agent execution rules
-
-For every phase:
-
-1. Read `AGENTS.md`, applicable Cline rules, relevant project skills, and the installed Superpowers skill instructions before planning or implementation.
-2. Inspect the current branch, working tree, relevant code, tests, documentation, and GitHub issue state. Never assume this roadmap is a description of the current code.
-3. Use Superpowers for the appropriate workflow (investigation, design, implementation planning, execution, and review). Follow the actual installed skill instructions rather than relying on remembered skill names or behavior.
-4. Create a separate implementation plan for the phase before changing application code. Keep the plan specific to the current repository state.
-5. Break work into small tasks with explicit acceptance criteria and verification commands.
-6. Follow TDD where applicable and the project's test execution instructions.
-7. Keep each change within the approved scope. Do not fix unrelated failures or include unrelated working-tree changes.
-8. Do not commit unless the project owner explicitly asks for a commit or has delegated committing.
-9. Complete one phase at a time and wait for the project owner's approval before starting the next phase.
 
 ## MVP scope boundaries
 
