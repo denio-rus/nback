@@ -4,7 +4,7 @@ class GameSessionsController < ApplicationController
   # The breakdown page is for the owner only; the other actions allow anonymous play.
   before_action :require_authentication, only: :show
   before_action :set_active_game, only: %i[new create]
-  before_action :set_game_session, only: %i[play submit_result]
+  before_action :set_game_session, only: %i[play submit_result next_foreperiod]
 
   # The optional check-in form. Anonymous visitors have nobody to attach a
   # check-in to, so they go back to the game page, where Play starts at once.
@@ -41,6 +41,17 @@ class GameSessionsController < ApplicationController
   end
 
   def play
+  end
+
+  # Each request reveals only the next foreperiod, never the future sequence.
+  def next_foreperiod
+    return render json: { error: "already_submitted" }, status: :conflict if @game_session.played_at
+
+    strategy = @game.game_strategy
+    raise ActiveRecord::RecordNotFound unless strategy.respond_to?(:next_foreperiod)
+
+    response.headers["Cache-Control"] = "no-store"
+    render json: { foreperiod_ms: strategy.next_foreperiod(@game_session.setup_game) }
   end
 
   def submit_result

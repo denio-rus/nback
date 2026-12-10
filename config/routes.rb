@@ -44,6 +44,7 @@ Rails.application.routes.draw do
       resources :game_sessions, only: [ :new, :create ] do
         member do
           get "play"
+          get "next_foreperiod"
           post "submit_result"
         end
       end

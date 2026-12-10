@@ -142,4 +142,26 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     end
     assert_response :not_found
   end
+
+  test "next_foreperiod returns one server-generated delay without exposing a sequence" do
+    game = Game.find_by!(system_name: "reaction_time")
+    session = game.game_sessions.create!(setup_game: game.game_strategy.setup_game)
+
+    get next_foreperiod_game_game_session_path(game, session), as: :json
+
+    assert_response :success
+    foreperiod = JSON.parse(response.body).fetch("foreperiod_ms")
+    assert_includes 1_000..4_000, foreperiod
+    assert_not session.reload.setup_game.key?("intervals")
+    assert_equal 20, session.setup_game["measured_trials"]
+  end
+
+  test "next_foreperiod is unavailable after the session is submitted" do
+    game = Game.find_by!(system_name: "reaction_time")
+    session = game.game_sessions.create!(setup_game: game.game_strategy.setup_game, played_at: Time.current)
+
+    get next_foreperiod_game_game_session_path(game, session), as: :json
+
+    assert_response :conflict
+  end
 end

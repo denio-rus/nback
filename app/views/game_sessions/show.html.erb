@@ -5,6 +5,9 @@
   <p class="mt-1 text-ink-muted"><%= @game_session.played_at.in_time_zone.strftime("%Y-%m-%d %H:%M") %></p>
 
   <p data-metric class="mt-6 text-4xl font-semibold"><%= primary_with_secondary(@game_session, @strategy) %></p>
+  <% if @game_session.result&.key?("false_starts") %>
+    <p data-metric="false-starts" class="mt-2 text-ink-muted"><%= t("games.#{@game.system_name}.ui.false_starts", count: @game_session.result["false_starts"]) %></p>
+  <% end %>
 
   <% if @game_session.check_in && check_in_lines(@game_session.check_in).any? %>
     <section data-check-in class="mt-6">

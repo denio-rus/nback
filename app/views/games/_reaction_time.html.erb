@@ -1,7 +1,10 @@
 <div data-controller="games--reaction-time"
      data-games--reaction-time-submit-url-value="<%= submit_result_game_game_session_path(@game, @game_session) %>"
+     data-games--reaction-time-next-foreperiod-url-value="<%= next_foreperiod_game_game_session_path(@game, @game_session) %>"
      data-games--reaction-time-messages-value="<%= t("games.reaction_time.ui").to_json %>"
-     data-games--reaction-time-intervals-value="<%= @game_session.setup_game["intervals"].to_json %>">
+     data-games--reaction-time-practice-trials-value="<%= @game_session.setup_game.fetch("practice_trials") %>"
+     data-games--reaction-time-measured-trials-value="<%= @game_session.setup_game.fetch("measured_trials") %>"
+     data-games--reaction-time-response-timeout-value="<%= @game_session.setup_game.fetch("response_timeout_ms") %>">
 
   <h1 class="text-3xl font-bold mb-6"><%= t("games.reaction_time.ui.title") %></h1>
 
@@ -20,6 +23,12 @@
             data-games--reaction-time-target="startBtn"
             class="px-8 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-xl text-lg font-medium">
       <%= t("games.reaction_time.ui.start") %>
+    </button>
+    <button data-action="click->games--reaction-time#retrySave"
+            data-games--reaction-time-target="retryBtn"
+            class="px-8 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-xl text-lg font-medium"
+            hidden>
+      <%= t("games.reaction_time.ui.retry_save") %>
     </button>
   </div>
 
