@@ -13,6 +13,10 @@ The roadmap describes the remaining path to MVP. Always verify the current repos
 
 Follow `docs/development/test-strategy.md` for testing principles, TDD, test selection, and verification commands.
 
+## Code Review
+
+When reviewing a change, follow `docs/development/code-review.md`. This is a review-stage document; do not load it during unrelated implementation work.
+
 ## Git workflow
 
 Follow `docs/development/git-workflow.md` for repository, staging, and commit practices.
