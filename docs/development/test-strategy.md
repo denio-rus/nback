@@ -315,6 +315,8 @@ Do not run two full Rails test suites against the same local test databases simu
 
 A flaky test is a defect in the test, the application, or an uncontrolled dependency until understood. Do not permanently skip, quarantine, or add broad retries to hide it.
 
+If a test fails and the task did not modify that test or its relevant behavior, report the failure without fixing unrelated issues unless the project owner approves.
+
 When a test is intermittent:
 1. record the exact command, environment, and failure;
 2. inspect logs, screenshots, browser console output, and server output;
