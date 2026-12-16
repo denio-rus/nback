@@ -14,9 +14,9 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     { "rt_ms" => rt_ms, "correct" => correct, "phase" => nil }.merge(extra.stringify_keys)
   end
 
-  def finished_session(trials: nil, game: @game, user: @user, check_in: nil, played_at: Time.current, **metrics)
+  def finished_session(trials: nil, result: nil, game: @game, user: @user, check_in: nil, played_at: Time.current, **metrics)
     strategy = game.game_strategy
-    result = trials ? { "format" => 1, "trials" => trials } : { "format" => 1 }
+    result ||= trials ? { "format" => 1, "trials" => trials } : { "format" => 1 }
     metrics = { metric: strategy.primary_metric(result), metric_secondary: strategy.secondary_metric(result) } if metrics.empty?
     GameSession.create!(game: game, user: user, check_in: check_in, setup_game: strategy.setup_game,
                         result: result, played_at: played_at, **metrics)
@@ -31,8 +31,25 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     get game_session_path(finished_session(trials: (1..10).map { |i| trial(200 + i * 10) }))
 
     assert_response :success
-    assert_equal "255 ms (missed: 0)", metric_text
+    assert_equal "255 ms (errors: 0)", metric_text
     assert_select "h1", text: @game.title
+  end
+
+  test "new Reaction Time result shows misses and false starts separately" do
+    sign_in_as(@user)
+    result = {
+      "format" => 1,
+      "trials" => Array.new(17) { { "outcome" => "valid", "rt_ms" => 255, "correct" => true } } +
+        [ { "outcome" => "miss", "rt_ms" => nil, "correct" => false },
+          { "outcome" => "false_start", "rt_ms" => nil, "correct" => false },
+          { "outcome" => "valid", "rt_ms" => 255, "correct" => true } ],
+      "misses" => 1,
+      "false_starts" => 1
+    }
+    get game_session_path(finished_session(result: result, metric: 255, metric_secondary: 2))
+
+    assert_response :success
+    assert_equal "255 ms (misses: 1; false starts: 1)", metric_text
   end
 
   test "other user gets 404" do
@@ -80,6 +97,14 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
     assert_select "[data-block]", 0
     assert_select "[data-trial]", 9
+  end
+
+  test "legacy Reaction Time trials remain visible" do
+    sign_in_as(@user)
+    get game_session_path(finished_session(trials: [ trial(300), trial(400, correct: false), trial(nil) ]))
+
+    assert_equal "350 ms (errors: 1)", metric_text
+    assert_equal %w[correct wrong miss], css_select("[data-trial]").map { |node| node["data-trial"] }
   end
 
   test "100 trials show 5 blocks" do
