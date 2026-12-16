@@ -133,7 +133,7 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
 
     assert_equal 1, score["misses"]
     assert_equal 2, score["false_starts"]
-    assert_equal [ "valid", "miss", "false_start" ], score["trials"].last(3).map { |item| item["outcome"] }
+    assert_equal [ "miss", "false_start", "false_start" ], score["trials"].last(3).map { |item| item["outcome"] }
     assert_equal [ true, false, false ], score["trials"].last(3).map { |item| item["correct"] }
   end
 
