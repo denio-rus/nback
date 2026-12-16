@@ -45,7 +45,7 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
 
       if signal_onset.nil?
         # No signal was shown: a response during the foreperiod is a false start.
-        response.is_a?(Numeric) && response.between?(0, foreperiod + MAX_SIGNAL_DELAY_MS)
+        response.is_a?(Numeric) && response >= 0 && response < foreperiod
       elsif signal_onset.is_a?(Numeric) && signal_onset.between?(foreperiod, foreperiod + MAX_SIGNAL_DELAY_MS)
         # Signal shown: either no response (miss) or a response inside the window.
         response.nil? || (
@@ -89,9 +89,13 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
   end
 
   def primary_metric(result)
-    Games::Stats.median(
-      trials(result).select { |trial| trial["outcome"] == "valid" }.map { |trial| trial["rt_ms"] }
-    )
+    list = trials(result)
+    if list.any? { |trial| trial.key?("outcome") }
+      Games::Stats.median(list.select { |trial| trial["outcome"] == "valid" }.map { |trial| trial["rt_ms"] })
+    else
+      # Keep previously stored reaction_time@1 sessions readable.
+      Games::Stats.median(list.select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
+    end
   end
 
   # Kept as the legacy single secondary scalar for existing session summaries.
@@ -99,7 +103,11 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     list = trials(result)
     return if list.empty?
 
-    list.count { |trial| %w[miss false_start].include?(trial["outcome"]) }.to_f
+    if list.any? { |trial| trial.key?("outcome") }
+      list.count { |trial| %w[miss false_start].include?(trial["outcome"]) }.to_f
+    else
+      list.count { |trial| trial["correct"] == false }.to_f
+    end
   end
 
   # ADR 0001: expose each session-level scalar as an independent analytics point.
@@ -116,6 +124,8 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     when "valid" then :correct
     when "miss" then :miss
     when "false_start" then :wrong
+    else
+      super
     end
   end
 end
