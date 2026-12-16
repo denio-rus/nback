@@ -25,13 +25,13 @@ module InsightsHelper
     value = format_with_unit(point.metric, strategy.primary_unit)
 
     if strategy.system_name == "reaction_time" && (!point.misses.nil? || !point.false_starts.nil?)
-      misses = point.misses || 0
-      false_starts = point.false_starts || 0
+      misses = point.misses.nil? ? "—" : format_with_unit(point.misses, "count")
+      false_starts = point.false_starts.nil? ? "—" : format_with_unit(point.false_starts, "count")
       return t("insights.primary_with_two_secondaries", primary: value,
         first_label: t("games.reaction_time.ui.misses_label"),
-        first: format_with_unit(misses, "count"),
+        first: misses,
         second_label: t("games.reaction_time.ui.false_starts_label"),
-        second: format_with_unit(false_starts, "count"))
+        second: false_starts)
     end
 
     return value if point.metric_secondary.nil? || strategy.secondary_unit.nil?
