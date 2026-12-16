@@ -2,7 +2,7 @@ en:
   games:
     stroop_test:
       title: "Stroop test"
-      description: "Press the button that matches the color of the word, not what the word says."
+      description: "Press the button that matches the ink color, regardless of the word."
       ui:
         title: "Stroop test"
         press_start: "Press \"Start\""
@@ -17,3 +17,18 @@ en:
           blue: "Blue"
           yellow: "Yellow"
         secondary_label: "errors"
+        condition_results: "Results by condition"
+        conditions:
+          congruent: "Congruent"
+          incongruent: "Incongruent"
+          neutral: "Neutral"
+        median_rt: "Median correct RT"
+        accuracy: "Accuracy"
+        correct_responses: "Correct"
+        errors_count: "Errors"
+        omissions: "Omissions"
+        contrasts: "RT contrasts"
+        stroop_interference_ms: "Interference (incongruent − neutral)"
+        stroop_facilitation_ms: "Facilitation (neutral − congruent)"
+        stroop_effect_ms: "Stroop effect (incongruent − congruent)"
+        contrast_threshold: "Contrasts are shown only when each condition has at least 10 correct responses."
