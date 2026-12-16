@@ -75,12 +75,20 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
   end
 
   # Kept as the legacy single secondary scalar for existing session summaries.
-  # Insights reads the two distinct counters from the stored result.
   def secondary_metric(result)
     list = trials(result)
     return if list.empty?
 
     list.count { |trial| %w[miss false_start].include?(trial["outcome"]) }.to_f
+  end
+
+  # ADR 0001: expose each session-level scalar as an independent analytics point.
+  def analytics_points(result)
+    [
+      { metric: "median_rt", value: primary_metric(result), unit: "ms" },
+      { metric: "misses", value: result["misses"], unit: "count" },
+      { metric: "false_starts", value: result["false_starts"], unit: "count" }
+    ].reject { |point| point[:value].nil? }
   end
 
   def trial_outcome(trial)
