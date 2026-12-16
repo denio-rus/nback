@@ -25,7 +25,7 @@
     </section>
   <% end %>
 
-  <% if @blocks.any? %>
+  <% if @blocks.any? && @strategy.primary_unit == "ms" %>
     <%= render "blocks", blocks: @blocks, strategy: @strategy %>
   <% end %>
 
