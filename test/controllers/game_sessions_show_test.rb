@@ -68,6 +68,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-nback-results]"
+    assert_select "[data-block]", 0
     assert_includes response.body, "Hit rate"
     assert_includes response.body, "False-alarm rate"
     assert_includes response.body, "(0/12)"
