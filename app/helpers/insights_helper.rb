@@ -5,6 +5,11 @@ module InsightsHelper
   CHART_HEIGHT = 240
   CHART_PADDING = 24
 
+  # Positions of the values along an axis of the given size, in the same order.
+  # The smallest value is at 0 (plus padding), the largest at size (minus
+  # padding). One value, or equal values, are put in the middle instead of
+  # dividing by zero. nil stays nil. invert: true puts larger values at 0, which
+  # is what a vertical axis needs because SVG counts y from the top.
   def chart_scale(values, size, padding: 0, invert: false)
     numbers = values.compact
     return values.map { nil } if numbers.empty?
@@ -40,6 +45,8 @@ module InsightsHelper
       secondary: format_with_unit(point.metric_secondary, strategy.secondary_unit))
   end
 
+  # "Play-throughs: 5, median 302 ms, range 300 to 304 ms"; with fewer than
+  # Insights::MIN_POINTS points only the count.
   def group_summary(group, strategy)
     return t("insights.summary.count", count: group.count) if group.median.nil?
 
