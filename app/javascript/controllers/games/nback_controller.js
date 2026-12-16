@@ -123,7 +123,6 @@ export default class extends Controller {
       return
     }
 
-    this.startBtnTarget.disabled = false
     this.statusTarget.textContent = this.message("finished", {
       hits: this.hitCount,
       misses: this.missCount,
