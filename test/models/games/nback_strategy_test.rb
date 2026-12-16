@@ -46,7 +46,8 @@ class Games::NbackStrategyTest < ActiveSupport::TestCase
     assert_equal 1_500, @setup["stimulus_duration"]
     assert_equal 12, targets
     assert_equal 38, sequence.size - targets
-    assert_not_equal sequence[0], sequence[0] # The first two positions are not eligible targets.
+    assert_equal 2, sequence.first(2).size
+    assert_equal 12, sequence.each_index.count { |index| index >= 2 && sequence[index] == sequence[index - 2] }
   end
 
   test "the sequence generator is deterministic for a supplied seed" do
