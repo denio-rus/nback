@@ -33,9 +33,10 @@ class Games::StroopTestStrategy < Games::BaseStrategy
   end
 
   def validate_result(setup, payload)
+    return false unless valid_setup?(setup)
+
     sequence = setup["sequence"]
     list = payload["trials"]
-    return false unless valid_setup?(setup)
     return false unless list.is_a?(Array) && list.size == sequence.size
 
     list.all? { |trial| trial.is_a?(Hash) && valid_answer?(trial) }
@@ -175,8 +176,8 @@ class Games::StroopTestStrategy < Games::BaseStrategy
 
     CONDITIONS.all? do |condition|
       condition_trials = sequence.select { |trial| trial["condition"] == condition }
-      ink_counts = condition_trials.map { |trial| trial["ink_color"] }.tally.values
-      ink_counts.max - ink_counts.min <= 1
+      ink_counts = COLORS.index_with { |color| condition_trials.count { |trial| trial["ink_color"] == color } }.values
+      ink_counts.all?(&:positive?) && ink_counts.max - ink_counts.min <= 1
     end && balanced_incongruent_pairs?(sequence)
   end
 
