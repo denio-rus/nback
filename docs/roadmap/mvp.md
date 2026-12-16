@@ -27,24 +27,40 @@ Do not reopen completed game work or add new games and metrics as part of the re
 
 ## Phases
 
-### Phase 1. Complete anonymous game sessions
+### Phase 1. Display authoritative server-calculated game results
 
-Implement [Issue #34 — Avoid persistent storage of anonymous game sessions](https://github.com/denio-rus/nback/issues/34).
+Complete the result presentation part of [Issue #34 — Avoid persistent storage of anonymous game sessions](https://github.com/denio-rus/nback/issues/34) as a separate change, before changing anonymous session storage.
 
-- First determine whether an anonymous game can complete its setup, validation, scoring, and result display without persisting a `GameSession`.
-- Prefer no persistence when it is safe and practical.
-- If temporary persistence is necessary, store only the minimum required data and define automatic cleanup for abandoned and completed anonymous sessions.
-- Do not create anonymous accounts, durable visitor identities, or browser-based personal history.
-- Clearly tell visitors that results are not saved for future visits without registration.
-- Keep registered users' sessions and history unaffected.
+- Inspect the existing result submission response and define the result data each game needs to display.
+- Make the shared client submission helper return the parsed server response to game controllers.
+- Update all supported games to display results calculated by their server-side strategies, not locally maintained counters or client-derived outcomes.
+- Show game-specific breakdowns where the server contract provides them, including relevant conditions or phases.
+- On submission or response failure, show an explicit failure state; do not present local counters as authoritative final results.
+- Add JavaScript and system/integration tests proving that displayed results come from the server response and that failures are handled.
+- Keep this change limited to result delivery and presentation. Do not change session creation, persistence, game protocols, strategy calculations, or analytics storage contracts.
 
-**Exit criteria:** An unregistered visitor can complete a game and view its result, while no persistent anonymous identity or personal history is created. Any unavoidable temporary data has a defined retention period and reliable cleanup.
+**Exit criteria:** All supported games display their authoritative server-calculated results after the single final submission, and do not misrepresent local counters as saved or verified results.
 
-### Phase 2. Verify analytics integration and finish Check-in / Insights
+### Phase 2. Stop persisting anonymous game sessions
+
+Complete the anonymous-session part of [Issue #34](https://github.com/denio-rus/nback/issues/34) in a separate change, after Phase 1.
+
+- Replace persisted anonymous GameSession records with a signed, expiring token that carries the game setup needed to validate and score the final submission.
+- Generate the complete game setup before play, as required by the existing game lifecycle. Do not introduce HTTP requests during gameplay.
+- Add a dedicated anonymous result-submission path that verifies the token and reuses the existing server-side strategy validation and scoring.
+- Return the same result contract used for registered game sessions so the result presentation from Phase 1 works unchanged.
+- Do not persist anonymous sessions, results, durable visitor identifiers, cookies, or browser-based personal history.
+- Keep registered users' session persistence and history unaffected.
+- Clearly tell visitors that anonymous results are available for the current play-through only and are not saved for future visits.
+- Test successful play, token tampering, expiry, wrong-game tokens, invalid submissions, absence of anonymous database writes, and unchanged registered-user behavior.
+
+**Exit criteria:** An unregistered visitor can complete a game and view its server-calculated result without creating a persistent session or storing personal data. Registered users retain the existing saved-session behavior.
+
+### Phase 3. Verify analytics integration and finish Check-in / Insights
 
 Verify the actual end-to-end flow against ADRs 0001 and 0003:
 
-Browser submission → server-side validation → game strategy scoring → normalized `points` / `series` → result presentation and Insights.
+Browser submission → server-side validation → game strategy scoring → normalized points / series → result presentation and Insights.
 
 - Check all supported games against the normalized analytics contract. Do not change working game protocols or add metrics without a concrete requirement.
 - Ensure Insights consumes normalized results rather than legacy game-specific result fields.
@@ -56,7 +72,7 @@ Browser submission → server-side validation → game strategy scoring → norm
 
 **Exit criteria:** A registered user can optionally record a Check-in, complete supported games, and review their individual results and personal trends through the normalized analytics contract.
 
-### Phase 3. Release readiness
+### Phase 4. Release readiness
 
 Review the complete application as a deployable MVP.
 
