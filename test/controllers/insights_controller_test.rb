@@ -11,8 +11,8 @@ class InsightsControllerTest < ActionDispatch::IntegrationTest
     @day = Time.zone.local(2026, 6, 1, 12)
   end
 
-  def play(metric, user: @user, game: @game, check_in: nil, days: 0, secondary: 1)
-    GameSession.create!(game: game, user: user, check_in: check_in, setup_game: {}, result: {},
+  def play(metric, user: @user, game: @game, check_in: nil, days: 0, secondary: 1, result: {})
+    GameSession.create!(game: game, user: user, check_in: check_in, setup_game: {}, result: result,
                         metric: metric, metric_secondary: secondary, played_at: @day + days.days)
   end
 
@@ -61,12 +61,12 @@ class InsightsControllerTest < ActionDispatch::IntegrationTest
     assert_equal sessions.map { |s| game_session_path(s) }, links
   end
 
-  test "a point shows the main metric with the secondary one in brackets" do
+  test "a point shows the main metric with misses and false starts separately" do
     sign_in_as(@user)
-    play(312, secondary: 4)
+    play(312, secondary: 6, result: { "misses" => 4, "false_starts" => 2 })
     get insight_path(@game)
 
-    assert_select "[data-chart=dates] a[data-point] title", text: /312 ms \(missed: 4\)/
+    assert_select "[data-chart=dates] a[data-point] title", text: /312 ms \(misses: 4; false starts: 2\)/
   end
 
   test "show hides median under 5 points" do
