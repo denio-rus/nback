@@ -103,14 +103,10 @@ export default class extends Controller {
 
   finish() {
     this.isGameActive = false
-    this.startBtnTarget.disabled = false
+    this.startBtnTarget.disabled = true
     this.matchBtnTarget.disabled = true
+    this.statusTarget.textContent = this.message("saving")
     this.saveResults()
-    this.statusTarget.textContent = this.message("finished", {
-      hits: this.hitCount,
-      misses: this.missCount,
-      false_alarms: this.falseAlarmCount
-    })
   }
 
   updateStats() {
@@ -121,7 +117,18 @@ export default class extends Controller {
 
   // The server validates every response against the sequence stored for this session.
   async saveResults() {
-    await submitResult(this.submitUrlValue, { trials: this.trials })
+    const response = await submitResult(this.submitUrlValue, { trials: this.trials })
+    if (!response.ok) {
+      this.statusTarget.textContent = this.message("submission_failed")
+      return
+    }
+
+    this.startBtnTarget.disabled = false
+    this.statusTarget.textContent = this.message("finished", {
+      hits: this.hitCount,
+      misses: this.missCount,
+      false_alarms: this.falseAlarmCount
+    })
   }
 
   message(key, vars) {
