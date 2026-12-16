@@ -18,10 +18,13 @@ class StroopTestGameTest < ApplicationSystemTestCase
   end
 
   def set_stimulus_duration(duration)
-    page.execute_script(<<~JS)
-      document.querySelector("[data-controller='games--stroop-test']")
-        .setAttribute("data-games--stroop-test-stimulus-duration-value", "#{duration}")
-    JS
+    controller = find("[data-controller='games--stroop-test']", visible: true)
+    page.execute_script(
+      "arguments[0].setAttribute(arguments[1], arguments[2])",
+      controller,
+      "data-games--stroop-test-stimulus-duration-value",
+      duration.to_s
+    )
     current_session
   end
 
