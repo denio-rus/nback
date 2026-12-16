@@ -106,7 +106,7 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     if list.any? { |trial| trial.key?("outcome") }
       list.count { |trial| %w[miss false_start].include?(trial["outcome"]) }.to_f
     else
-      list.count { |trial| trial["correct"] == false }.to_f
+      list.count { |trial| trial["correct"] == false && !trial["rt_ms"].nil? }.to_f
     end
   end
 
