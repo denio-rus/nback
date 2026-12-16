@@ -26,7 +26,7 @@ en:
         accuracy: "Accuracy"
         correct_responses: "Correct"
         incorrect_responses: "Incorrect"
-        errors_count: "Errors"
+        errors_count: "Total errors"
         omissions: "Omissions"
         contrasts: "RT contrasts"
         stroop_interference_ms: "Interference (incongruent − neutral)"
