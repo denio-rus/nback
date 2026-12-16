@@ -44,8 +44,6 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
 
   test "submit_result stores primary and secondary metrics" do
     session = start_session
-    total = session.setup_game["sequence"].size
-
     submit(session, valid_result(session))
 
     assert_in_delta 100.0, session.reload.metric, 0.01
