@@ -36,6 +36,7 @@ export default class extends Controller {
     this.startBtnTarget.classList.add("hidden")
     this.buttonsContainerTarget.classList.remove("hidden")
     this.buttonsContainerTarget.disabled = false
+    this.disableButtons()
     this.statusTarget.textContent = this.message("started")
     this.timers.set(() => this.showNextStimulus(), 1000)
   }
@@ -71,10 +72,13 @@ export default class extends Controller {
   selectColor(event) {
     if (!this.isGameActive || this.hasAnswered) return
 
+    const reactionTime = Math.round(performance.now() - this.shownAt)
+    if (reactionTime > this.stimulusDurationValue) return
+
     const selectedColor = event.currentTarget.dataset.color
     this.hasAnswered = true
     this.trials.push({
-      rt_ms: Math.round(performance.now() - this.shownAt),
+      rt_ms: reactionTime,
       answer: selectedColor
     })
 
