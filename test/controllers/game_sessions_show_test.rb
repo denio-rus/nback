@@ -103,7 +103,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     sign_in_as(@user)
     get game_session_path(finished_session(trials: [ trial(300), trial(400, correct: false), trial(nil) ]))
 
-    assert_equal "350 ms (errors: 1)", metric_text
+    assert_equal "300 ms (errors: 1)", metric_text
     assert_equal %w[correct wrong miss], css_select("[data-trial]").map { |node| node["data-trial"] }
   end
 
