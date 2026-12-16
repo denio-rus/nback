@@ -27,6 +27,7 @@ export default class extends Controller {
     this.falseAlarmCount = 0
     this.trials = []
     this.isGameActive = false
+    this.isTrialActive = false
     this.hasAnswered = false
     this.expectedMatch = false
     this.matchBtnTarget.disabled = true
@@ -37,7 +38,7 @@ export default class extends Controller {
     this.resetGame()
     this.isGameActive = true
     this.startBtnTarget.disabled = true
-    this.matchBtnTarget.disabled = false
+    this.matchBtnTarget.disabled = true
     this.statusTarget.textContent = this.message("started")
     this.timers.set(() => this.showNextStimulus(), 1200)
   }
@@ -52,6 +53,8 @@ export default class extends Controller {
     const current = this.sequenceValue[this.currentIndex]
     const previous = this.sequenceValue[this.currentIndex - this.nValue]
     this.expectedMatch = this.currentIndex >= this.nValue && current === previous
+    this.isTrialActive = true
+    this.matchBtnTarget.disabled = false
 
     this.stimulusTarget.textContent = current
     this.stimulusTarget.classList.remove("animate-pop")
@@ -59,6 +62,8 @@ export default class extends Controller {
     this.stimulusTarget.classList.add("animate-pop")
 
     this.timers.set(() => {
+      this.isTrialActive = false
+      this.matchBtnTarget.disabled = true
       this.checkIfMissed()
       this.stimulusTarget.textContent = "?"
       this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-accent")
@@ -82,7 +87,7 @@ export default class extends Controller {
   }
 
   match() {
-    if (!this.isGameActive || this.hasAnswered) return
+    if (!this.isGameActive || !this.isTrialActive || this.hasAnswered) return
 
     this.hasAnswered = true
     if (this.expectedMatch) {
@@ -103,6 +108,7 @@ export default class extends Controller {
 
   finish() {
     this.isGameActive = false
+    this.isTrialActive = false
     this.startBtnTarget.disabled = true
     this.matchBtnTarget.disabled = true
     this.statusTarget.textContent = this.message("saving")
