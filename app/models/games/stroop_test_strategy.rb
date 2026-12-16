@@ -196,7 +196,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
 
   def balanced_incongruent_pairs?(sequence)
     pairs = sequence.select { |trial| trial["condition"] == "incongruent" }
-                    .tally { |trial| [ trial["word"], trial["ink_color"] ] }
+                    .map { |trial| [ trial["word"], trial["ink_color"] ] }.tally
     pairs.size == 12 && pairs.values.all? { |count| count.between?(2, 3) }
   end
 
