@@ -68,6 +68,19 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_nil @strategy.secondary_metric({})
   end
 
+  test "analytics exposes median, misses and false starts as separate points" do
+    result = @strategy.handle_result(@setup, result_with(
+      *Array.new(17) { trial("valid", 250) },
+      trial("miss"), trial("false_start"), trial("false_start")
+    ))
+
+    assert_equal [
+      { metric: "median_rt", value: 250.0, unit: "ms" },
+      { metric: "misses", value: 1, unit: "count" },
+      { metric: "false_starts", value: 2, unit: "count" }
+    ], @strategy.analytics_points(result)
+  end
+
   test "false starts are a distinct trial outcome" do
     result = @strategy.handle_result(@setup, result_with(
       *Array.new(19) { trial("valid", 250) }, trial("false_start")
