@@ -45,7 +45,7 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
 
       if signal_onset.nil?
         # No signal was shown: a response during the foreperiod is a false start.
-        response.is_a?(Numeric) && response.between?(0, foreperiod + RESPONSE_TIMEOUT_MS)
+        response.is_a?(Numeric) && response.between?(0, foreperiod + MAX_SIGNAL_DELAY_MS)
       elsif signal_onset.is_a?(Numeric) && signal_onset.between?(foreperiod, foreperiod + MAX_SIGNAL_DELAY_MS)
         # Signal shown: either no response (miss) or a response inside the window.
         response.nil? || (
@@ -60,7 +60,7 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
   end
 
   # Derive outcomes and reaction times from raw timing observations on the server.
-  def score(setup, payload)
+  def score(_setup, payload)
     list = payload["trials"].each_with_index.map do |trial, index|
       signal_onset = trial["signal_onset_ms"]
       response = trial["response_ms"]
