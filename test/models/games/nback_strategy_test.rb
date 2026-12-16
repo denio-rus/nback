@@ -46,7 +46,8 @@ class Games::NbackStrategyTest < ActiveSupport::TestCase
     assert_equal 1_500, @setup["stimulus_duration"]
     assert_equal 12, targets
     assert_equal 38, sequence.size - targets
-    assert_equal 2, sequence.first(2).size
+    assert_not @strategy.send(:target?, sequence, 0)
+    assert_not @strategy.send(:target?, sequence, 1)
     assert_equal 12, sequence.each_index.count { |index| index >= 2 && sequence[index] == sequence[index - 2] }
   end
 
