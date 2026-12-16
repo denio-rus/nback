@@ -52,6 +52,8 @@ class NbackGameTest < ApplicationSystemTestCase
     start_game(:ru)
     session = set_stimulus_duration(10)
     click_on "Начать"
+    assert_button "Совпадает", disabled: true
+    assert_button "Совпадает", disabled: false, wait: 5
 
     assert_text "Игра окончена!", wait: 30
     session.reload
