@@ -32,9 +32,8 @@ class Games::AdaptiveReactionTestStrategyTest < ActiveSupport::TestCase
     assert_equal "count", @strategy.secondary_unit
   end
 
-  test "the switch cost compares part 1 with part 2" do
-    assert_equal [ 1, 2 ], @strategy.switch_cost_phases
-    assert_nil Games::ReactionTimeStrategy.new.switch_cost_phases
+  test "does not declare an isolated switch-cost comparison" do
+    assert_nil @strategy.switch_cost_phases
   end
 
   test "phases are the three parts" do
@@ -120,6 +119,49 @@ class Games::AdaptiveReactionTestStrategyTest < ActiveSupport::TestCase
     assert_equal 2.0, @strategy.secondary_metric(result)
     assert_nil @strategy.secondary_metric({})
     assert_nil @strategy.primary_metric({})
+  end
+
+  test "analytics points retain session-level metrics with explicit identifiers" do
+    result = @strategy.handle_result(FIXED_SETUP, { "trials" => right_answers })
+
+    assert_equal [
+      { metric: "median_rt", value: 400.0, unit: "ms" },
+      { metric: "errors", value: 0.0, unit: "count" }
+    ], @strategy.analytics_points(result)
+  end
+
+  test "analytics series expose phase medians, errors and their denominators" do
+    answers = right_answers
+    answers[0]["rt_ms"] = 400
+    answers[1]["rt_ms"] = 600
+    answers[2] = trial(2, "red", "a", 700)
+    answers[3]["rt_ms"] = 800
+    answers[4] = trial(3, "red", nil)
+    answers[5]["rt_ms"] = 1000
+    result = @strategy.handle_result(FIXED_SETUP, { "trials" => answers })
+    series = @strategy.analytics_series(result).index_by { |item| item[:metric] }
+
+    assert_equal "ms", series.fetch("median_rt")[:unit]
+    assert_equal "count", series.fetch("errors")[:unit]
+    assert_equal [
+      { x: 1, value: 500.0, phase: 1 },
+      { x: 2, value: 800, phase: 2 },
+      { x: 3, value: 1000, phase: 3 }
+    ], series.fetch("median_rt")[:measurements]
+    assert_equal [ 0, 1, 1 ], series.fetch("errors")[:measurements].map { |item| item[:value] }
+    assert_equal [ 2, 2, 2 ], series.fetch("trial_count")[:measurements].map { |item| item[:value] }
+    assert_equal [ 2, 1, 1 ], series.fetch("valid_responses")[:measurements].map { |item| item[:value] }
+    assert_equal [ 1, 2, 3 ], series.fetch("median_rt")[:measurements].map { |item| item[:x] }
+  end
+
+  test "phase median is nil when a phase has no valid correct responses" do
+    answers = right_answers.map { |item| item.merge("pressed" => nil, "rt_ms" => nil) }
+    result = @strategy.handle_result(FIXED_SETUP, { "trials" => answers })
+    series = @strategy.analytics_series(result).index_by { |item| item[:metric] }
+
+    assert_equal [ nil, nil, nil ], series.fetch("median_rt")[:measurements].map { |item| item[:value] }
+    assert_equal [ 0, 0, 0 ], series.fetch("valid_responses")[:measurements].map { |item| item[:value] }
+    assert_equal [ 2, 2, 2 ], series.fetch("errors")[:measurements].map { |item| item[:value] }
   end
 
   test "validation rejects a wrong number of trials" do
