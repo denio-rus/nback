@@ -19,7 +19,7 @@ en:
         trial_false_start: "Trial %{n}: false start"
         saving: "Saving results..."
         finished: "Test finished!"
-        save_failed: "Could not save the result. Please keep this page open and try again later."
+        save_failed: "Could not confirm that the result was saved. Please check your history before starting another test."
         secondary_label: "errors"
         misses_label: "misses"
         false_starts_label: "false starts"
