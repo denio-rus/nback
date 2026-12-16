@@ -67,35 +67,34 @@ export default class extends Controller {
   runTrial(foreperiod, practice) {
     this.state = "waiting_for_signal"
     this.isPracticeTrial = practice
-    this.startTime = null
+    this.trialStartedAt = performance.now()
+    this.signalOnsetMs = null
     this.showCircleIdle()
 
     this.signalTimer = this.timers.set(() => {
+      this.signalOnsetMs = Math.round(performance.now() - this.trialStartedAt)
       this.showCircleGo()
-      this.startTime = performance.now()
       this.state = "accepting_response"
-      this.responseTimer = this.timers.set(() => this.completeTrial("miss", null, practice), 2000)
+      this.responseTimer = this.timers.set(() => this.completeTrial("miss", practice), 2000)
     }, foreperiod)
   }
 
   handleKeyDown(event) {
     if (event.code !== "Space" || !["waiting_for_signal", "accepting_response"].includes(this.state)) return
     event.preventDefault()
-
-    if (this.state === "waiting_for_signal") {
-      this.completeTrial("false_start", null, this.isPracticeTrial)
-      return
-    }
-
-    const reactionTime = Math.round(performance.now() - this.startTime)
-    this.completeTrial("valid", reactionTime, false)
+    this.completeTrial("response", this.isPracticeTrial)
   }
 
-  completeTrial(outcome, reactionTime, practice) {
+  completeTrial(kind, practice) {
     if (!["waiting_for_signal", "accepting_response"].includes(this.state)) return
 
     this.timers.clear(this.signalTimer)
     this.timers.clear(this.responseTimer)
+    const responseMs = kind === "response" ? Math.round(performance.now() - this.trialStartedAt) : null
+    const signalOnsetMs = this.signalOnsetMs
+    const outcome = kind === "miss" ? "miss" : signalOnsetMs === null ? "false_start" : "valid"
+    const reactionTime = outcome === "valid" ? responseMs - signalOnsetMs : null
+
     this.state = "trial_completed"
     this.showCircleIdle()
 
@@ -105,7 +104,7 @@ export default class extends Controller {
       return
     }
 
-    this.results.push({ outcome, rt_ms: reactionTime })
+    this.results.push({ signal_onset_ms: signalOnsetMs, response_ms: responseMs })
     this.addResult(outcome, reactionTime)
     this.timers.set(() => this.runNextTrial(), 700)
   }
