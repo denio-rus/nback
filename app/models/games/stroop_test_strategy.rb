@@ -97,6 +97,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
         { metric: "#{condition}_median_rt", value: metrics["median_rt"], unit: "ms" },
         { metric: "#{condition}_accuracy", value: metrics["accuracy"], unit: "%" },
         { metric: "#{condition}_correct_responses", value: metrics["correct_responses"], unit: "count" },
+        { metric: "#{condition}_incorrect_responses", value: metrics["incorrect_responses"], unit: "count" },
         { metric: "#{condition}_errors", value: metrics["errors"], unit: "count" },
         { metric: "#{condition}_omissions", value: metrics["omissions"], unit: "count" }
       ])
@@ -221,6 +222,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
       {
         "trials" => group.size,
         "correct_responses" => correct.size,
+        "incorrect_responses" => group.count { |trial| !trial["answer"].nil? && !trial["correct"] },
         "errors" => group.size - correct.size,
         "omissions" => group.count { |trial| trial["answer"].nil? },
         "accuracy" => group.empty? ? nil : correct.size.fdiv(group.size) * 100,
