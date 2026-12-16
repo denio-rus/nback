@@ -149,21 +149,25 @@ class Games::StroopTestStrategy < Games::BaseStrategy
 
   # Avoid long runs of one condition and immediate repetition of a word/ink pair.
   def shuffle_without_long_condition_runs(sequence)
-    loop do
+    100.times do
       shuffled = sequence.shuffle
       condition_run = 0
+      pair_run = 0
       previous_condition = nil
       previous_pair = nil
       acceptable = shuffled.all? do |trial|
         condition_run = trial["condition"] == previous_condition ? condition_run + 1 : 1
         pair = [ trial["word"], trial["ink_color"] ]
-        valid = condition_run <= 3 && pair != previous_pair
+        pair_run = pair == previous_pair ? pair_run + 1 : 1
+        valid = condition_run <= 3 && pair_run <= 2
         previous_condition = trial["condition"]
         previous_pair = pair
         valid
       end
       return shuffled if acceptable
     end
+
+    raise "could not shuffle Stroop sequence without repetitive runs"
   end
 
   def valid_setup?(setup)
