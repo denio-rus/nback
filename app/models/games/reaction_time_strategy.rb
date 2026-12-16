@@ -1,52 +1,99 @@
 class Games::ReactionTimeStrategy < Games::BaseStrategy
-  TRIALS = 10
-  MAX_RT_MS = 60_000
+  PRACTICE_TRIALS = 4
+  TRIALS = 20
+  FOREPERIOD_RANGE = 1_000..4_000
+  RESPONSE_TIMEOUT_MS = 2_000
 
   def category = "vigilance"
-  def spec_version = "reaction_time@1"
+  def spec_version = "reaction_time@2"
   def primary_unit = "ms"
   def secondary_unit = "count"
 
   def setup_game
-    { intervals: Array.new(TRIALS) { rand(1000...4000) } }
+    {
+      practice_intervals: Array.new(PRACTICE_TRIALS) { rand(FOREPERIOD_RANGE) },
+      intervals: Array.new(TRIALS) { rand(FOREPERIOD_RANGE) }
+    }
   end
 
-  # Only the trials are read from the browser; every counter is recomputed.
+  # Only per-trial outcomes and reaction times are accepted from the browser.
   def permitted_result_keys = []
+  def extra_trial_keys = [ :outcome ]
 
   def sample_payload(setup)
-    { "trials" => Array.new(setup["intervals"].size) { |i| { "rt_ms" => 250 + i, "correct" => true, "phase" => nil } } }
+    {
+      "trials" => Array.new(setup["intervals"].size) do |index|
+        { "outcome" => "valid", "rt_ms" => 250 + index }
+      end
+    }
   end
 
-  # trials: one entry per interval, rt_ms is a time in ms or nil for a missed trial.
   def validate_result(setup, payload)
+    intervals = setup["intervals"]
     list = payload["trials"]
-    return false unless list.is_a?(Array) && list.size == setup["intervals"].size
+    return false unless intervals.is_a?(Array) && intervals.size == TRIALS
+    return false unless list.is_a?(Array) && list.size == intervals.size
 
-    list.all? { |trial| trial.is_a?(Hash) && trial.key?("rt_ms") && valid_rt?(trial["rt_ms"]) }
+    list.all? do |trial|
+      next false unless trial.is_a?(Hash)
+
+      case trial["outcome"]
+      when "valid"
+        valid_rt?(trial["rt_ms"])
+      when "miss", "false_start"
+        trial["rt_ms"].nil?
+      else
+        false
+      end
+    end
   end
 
-  # A trial is correct exactly when the player reacted. The client flag and
-  # phase are overwritten, the client only supplies the times.
+  # Outcome counters and correctness are always derived on the server from the
+  # submitted per-trial outcome; aggregate values are never accepted.
   def score(_setup, payload)
     list = payload["trials"].map do |trial|
-      { "rt_ms" => trial["rt_ms"], "correct" => !trial["rt_ms"].nil?, "phase" => nil }
+      outcome = trial["outcome"]
+      {
+        "outcome" => outcome,
+        "rt_ms" => outcome == "valid" ? trial["rt_ms"] : nil,
+        "correct" => outcome == "valid",
+        "phase" => nil
+      }
     end
-    { trials: list, misses: list.count { |trial| !trial["correct"] } }
+
+    {
+      trials: list,
+      misses: list.count { |trial| trial["outcome"] == "miss" },
+      false_starts: list.count { |trial| trial["outcome"] == "false_start" }
+    }
   end
 
   def primary_metric(result)
-    Games::Stats.median(trials(result).select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
+    Games::Stats.median(
+      trials(result).select { |trial| trial["outcome"] == "valid" }.map { |trial| trial["rt_ms"] }
+    )
   end
 
+  # Kept as the legacy single secondary scalar for existing session summaries.
+  # Insights reads the two distinct counters from the stored result.
   def secondary_metric(result)
     list = trials(result)
-    list.count { |trial| trial["correct"] == false }.to_f if list.any?
+    return if list.empty?
+
+    list.count { |trial| %w[miss false_start].include?(trial["outcome"]) }.to_f
+  end
+
+  def trial_outcome(trial)
+    case trial["outcome"]
+    when "valid" then :correct
+    when "miss" then :miss
+    when "false_start" then :wrong
+    end
   end
 
   private
 
   def valid_rt?(value)
-    value.nil? || (value.is_a?(Numeric) && value.between?(0, MAX_RT_MS))
+    value.is_a?(Numeric) && value.between?(1, RESPONSE_TIMEOUT_MS)
   end
 end
