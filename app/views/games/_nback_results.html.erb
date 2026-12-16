@@ -1,0 +1,24 @@
+<% if metrics.any? %>
+  <section data-nback-results class="mt-8">
+    <h2 class="font-bold text-xl"><%= t("games.nback.ui.results") %></h2>
+    <dl class="mt-3 space-y-2">
+      <div class="flex justify-between gap-4">
+        <dt><%= t("games.nback.ui.hit_rate") %></dt>
+        <dd class="font-medium tabular-nums"><%= metrics["hit_rate"].nil? ? "—" : "#{format_number(metrics["hit_rate"])}%" %> (<%= metrics["hits"] %>/<%= metrics["target_trials"] %>)</dd>
+      </div>
+      <div class="flex justify-between gap-4">
+        <dt><%= t("games.nback.ui.false_alarm_rate") %></dt>
+        <dd class="font-medium tabular-nums"><%= metrics["false_alarm_rate"].nil? ? "—" : "#{format_number(metrics["false_alarm_rate"])}%" %> (<%= metrics["false_alarms"] %>/<%= metrics["non_target_trials"] %>)</dd>
+      </div>
+      <div class="flex justify-between gap-4">
+        <dt><%= t("games.nback.ui.misses") %></dt>
+        <dd class="font-medium tabular-nums"><%= metrics["misses"] %></dd>
+      </div>
+      <div class="flex justify-between gap-4">
+        <dt><%= t("games.nback.ui.false_alarms") %></dt>
+        <dd class="font-medium tabular-nums"><%= metrics["false_alarms"] %></dd>
+      </div>
+    </dl>
+    <p class="mt-3 text-xs text-ink-muted"><%= t("games.nback.ui.denominator_note", targets: metrics["target_trials"], non_targets: metrics["non_target_trials"]) %></p>
+  </section>
+<% end %>
