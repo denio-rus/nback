@@ -17,6 +17,18 @@ module GameSessionsHelper
     return t("insights.no_metric") if game_session.metric.nil?
 
     primary = format_with_unit(game_session.metric, strategy.primary_unit)
+
+    if strategy.system_name == "reaction_time" &&
+        (game_session.result&.key?("misses") || game_session.result&.key?("false_starts"))
+      misses = game_session.result["misses"]
+      false_starts = game_session.result["false_starts"]
+      return t("insights.primary_with_two_secondaries", primary: primary,
+        first_label: t("games.reaction_time.ui.misses_label"),
+        first: misses.nil? ? "—" : format_with_unit(misses, "count"),
+        second_label: t("games.reaction_time.ui.false_starts_label"),
+        second: false_starts.nil? ? "—" : format_with_unit(false_starts, "count"))
+    end
+
     return primary if game_session.metric_secondary.nil? || strategy.secondary_unit.nil?
 
     t("insights.primary_with_secondary",
