@@ -44,7 +44,7 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     assert(neutral.all? { |trial| trial["word"] == "XXXX" && Games::StroopTestStrategy::COLORS.include?(trial["ink_color"]) })
   end
 
-  test "sequence avoids long condition runs and immediate repeated stimuli" do
+  test "sequence avoids long condition runs and triple repeated stimuli" do
     sequence = @setup["sequence"]
 
     sequence.each_cons(4) do |four|
