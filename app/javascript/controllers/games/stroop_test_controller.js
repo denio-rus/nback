@@ -27,22 +27,17 @@ export default class extends Controller {
     this.shownAt = null
     this.isGameActive = false
     this.hasAnswered = false
-    this.currentColor = null    
-
-    // this.updateStats()
+    this.currentColor = null
   }
 
   start() {
     this.resetGame()
     this.isGameActive = true
-
     this.startBtnTarget.classList.add("hidden")
-
     this.buttonsContainerTarget.classList.remove("hidden")
     this.buttonsContainerTarget.disabled = false
-
+    this.disableButtons()
     this.statusTarget.textContent = this.message("started")
-
     this.timers.set(() => this.showNextStimulus(), 1000)
   }
 
@@ -53,26 +48,22 @@ export default class extends Controller {
     }
 
     this.hasAnswered = false
-
     const current = this.sequenceValue[this.currentIndex]
-
-    this.currentColor = current[1]
-    this.stimulusTarget.textContent = current[0]
+    this.currentColor = current.ink_color
+    this.stimulusTarget.textContent = current.word
     this.paintStimulus(this.currentColor)
 
-    // symbols animation
     this.stimulusTarget.classList.remove("animate-pop")
-    void this.stimulusTarget.offsetWidth // force reflow
+    void this.stimulusTarget.offsetWidth
     this.stimulusTarget.classList.add("animate-pop")
 
     this.enableButtons()
     this.shownAt = performance.now()
-  
+
     this.timers.set(() => {
-      this.checkIfMissed();
+      this.checkIfMissed()
       this.stimulusTarget.textContent = "?"
       this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-accent")
-      
       this.currentIndex++
       this.showNextStimulus()
     }, this.stimulusDurationValue)
@@ -80,38 +71,43 @@ export default class extends Controller {
 
   selectColor(event) {
     if (!this.isGameActive || this.hasAnswered) return
-    
+
+    const reactionTime = Math.round(performance.now() - this.shownAt)
+    if (reactionTime > this.stimulusDurationValue) return
+
     const selectedColor = event.currentTarget.dataset.color
-
     this.hasAnswered = true
-    this.trials.push({ rt_ms: Math.round(performance.now() - this.shownAt), correct: this.currentColor === selectedColor, phase: null, answer: selectedColor })
+    this.trials.push({
+      rt_ms: reactionTime,
+      answer: selectedColor
+    })
 
-    if (this.currentColor != selectedColor) {
-      this.errorCount++;
-      this.flash("!bg-danger");
+    if (this.currentColor !== selectedColor) {
+      this.errorCount++
+      this.flash("!bg-danger")
     } else {
-      this.correctCount++;
-      this.flash("!bg-success");
+      this.correctCount++
+      this.flash("!bg-success")
     }
 
     this.updateStats()
     this.disableButtons()
   }
-  
+
   checkIfMissed() {
-    if (this.hasAnswered) return;
+    if (this.hasAnswered) return
 
-    this.trials.push({ rt_ms: null, correct: false, phase: null, answer: null })
-
-    this.errorCount++;
-    this.flash("!bg-danger");
+    this.trials.push({ rt_ms: null, answer: null })
+    this.errorCount++
+    this.flash("!bg-danger")
+    this.updateStats()
   }
 
   updateStats() {
     this.correctTarget.textContent = this.correctCount
     this.errorsTarget.textContent = this.errorCount
   }
-  
+
   finish() {
     this.isGameActive = false
     this.statusTarget.textContent = this.message("finished", { correct: this.correctCount, errors: this.errorCount })
@@ -128,13 +124,9 @@ export default class extends Controller {
 
   flash(colorClass) {
     this.stimulusTarget.classList.add(colorClass)
-
-    this.timers.set(() => {
-      this.stimulusTarget.classList.remove(colorClass)
-    }, 300)
+    this.timers.set(() => this.stimulusTarget.classList.remove(colorClass), 300)
   }
 
-  // The word is drawn in the stimulus color; the hue is the same in every theme.
   paintStimulus(colorName) {
     const classes = {
       red: "text-stimulus-red",
@@ -147,8 +139,6 @@ export default class extends Controller {
     if (colorClass) this.stimulusTarget.classList.add(colorClass)
   }
 
-  // One trial per stimulus. The server recounts "correct" from the stored
-  // sequence and the pressed color.
   async saveResults() {
     await submitResult(this.submitUrlValue, { trials: this.trials })
   }

@@ -6,6 +6,12 @@
 
   <p data-metric class="mt-6 text-4xl font-semibold"><%= primary_with_secondary(@game_session, @strategy) %></p>
 
+  <% if @strategy.system_name == "stroop_test" %>
+    <%= render "games/stroop_test_results",
+      condition_metrics: @strategy.condition_metrics(@game_session.result),
+      contrasts: @strategy.contrasts(@game_session.result) %>
+  <% end %>
+
   <% if @game_session.check_in && check_in_lines(@game_session.check_in).any? %>
     <section data-check-in class="mt-6">
       <h2 class="font-bold text-xl"><%= t(".check_in") %></h2>
