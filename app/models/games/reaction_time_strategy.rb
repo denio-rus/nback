@@ -3,6 +3,7 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
   TRIALS = 20
   FOREPERIOD_RANGE = 1_000..4_000
   RESPONSE_TIMEOUT_MS = 2_000
+  MAX_SIGNAL_DELAY_MS = 10_000
 
   def category = "vigilance"
   def spec_version = "reaction_time@2"
@@ -16,14 +17,14 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     }
   end
 
-  # Only per-trial outcomes and reaction times are accepted from the browser.
+  # The browser reports raw timing observations only. Outcome and RT are derived.
   def permitted_result_keys = []
-  def extra_trial_keys = [ :outcome ]
+  def extra_trial_keys = [ :signal_onset_ms, :response_ms ]
 
   def sample_payload(setup)
     {
-      "trials" => Array.new(setup["intervals"].size) do |index|
-        { "outcome" => "valid", "rt_ms" => 250 + index }
+      "trials" => setup["intervals"].each_with_index.map do |interval, index|
+        { "signal_onset_ms" => interval, "response_ms" => interval + 250 + index }
       end
     }
   end
@@ -32,30 +33,49 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     intervals = setup["intervals"]
     list = payload["trials"]
     return false unless intervals.is_a?(Array) && intervals.size == TRIALS
+    return false unless intervals.all? { |interval| interval.is_a?(Integer) && FOREPERIOD_RANGE.cover?(interval) }
     return false unless list.is_a?(Array) && list.size == intervals.size
 
-    list.all? do |trial|
+    list.each_with_index.all? do |trial, index|
       next false unless trial.is_a?(Hash)
 
-      case trial["outcome"]
-      when "valid"
-        valid_rt?(trial["rt_ms"])
-      when "miss", "false_start"
-        trial["rt_ms"].nil?
+      signal_onset = trial["signal_onset_ms"]
+      response = trial["response_ms"]
+      foreperiod = intervals[index]
+
+      if signal_onset.nil?
+        # No signal was shown: a response during the foreperiod is a false start.
+        response.is_a?(Numeric) && response.between?(0, foreperiod + RESPONSE_TIMEOUT_MS)
+      elsif signal_onset.is_a?(Numeric) && signal_onset.between?(foreperiod, foreperiod + MAX_SIGNAL_DELAY_MS)
+        # Signal shown: either no response (miss) or a response inside the window.
+        response.nil? || (
+          response.is_a?(Numeric) &&
+          response >= signal_onset &&
+          response <= signal_onset + RESPONSE_TIMEOUT_MS
+        )
       else
         false
       end
     end
   end
 
-  # Outcome counters and correctness are always derived on the server from the
-  # submitted per-trial outcome; aggregate values are never accepted.
-  def score(_setup, payload)
-    list = payload["trials"].map do |trial|
-      outcome = trial["outcome"]
+  # Derive outcomes and reaction times from raw timing observations on the server.
+  def score(setup, payload)
+    list = payload["trials"].each_with_index.map do |trial, index|
+      signal_onset = trial["signal_onset_ms"]
+      response = trial["response_ms"]
+      outcome =
+        if signal_onset.nil?
+          "false_start"
+        elsif response.nil?
+          "miss"
+        else
+          "valid"
+        end
+
       {
         "outcome" => outcome,
-        "rt_ms" => outcome == "valid" ? trial["rt_ms"] : nil,
+        "rt_ms" => outcome == "valid" ? response - signal_onset : nil,
         "correct" => outcome == "valid",
         "phase" => nil
       }
@@ -97,11 +117,5 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     when "miss" then :miss
     when "false_start" then :wrong
     end
-  end
-
-  private
-
-  def valid_rt?(value)
-    value.is_a?(Numeric) && value.between?(1, RESPONSE_TIMEOUT_MS)
   end
 end
