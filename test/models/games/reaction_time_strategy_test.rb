@@ -41,7 +41,8 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
 
   test "primary metric is the median of valid responses only" do
     result = @strategy.handle_result(@setup, result_with(
-      trial("valid", 200), trial("miss"), trial("false_start"), trial("valid", 300), trial("valid", 900)
+      trial("valid", 200), trial("miss"), trial("false_start"), trial("valid", 300), trial("valid", 900),
+      *Array.new(10) { trial("miss") }, *Array.new(5) { trial("false_start") }
     ))
 
     assert_equal 300.0, @strategy.primary_metric(result)
