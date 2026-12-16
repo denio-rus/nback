@@ -149,7 +149,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     end
   end
 
-  # Avoid long runs of one condition and immediate repetition of a word/ink pair.
+  # Avoid long condition runs and three identical word/ink stimuli in a row.
   def shuffle_without_long_condition_runs(sequence)
     100.times do
       shuffled = sequence.shuffle
