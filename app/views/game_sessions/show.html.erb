@@ -12,6 +12,8 @@
       contrasts: @strategy.contrasts(@game_session.result) %>
   <% elsif @strategy.system_name == "nback" %>
     <%= render "games/nback_results", metrics: @strategy.result_metrics(@game_session.result) %>
+  <% elsif @strategy.system_name == "adaptive_reaction_test" %>
+    <%= render "games/adaptive_reaction_test_results", series: @strategy.analytics_series(@game_session.result) %>
   <% end %>
 
   <% if @game_session.check_in && check_in_lines(@game_session.check_in).any? %>
@@ -25,7 +27,7 @@
     </section>
   <% end %>
 
-  <% if @blocks.any? && @strategy.primary_unit == "ms" %>
+  <% if @blocks.any? && @strategy.primary_unit == "ms" && @strategy.system_name != "adaptive_reaction_test" %>
     <%= render "blocks", blocks: @blocks, strategy: @strategy %>
   <% end %>
 

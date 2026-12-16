@@ -13,13 +13,10 @@ class Games::AdaptiveReactionTestStrategy < Games::BaseStrategy
   }.freeze
 
   def category = "executive"
-  def spec_version = "adaptive_reaction_test@1"
+  def spec_version = "adaptive_reaction_test@2"
   def primary_unit = "ms"
   def secondary_unit = "count"
   def phases = RULES.keys
-
-  # The rule changes between part 1 and part 2.
-  def switch_cost_phases = [ 1, 2 ]
 
   # sequence: per part a list of [delay_ms, color]. rules is sent to the browser
   # for the on-screen hint; the server scores with RULES.
@@ -59,6 +56,29 @@ class Games::AdaptiveReactionTestStrategy < Games::BaseStrategy
     { trials: list }
   end
 
+  # Session-level analytics consumed by Insights.
+  def analytics_points(result)
+    [
+      { metric: "median_rt", value: primary_metric(result), unit: "ms" },
+      { metric: "errors", value: secondary_metric(result), unit: "count" }
+    ].reject { |point| point[:value].nil? }
+  end
+
+  # Within-session progressions and counts needed to interpret their values.
+  def analytics_series(result)
+    list = trials(result)
+    by_phase = phases.index_with { |phase| list.select { |trial| trial["phase"] == phase } }
+    valid_by_phase = by_phase.transform_values do |phase_trials|
+      phase_trials.select { |trial| trial["correct"] == true && trial["rt_ms"].is_a?(Numeric) }
+    end
+
+    [
+      series("median_rt", "ms") { |phase| Games::Stats.median(valid_by_phase.fetch(phase).map { |trial| trial["rt_ms"] }) },
+      series("errors", "count") { |phase| by_phase.fetch(phase).count { |trial| trial["correct"] == false } },
+      series("trial_count", "count") { |phase| by_phase.fetch(phase).size },
+      series("valid_responses", "count") { |phase| valid_by_phase.fetch(phase).size }
+    ]
+  end
   def primary_metric(result)
     Games::Stats.median(trials(result).select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
   end
@@ -70,6 +90,13 @@ class Games::AdaptiveReactionTestStrategy < Games::BaseStrategy
 
   private
 
+  def series(metric, unit)
+    {
+      metric: metric,
+      unit: unit,
+      measurements: phases.map { |phase| { x: phase, value: yield(phase), phase: phase } }
+    }
+  end
   # [phase, color] for every stimulus of the stored sequence, in play order.
   def expected_stimuli(setup)
     sequence = setup["sequence"]

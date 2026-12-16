@@ -1,0 +1,36 @@
+<% metrics = series.index_by { |item| item[:metric] } %>
+<% median_rt = metrics.fetch("median_rt")[:measurements] %>
+<% errors = metrics.fetch("errors")[:measurements] %>
+<% trial_counts = metrics.fetch("trial_count")[:measurements] %>
+<% valid_responses = metrics.fetch("valid_responses")[:measurements] %>
+
+<section data-adaptive-phase-results class="mt-8">
+  <h2 class="font-bold text-xl"><%= t("games.adaptive_reaction_test.ui.results_title") %></h2>
+  <div class="overflow-x-auto mt-3">
+    <table class="w-full text-sm text-left">
+      <thead>
+        <tr class="border-b border-ink-muted/30">
+          <th class="py-2 pr-4"><%= t("games.adaptive_reaction_test.ui.phase_header") %></th>
+          <th class="py-2 pr-4"><%= t("games.adaptive_reaction_test.ui.median_rt") %></th>
+          <th class="py-2 pr-4"><%= t("games.adaptive_reaction_test.ui.correct_responses") %></th>
+          <th class="py-2"><%= t("games.adaptive_reaction_test.ui.errors") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% [ 1, 2, 3 ].each do |phase| %>
+          <% median = median_rt.find { |measurement| measurement[:phase] == phase } %>
+          <% error_count = errors.find { |measurement| measurement[:phase] == phase } %>
+          <% trial_count = trial_counts.find { |measurement| measurement[:phase] == phase } %>
+          <% valid_count = valid_responses.find { |measurement| measurement[:phase] == phase } %>
+          <tr data-phase-row class="border-b border-ink-muted/20">
+            <th scope="row" class="py-2 pr-4 font-medium"><%= t("games.adaptive_reaction_test.ui.phase", phase: phase) %></th>
+            <td class="py-2 pr-4"><%= median[:value].nil? ? "—" : format_with_unit(median[:value], "ms") %></td>
+            <td class="py-2 pr-4"><%= format_number(valid_count[:value]) %> / <%= format_number(trial_count[:value]) %></td>
+            <td class="py-2"><%= format_number(error_count[:value]) %> / <%= format_number(trial_count[:value]) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3 text-sm text-ink-muted"><%= t("games.adaptive_reaction_test.ui.interpretation") %></p>
+</section>

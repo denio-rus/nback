@@ -193,7 +193,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     assert_select "[data-check-in]", 0
   end
 
-  test "adaptive test shows one block per part and the switch cost" do
+  test "adaptive test shows overall metrics and descriptive phase results" do
     sign_in_as(@user)
     adaptive = Game.find_by!(system_name: "adaptive_reaction_test")
     trials = [ [ 1, 300 ], [ 1, 340 ], [ 2, 450 ], [ 2, 470 ], [ 3, 320 ], [ 3, 330 ] ].map do |phase, rt|
@@ -201,9 +201,18 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     end
     get game_session_path(finished_session(trials: trials, game: adaptive))
 
-    assert_equal [ "Part 1: median 320 ms, errors 0%", "Part 2: median 460 ms, errors 0%",
-                   "Part 3: median 325 ms, errors 0%" ], block_texts
-    assert_equal "Difference between medians of parts 1 and 2: 140 ms", css_select("[data-switch-cost]").first.text.squish
+    assert_response :success
+    assert_equal "335 ms (errors: 0)", metric_text
+    assert_select "[data-adaptive-phase-results]"
+    assert_select "[data-phase-row]", 3
+    assert_includes response.body, "Phase 1"
+    assert_includes response.body, "Phase 2"
+    assert_includes response.body, "Phase 3"
+    assert_includes response.body, "Correct responses"
+    assert_includes response.body, "2 / 2"
+    assert_includes response.body, "Differences may reflect rule reversal"
+    assert_select "[data-block]", 0
+    assert_select "[data-switch-cost]", 0
   end
 
   test "switch cost is absent for other games" do
