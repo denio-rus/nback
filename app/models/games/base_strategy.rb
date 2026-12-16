@@ -80,7 +80,7 @@ class Games::BaseStrategy
     ].reject { |point| point[:value].nil? || point[:unit].nil? }
   end
 
-  # Normalized within-session progressions consumed by Insights.
+  # Normalized within-session progressions available to Insights.
   def analytics_series(_result) = []
 
   def system_name

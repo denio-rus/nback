@@ -79,6 +79,7 @@ class Games::AdaptiveReactionTestStrategy < Games::BaseStrategy
       series("valid_responses", "count") { |phase| valid_by_phase.fetch(phase).size }
     ]
   end
+
   def primary_metric(result)
     Games::Stats.median(trials(result).select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
   end
@@ -97,6 +98,7 @@ class Games::AdaptiveReactionTestStrategy < Games::BaseStrategy
       measurements: phases.map { |phase| { x: phase, value: yield(phase), phase: phase } }
     }
   end
+
   # [phase, color] for every stimulus of the stored sequence, in play order.
   def expected_stimuli(setup)
     sequence = setup["sequence"]

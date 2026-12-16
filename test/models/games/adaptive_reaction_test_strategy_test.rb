@@ -141,6 +141,8 @@ class Games::AdaptiveReactionTestStrategyTest < ActiveSupport::TestCase
     result = @strategy.handle_result(FIXED_SETUP, { "trials" => answers })
     series = @strategy.analytics_series(result).index_by { |item| item[:metric] }
 
+    assert_equal "ms", series.fetch("median_rt")[:unit]
+    assert_equal "count", series.fetch("errors")[:unit]
     assert_equal [
       { x: 1, value: 500.0, phase: 1 },
       { x: 2, value: 800, phase: 2 },
@@ -161,6 +163,7 @@ class Games::AdaptiveReactionTestStrategyTest < ActiveSupport::TestCase
     assert_equal [ 0, 0, 0 ], series.fetch("valid_responses")[:measurements].map { |item| item[:value] }
     assert_equal [ 2, 2, 2 ], series.fetch("errors")[:measurements].map { |item| item[:value] }
   end
+
   test "validation rejects a wrong number of trials" do
     [ 0, 5, 7, 105 ].each do |size|
       payload = { "trials" => Array.new(size) { trial(1, "red", "a") } }
