@@ -108,8 +108,8 @@ The standard game flow is:
 6. The Stimulus controller runs the game and collects trial-level user actions.
 7. The browser posts the result payload to the session's submit_result endpoint.
 8. The strategy permits the expected input shape, validates it against the persisted setup, and calculates trusted metrics on the server.
-9. Rails stores the result, completion timestamp, and extracted metrics.
-10. The result page and personal insights read the persisted server-side data.
+9. Rails stores the result, completion timestamp, and extracted metrics, and responds with the server-rendered result partial.
+10. The browser shows that server-rendered result; the owner's result page and personal insights read the persisted server-side data.
 
 The browser is responsible for interaction and collecting user actions. It is not the authority for correctness or final metrics where the server can recompute them.
 

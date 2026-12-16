@@ -1,4 +1,5 @@
 require_relative "application_system_test_case"
+require_relative "../test_helpers/result_fetch_stub"
 
 # Plays the real N-back game in headless Chrome: localized instructions,
 # autonomous stimulus playback, and one persisted result submission.
@@ -93,5 +94,59 @@ class NbackGameTest < ApplicationSystemTestCase
     metrics = session.reload.result["metrics"]
     assert_equal 1, metrics["false_alarms"]
     assert_equal 0, metrics["hits"]
+  end
+
+  def status_text
+    find("[data-games--nback-target='status']").text
+  end
+
+  def play_to_the_end
+    click_on "Start"
+  end
+
+  test "the server-rendered result replaces the live counters when the game ends" do
+    start_game(:en)
+    set_stimulus_duration(10)
+    assert_selector "[data-games--nback-target='liveStats']"
+    play_to_the_end
+
+    assert_selector "[data-games--nback-target='serverResult'] [data-nback-results]", wait: 30
+    assert_selector "[data-games--nback-target='serverResult'] [data-metric]"
+    assert_equal I18n.t("games.nback.ui.finished", locale: :en), status_text
+    assert_no_match(/\d/, status_text)
+    assert_no_selector "[data-games--nback-target='liveStats']"
+    assert_no_text "Hits:"
+  end
+
+  test "the exact server fragment is shown and no local figure stands in for it" do
+    start_game(:en)
+    ResultFetchStub.install(page, html: "<p data-stub-result>SERVER</p>")
+    set_stimulus_duration(10)
+    play_to_the_end
+
+    assert_selector "[data-games--nback-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 30
+    assert_no_selector "[data-nback-results]"
+    assert_equal I18n.t("games.nback.ui.finished", locale: :en), status_text
+    assert_no_selector "[data-games--nback-target='liveStats']"
+  end
+
+  test "a failed submission shows an unconfirmed message and no result" do
+    start_game(:en)
+    set_stimulus_duration(10)
+    assert_selector "[data-games--nback-target='liveStats']"
+    controller = find("[data-controller='games--nback']", visible: true)
+    page.execute_script(
+      "arguments[0].setAttribute(arguments[1], arguments[2])",
+      controller,
+      "data-games--nback-submit-url-value",
+      "/no_such_path/submit_result"
+    )
+    play_to_the_end
+
+    assert_text I18n.t("games.nback.ui.submission_failed", locale: :en), wait: 30
+    assert_no_selector "[data-nback-results]"
+    assert_no_selector "[data-metric]"
+    assert_no_selector "[data-games--nback-target='liveStats']"
+    assert_no_text "Game over!"
   end
 end

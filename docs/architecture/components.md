@@ -164,7 +164,7 @@ The main flow is:
 5. **Browser interaction:** the Stimulus controller runs the game and collects trial-level input.
 6. **Submission:** the browser posts the collected result to the session's result endpoint.
 7. **Server processing:** the controller resolves the same game/session pair and invokes `handle_result` on that game's strategy.
-8. **Persistence:** the processed result, completion time, and derived metrics are saved.
+8. **Persistence:** the processed result, completion time, and derived metrics are saved. The success response carries the rendered result partial (see 6.2).
 9. **Read:** the owner can view the completed-session breakdown; personal trends load completed sessions for the selected game.
 
 The persisted setup is essential: it is the reference against which the server validates and scores the submission. Do not regenerate it when processing a result.
@@ -185,6 +185,20 @@ Treat such changes as cross-component changes. Review existing stored-result rea
 ### 6.2. Completion and Failure Semantics
 
 The session endpoint rejects a submission when the session is already marked completed. The browser helper `submitResult` returns a structured success/failure response rather than throwing, so the game controller is responsible for handling that outcome.
+
+**Response contract of `submit_result`:**
+- Success: `200` with `{ "html": "<server-rendered partial>" }`. The fragment comes from `app/views/game_sessions/_result.html.erb`, rendered with `render_to_string(..., formats: [:html])`. It is the same partial that `game_sessions/show.html.erb` renders for the owner's breakdown, so the figures shown right after play and on the breakdown page come from one template. The fragment contains no owner-only links, and anonymous submission works without authentication.
+- Failure: `409 { "error": "already_submitted" }` for a completed session, `422 { "error": ... }` for an invalid submission or a failed save, and `404` when the game/session lookup fails. Failure bodies never contain `html`.
+
+**Browser handling:** each game controller (`nback`, `stroop_test`, `adaptive_reaction_test`, `reaction_time`) submits once, when the game ends.
+- `resultHtml(response)` returns the HTML string only when `response.ok === true` and `response.body.html` is a non-empty string; otherwise it returns `null`.
+- On a string, the controller inserts it as-is into the `serverResult` target. The HTML is server-rendered ERB output, not user input.
+- On `null` (any failure, or an HTTP 200 without usable `html`), the controller shows the game's failure message (`submission_failed` or `save_failed`). All four games say the result could not be confirmed and never claim it was saved, because the outcome is unknown to the browser.
+- There is no automatic retry and no retry button: a retry needs a server idempotency contract (see `docs/development/test-strategy.md` §8.3). The N-back, Stroop and Adaptive messages ask the player to reload the page; the Reaction Time message asks the player to check their history before starting another test.
+- Each controller sets a `disconnected` flag in `disconnect()`. A response that arrives after Turbo navigation writes nothing to the DOM.
+- Live in-play counters (N-back hits/misses/false alarms, Stroop correct/errors) and the Reaction Time per-trial list are hidden when the game ends, so the server result is the only final figure. The final status message does not use local counters.
+
+The browser system tests stub the submit response with `test/test_helpers/result_fetch_stub.rb`.
 
 When modifying this flow, explicitly verify:
 - what the UI displays while submission is pending;
@@ -211,7 +225,7 @@ A game controller under `app/javascript/controllers/games/` owns browser interac
 - maintaining temporary in-browser session state;
 - submitting the collected payload to the Rails endpoint.
 
-It should not be treated as an authority for correctness or final metrics. The server validates and scores the result.
+It should not be treated as an authority for correctness or final metrics. The server validates and scores the result; after submission the controller displays the server-rendered result fragment instead of computing final figures itself (see 6.2).
 
 ### 7.3. Shared JavaScript Helpers
 
@@ -219,7 +233,8 @@ It should not be treated as an authority for correctness or final metrics. The s
 - localized message lookup and placeholder substitution;
 - locale-aware number formatting;
 - cancellable timers;
-- the JSON result-submission helper.
+- the JSON result-submission helper (`submitResult`);
+- `resultHtml`, which extracts the server-rendered result HTML from a `submitResult` response, or returns `null` on any failure.
 
 This module intentionally has no Stimulus controller suffix and no DOM access at module load time, allowing selected helpers to be tested with Node's built-in test runner. Keep shared browser helpers independent of individual game rules.
 

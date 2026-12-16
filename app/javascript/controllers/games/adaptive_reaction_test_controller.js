@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
-import { t, createTimers, submitResult } from "controllers/games/base"
+import { t, createTimers, submitResult, resultHtml } from "controllers/games/base"
 
 // Three parts, two buttons. The circle turns red or green after a pause; the
 // rule (which button answers which color) is shown before each part and stays
@@ -8,7 +8,7 @@ import { t, createTimers, submitResult } from "controllers/games/base"
 const STIMULUS_CLASSES = { red: "bg-stimulus-red", green: "bg-stimulus-green" }
 
 export default class extends Controller {
-  static targets = ["circle", "status", "rule", "startBtn", "continueBtn", "answerButtons", "answerBtn"]
+  static targets = ["circle", "status", "rule", "startBtn", "continueBtn", "answerButtons", "answerBtn", "serverResult"]
   static values = {
     submitUrl: String,
     messages: Object,
@@ -18,16 +18,19 @@ export default class extends Controller {
   }
 
   connect() {
+    this.disconnected = false
     this.timers = createTimers()
     this.part = 0
     this.trials = []
   }
 
   disconnect() {
+    this.disconnected = true
     this.timers.clearAll()
   }
 
   start() {
+    this.serverResultTarget.innerHTML = ""
     this.startBtnTarget.classList.add("hidden")
     this.part = 0
     this.trials = []
@@ -112,12 +115,23 @@ export default class extends Controller {
 
   finish() {
     this.answerButtonsTarget.classList.add("hidden")
-    this.statusTarget.textContent = this.message("finished")
+    this.statusTarget.textContent = this.message("saving")
     this.saveResults()
   }
 
   async saveResults() {
-    await submitResult(this.submitUrlValue, { trials: this.trials })
+    const response = await submitResult(this.submitUrlValue, { trials: this.trials })
+    if (this.disconnected) return
+
+    const html = resultHtml(response)
+    if (html === null) {
+      this.statusTarget.textContent = this.message("save_failed")
+      return
+    }
+
+    // html is server-rendered ERB output returned by resultHtml, so it is trusted.
+    this.serverResultTarget.innerHTML = html
+    this.statusTarget.textContent = this.message("finished")
   }
 
   showRule() {

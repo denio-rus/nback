@@ -35,9 +35,15 @@
     </button>
   </div>
 
-  <div class="mt-8 flex justify-center gap-6 text-center text-sm text-ink-muted">
-    <div><%= t("games.nback.ui.hits") %>: <span data-games--nback-target="hits">0</span></div>
-    <div><%= t("games.nback.ui.misses") %>: <span data-games--nback-target="misses">0</span></div>
-    <div><%= t("games.nback.ui.false_alarms") %>: <span data-games--nback-target="falseAlarms">0</span></div>
+  <div data-games--nback-target="serverResult" aria-live="polite"></div>
+
+  <%# Live in-play feedback only; the controller hides it when the game ends. %>
+  <%# The wrapper has no display utility, so the hidden attribute is not overridden. %>
+  <div data-games--nback-target="liveStats">
+    <div class="mt-8 flex justify-center gap-6 text-center text-sm text-ink-muted">
+      <div><%= t("games.nback.ui.hits") %>: <span data-games--nback-target="hits">0</span></div>
+      <div><%= t("games.nback.ui.misses") %>: <span data-games--nback-target="misses">0</span></div>
+      <div><%= t("games.nback.ui.false_alarms") %>: <span data-games--nback-target="falseAlarms">0</span></div>
+    </div>
   </div>
 </div>

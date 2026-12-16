@@ -55,7 +55,9 @@ class GameSessionsController < ApplicationController
       metric: strategy.primary_metric(result),
       metric_secondary: strategy.secondary_metric(result)
     )
-      render json: @game_session, status: :ok
+      render json: { html: render_to_string(partial: "game_sessions/result", formats: [ :html ],
+                                            locals: { game_session: @game_session, strategy: strategy }) },
+             status: :ok
     else
       render json: @game_session.errors, status: :unprocessable_entity
     end

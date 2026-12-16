@@ -10,7 +10,9 @@ en:
         started: "The game has started..."
         correct: "Correct"
         errors: "Errors"
-        finished: "Game over! Correct: %{correct} | Errors: %{errors}"
+        saving: "Saving results..."
+        finished: "Game over! The result calculated by the server is shown below."
+        save_failed: "The result could not be confirmed. Please reload the page before trying again."
         colors:
           red: "Red"
           green: "Green"

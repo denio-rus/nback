@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs"
 // The app has no package.json (importmap, no bundler), so Node would treat the
 // .js file as CommonJS. Load its source as an ES module through a data URL.
 const source = readFileSync(new URL("../../app/javascript/controllers/games/base.js", import.meta.url), "utf8")
-const { t, formatNumber, createTimers, submitResult } =
+const { t, formatNumber, createTimers, submitResult, resultHtml } =
   await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`)
 
 test("t returns the message for a key", () => {
@@ -98,3 +98,31 @@ test("submitResult survives a network error", async () => {
 
   assert.deepEqual(response, { ok: false, status: 0, body: null })
 })
+
+test("resultHtml returns the html string of a successful response", () => {
+  assert.equal(resultHtml({ ok: true, status: 200, body: { html: "<p>x</p>" } }), "<p>x</p>")
+})
+
+test("resultHtml returns null when the body is null or has no html", () => {
+  assert.equal(resultHtml({ ok: true, status: 200, body: null }), null)
+  assert.equal(resultHtml({ ok: true, status: 200, body: undefined }), null)
+  assert.equal(resultHtml({ ok: true, status: 200, body: "text" }), null)
+  assert.equal(resultHtml({ ok: true, status: 200, body: { id: 1 } }), null)
+})
+
+test("resultHtml returns null for an empty or non-string html", () => {
+  assert.equal(resultHtml({ ok: true, status: 200, body: { html: "" } }), null)
+  assert.equal(resultHtml({ ok: true, status: 200, body: { html: 42 } }), null)
+})
+
+test("resultHtml returns null for a failed response, even if the body has html", () => {
+  assert.equal(resultHtml({ ok: false, status: 409, body: { html: "<p>x</p>" } }), null)
+  assert.equal(resultHtml({ ok: false, status: 409, body: { error: "already_submitted" } }), null)
+})
+
+test("resultHtml returns null for the network error shape and a missing response", () => {
+  assert.equal(resultHtml({ ok: false, status: 0, body: null }), null)
+  assert.equal(resultHtml(undefined), null)
+  assert.equal(resultHtml(null), null)
+})
+
