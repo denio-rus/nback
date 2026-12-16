@@ -3,119 +3,171 @@ require "test_helper"
 class Games::NbackStrategyTest < ActiveSupport::TestCase
   setup do
     @strategy = Games::NbackStrategy.new
-    @setup = JSON.parse(@strategy.setup_game.to_json)
+    @setup = JSON.parse(@strategy.setup_game(seed: 123).to_json)
     @payload = @strategy.sample_payload(@setup)
   end
 
-  test "metadata follows the contract" do
+  FIXED_SEQUENCE = begin
+    targets = (2..13).to_a
+    sequence = [ 1, 2 ]
+    (2...50).each do |index|
+      sequence << if targets.include?(index)
+        sequence[index - 2]
+      else
+        (sequence[index - 2] % 9) + 1
+      end
+    end
+    sequence.freeze
+  end
+  FIXED_SETUP = {
+    "sequence" => FIXED_SEQUENCE,
+    "n" => 2,
+    "stimulus_duration" => 1_500
+  }.freeze
+
+  def answers(*pressed)
+    { "trials" => pressed.map { |flag| { "pressed" => flag } } }
+  end
+
+  test "metadata follows the strategy contract" do
     assert_equal "memory", @strategy.category
     assert_equal "nback@1", @strategy.spec_version
     assert_equal "%", @strategy.primary_unit
-    assert_equal "count", @strategy.secondary_unit
+    assert_equal "%", @strategy.secondary_unit
   end
 
-  test "setup has a 20 step sequence of digits and n of 2" do
-    assert_equal 20, @setup["sequence"].size
-    assert(@setup["sequence"].all? { |digit| (1..9).cover?(digit) })
+  test "setup contains 50 digits with exactly 12 targets and 38 non-targets" do
+    sequence = @setup.fetch("sequence")
+    targets = sequence.each_index.count { |index| index >= 2 && sequence[index] == sequence[index - 2] }
+
+    assert_equal 50, sequence.size
+    assert(sequence.all? { |digit| (1..9).cover?(digit) })
     assert_equal 2, @setup["n"]
+    assert_equal 1_500, @setup["stimulus_duration"]
+    assert_equal 12, targets
+    assert_equal 38, sequence.size - targets
+    assert_not @strategy.send(:target?, sequence, 0)
+    assert_not @strategy.send(:target?, sequence, 1)
+    assert_equal 12, sequence.each_index.count { |index| index >= 2 && sequence[index] == sequence[index - 2] }
   end
 
-  # Fixed material: with n = 2 the stimuli at indexes 2 and 3 repeat the one two steps back.
-  FIXED_SETUP = { "sequence" => [ 1, 2, 1, 2, 3, 3 ], "n" => 2 }.freeze
-
-  def answers(*pressed)
-    { "trials" => pressed.map { |flag| { "rt_ms" => nil, "correct" => true, "phase" => nil, "pressed" => flag } } }
+  test "the sequence generator is deterministic for a supplied seed" do
+    assert_equal @strategy.setup_game(seed: 987), @strategy.setup_game(seed: 987)
+    assert_not_equal @strategy.setup_game(seed: 987), @strategy.setup_game(seed: 988)
   end
 
-  test "sample payload passes validation and sends one trial per stimulus" do
+  test "sample payload contains one response for every stimulus and passes validation" do
+    assert_equal 50, @payload["trials"].size
     assert @strategy.validate_result(@setup, @payload)
-    assert_equal 20, @payload["trials"].size
   end
 
-  test "score marks a pressed match on a real match as correct" do
-    trials = @strategy.score(FIXED_SETUP, answers(false, false, true, true, false, false))[:trials]
+  test "server classifies targets only by equality with the digit two positions earlier" do
+    sequence = FIXED_SETUP.fetch("sequence")
+    sequence.each_index do |index|
+      expected = index >= 2 && sequence[index] == sequence[index - 2]
+      scored = @strategy.score(FIXED_SETUP, answers(*Array.new(50, false)))[:trials][index]
 
-    assert(trials.all? { |trial| trial["correct"] })
+      assert_equal expected, scored["target"], "stimulus #{index + 1}"
+    end
   end
 
-  test "score marks a missed match and a false alarm as errors" do
-    trials = @strategy.score(FIXED_SETUP, answers(true, false, false, true, true, false))[:trials]
+  test "score calculates hit rate, false alarm rate, misses and false alarms with their own denominators" do
+    pressed = Array.new(50, false)
+    pressed[2] = true  # One hit.
+    pressed[3] = false # One miss.
+    pressed[14] = true # One false alarm.
 
-    assert_equal [ false, true, false, true, false, true ], trials.map { |trial| trial["correct"] }
+    result = @strategy.handle_result(FIXED_SETUP, answers(*pressed))
+    metrics = @strategy.result_metrics(result)
+
+    assert_equal 12, metrics["target_trials"]
+    assert_equal 38, metrics["non_target_trials"]
+    assert_equal 1, metrics["hits"]
+    assert_equal 11, metrics["misses"]
+    assert_equal 1, metrics["false_alarms"]
+    assert_in_delta 8.3, metrics["hit_rate"], 0.05
+    assert_in_delta 2.6, metrics["false_alarm_rate"], 0.05
+    assert_equal metrics["hit_rate"], @strategy.primary_metric(result)
+    assert_equal metrics["false_alarm_rate"], @strategy.secondary_metric(result)
   end
 
-  test "the first n stimuli have nothing to match, so a press is an error" do
-    trials = @strategy.score(FIXED_SETUP, answers(true, true, true, true, false, false))[:trials]
+  test "all non-target omissions are correct rejections and all target omissions are misses" do
+    result = @strategy.handle_result(FIXED_SETUP, answers(*Array.new(50, false)))
+    metrics = @strategy.result_metrics(result)
 
-    assert_equal [ false, false, true, true, true, true ], trials.map { |trial| trial["correct"] }
+    assert_equal 0, metrics["hits"]
+    assert_equal 12, metrics["misses"]
+    assert_equal 0, metrics["false_alarms"]
+    assert_equal 0.0, metrics["hit_rate"]
+    assert_equal 0.0, metrics["false_alarm_rate"]
+    assert_equal :miss, @strategy.trial_outcome(result["trials"][2])
+    assert_equal :correct, @strategy.trial_outcome(result["trials"][14])
   end
 
-  test "score stores nil rt and no phase and drops the client flag" do
-    trial = @strategy.score(FIXED_SETUP, answers(false, false, true, true, false, false))[:trials].first
+  test "a response to a non-target is a false alarm and a wrong trial" do
+    pressed = Array.new(50, false)
+    pressed[14] = true
+    result = @strategy.handle_result(FIXED_SETUP, answers(*pressed))
 
-    assert_equal({ "rt_ms" => nil, "correct" => true, "phase" => nil, "pressed" => false }, trial)
+    assert_equal :wrong, @strategy.trial_outcome(result["trials"][14])
+    assert_equal 1, @strategy.result_metrics(result)["false_alarms"]
   end
 
-  test "a forged correct flag and forged totals do not change the result" do
-    forged = answers(true, true, true, true, true, true).merge("correct" => 6, "errors" => 0, "total_trials" => 6)
-    forged["trials"].each { |trial| trial["correct"] = true }
-    result = @strategy.handle_result(FIXED_SETUP, forged)
+  test "client-supplied correctness and aggregate metrics cannot change server scoring" do
+    raw = answers(*Array.new(50, true)).merge(
+      "metrics" => { "hit_rate" => 0, "false_alarm_rate" => 0 },
+      "hit_rate" => 0,
+      "false_alarms" => 0
+    )
+    raw["trials"].each { |trial| trial["correct"] = true }
 
-    assert_equal 2, result["trials"].count { |trial| trial["correct"] }
-    assert_in_delta 33.3, @strategy.primary_metric(result), 0.05
-    assert_equal 4.0, @strategy.secondary_metric(result)
-    assert_not result.key?("errors")
+    result = @strategy.handle_result(FIXED_SETUP, raw)
+    metrics = @strategy.result_metrics(result)
+
+    assert_equal 12, metrics["hits"]
+    assert_equal 38, metrics["false_alarms"]
+    assert_equal 100.0, metrics["hit_rate"]
+    assert_equal 100.0, metrics["false_alarm_rate"]
+    assert_equal %w[format metrics trials], result.keys.sort
   end
 
-  test "primary metric is the share of correct answers in percent" do
-    result = { "trials" => [ { "correct" => true }, { "correct" => true }, { "correct" => true }, { "correct" => false } ] }
+  test "analytics points expose rates, event counts and denominators" do
+    result = @strategy.handle_result(FIXED_SETUP, @payload)
+    points = @strategy.analytics_points(result)
 
-    assert_equal 75.0, @strategy.primary_metric(result)
+    assert_equal %w[false_alarm_rate false_alarms hit_rate hits misses non_target_trials target_trials],
+      points.map { |point| point[:metric] }.sort
   end
 
-  test "secondary metric is the number of errors" do
-    result = { "trials" => [ { "correct" => false }, { "correct" => true }, { "correct" => false } ] }
+  test "validation rejects malformed or tampered setup" do
+    invalid_setups = [
+      FIXED_SETUP.merge("n" => 3),
+      FIXED_SETUP.merge("stimulus_duration" => 100),
+      FIXED_SETUP.merge("sequence" => FIXED_SEQUENCE.first(49)),
+      FIXED_SETUP.merge("sequence" => Array.new(50, 1)),
+      FIXED_SETUP.merge("sequence" => FIXED_SEQUENCE.first(49) + [ 10 ])
+    ]
 
-    assert_equal 2.0, @strategy.secondary_metric(result)
+    invalid_setups.each do |setup|
+      assert_not @strategy.validate_result(setup, answers(*Array.new(50, false)))
+    end
   end
 
-  test "metrics are nil without trials" do
-    assert_nil @strategy.primary_metric({})
-    assert_nil @strategy.primary_metric({ "trials" => [] })
-    assert_nil @strategy.secondary_metric({})
-  end
-
-  test "validation rejects a wrong number of trials" do
-    [ 0, 5, 7, 21 ].each do |size|
+  test "validation rejects a wrong number of responses" do
+    [ 0, 2, 49, 51 ].each do |size|
       assert_not @strategy.validate_result(FIXED_SETUP, answers(*Array.new(size, false))), "size #{size}"
     end
   end
 
-  test "validation rejects malformed trials" do
-    good = { "rt_ms" => nil, "correct" => true, "phase" => nil, "pressed" => false }
-    bad = [
-      "text", nil, 6, {},
-      Array.new(6, 5), Array.new(6, nil),
-      Array.new(6) { good.merge("pressed" => "yes") }, Array.new(6) { good.merge("pressed" => nil) },
-      Array.new(6) { good.except("pressed") }, Array.new(6) { good.merge("rt_ms" => 300) }
-    ]
-    bad.each do |trials|
-      assert_not @strategy.validate_result(FIXED_SETUP, { "trials" => trials }), trials.inspect
+  test "validation rejects malformed response values" do
+    [ nil, "yes", 1, 0 ].each do |value|
+      payload = answers(*Array.new(50, false))
+      payload["trials"][0]["pressed"] = value
+      assert_not @strategy.validate_result(FIXED_SETUP, payload), value.inspect
     end
   end
 
-  test "handle_result drops unknown keys, unknown trial keys and the legacy totals" do
-    raw = @payload.deep_dup.merge("evil" => 1, "correct" => 20, "errors" => 0, "total_trials" => 20)
-    raw["trials"][0]["hack"] = 1
-    result = @strategy.handle_result(@setup, raw)
-
-    assert_equal %w[format trials], result.keys.sort
-    assert_not result["trials"][0].key?("hack")
-  end
-
-  test "trial_outcome: a missed match is a miss, a false alarm is wrong" do
-    assert_equal :correct, @strategy.trial_outcome({ "correct" => true, "pressed" => false })
-    assert_equal :miss, @strategy.trial_outcome({ "correct" => false, "pressed" => false })
-    assert_equal :wrong, @strategy.trial_outcome({ "correct" => false, "pressed" => true })
+  test "zero denominators produce nil rates" do
+    assert_nil @strategy.send(:percentage, 0, 0)
   end
 end

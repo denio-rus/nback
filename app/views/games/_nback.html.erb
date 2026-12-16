@@ -1,4 +1,4 @@
-<div data-controller="games--nback" 
+<div data-controller="games--nback"
      data-games--nback-submit-url-value="<%= submit_result_game_game_session_path(@game, @game_session) %>"
      data-games--nback-messages-value="<%= t("games.nback.ui").to_json %>"
      data-games--nback-n-value="<%= @game_session.setup_game["n"] %>"
@@ -7,11 +7,12 @@
 
   <h1 class="text-3xl font-bold mb-6 text-center"><%= t("games.nback.ui.title", n: @game_session.setup_game["n"]) %></h1>
 
+  <p class="mb-6 text-sm text-ink-muted"><%= t("games.nback.ui.instructions") %></p>
+
   <p data-games--nback-target="status" class="text-xl mb-8">
     <%= t("games.nback.ui.press_start") %>
   </p>
 
-  <!-- current stimulus -->
   <div class="flex justify-center mb-8">
     <div data-games--nback-target="stimulus"
          class="w-40 h-40 bg-surface-raised border border-line text-ink text-7xl flex items-center justify-center rounded-3xl font-bold transition-all">
@@ -19,7 +20,6 @@
     </div>
   </div>
 
-  <!-- controls -->
   <div class="flex justify-center gap-4">
     <button data-action="click->games--nback#start"
             data-games--nback-target="startBtn"
@@ -29,14 +29,15 @@
 
     <button data-action="click->games--nback#match"
             data-games--nback-target="matchBtn"
-            class="px-8 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-2xl text-lg font-semibold">
+            disabled
+            class="px-8 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-2xl text-lg font-semibold disabled:opacity-50">
       <%= t("games.nback.ui.match") %>
     </button>
   </div>
 
-  <!-- results -->
-  <div class="mt-8 text-center text-sm text-ink-muted">
-    <%= t("games.nback.ui.correct") %>: <span data-games--nback-target="correct">0</span> / 
-    <%= t("games.nback.ui.errors") %>: <span data-games--nback-target="errors">0</span>
+  <div class="mt-8 flex justify-center gap-6 text-center text-sm text-ink-muted">
+    <div><%= t("games.nback.ui.hits") %>: <span data-games--nback-target="hits">0</span></div>
+    <div><%= t("games.nback.ui.misses") %>: <span data-games--nback-target="misses">0</span></div>
+    <div><%= t("games.nback.ui.false_alarms") %>: <span data-games--nback-target="falseAlarms">0</span></div>
   </div>
 </div>

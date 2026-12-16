@@ -35,7 +35,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     stored = session.reload.result
-    assert_equal %w[format trials], stored.keys.sort
+    assert_equal %w[format metrics trials], stored.keys.sort
     assert_equal 1, stored["format"]
     assert_equal [ false ], stored["trials"].first(1).map { |trial| trial["correct"] }
     assert_not stored.key?("evil")
@@ -44,12 +44,10 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
 
   test "submit_result stores primary and secondary metrics" do
     session = start_session
-    total = session.setup_game["sequence"].size
-
     submit(session, valid_result(session))
 
-    assert_in_delta ((total - 1).to_f / total * 100).round(1), session.reload.metric, 0.01
-    assert_equal 1.0, session.metric_secondary
+    assert_in_delta 100.0, session.reload.metric, 0.01
+    assert_in_delta (1.0 / 38 * 100).round(1), session.metric_secondary, 0.01
   end
 
   test "submit_result rejects an impossible result with 422 and stores nothing" do
@@ -73,7 +71,9 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :conflict
     kept = session.reload.result
-    assert_equal 19, kept["trials"].count { |trial| trial["correct"] }
+    assert_equal 49, kept["trials"].count { |trial| trial["correct"] }
+    assert_equal 100.0, kept.dig("metrics", "hit_rate")
+    assert_equal 1, kept.dig("metrics", "false_alarms")
   end
 
   test "a session of a signed in user belongs to that user" do

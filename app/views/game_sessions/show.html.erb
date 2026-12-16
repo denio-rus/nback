@@ -10,6 +10,8 @@
     <%= render "games/stroop_test_results",
       condition_metrics: @strategy.condition_metrics(@game_session.result),
       contrasts: @strategy.contrasts(@game_session.result) %>
+  <% elsif @strategy.system_name == "nback" %>
+    <%= render "games/nback_results", metrics: @strategy.result_metrics(@game_session.result) %>
   <% end %>
 
   <% if @game_session.check_in && check_in_lines(@game_session.check_in).any? %>
@@ -23,7 +25,7 @@
     </section>
   <% end %>
 
-  <% if @blocks.any? %>
+  <% if @blocks.any? && @strategy.primary_unit == "ms" %>
     <%= render "blocks", blocks: @blocks, strategy: @strategy %>
   <% end %>
 

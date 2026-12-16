@@ -1,68 +1,138 @@
+# N=2-back with a controlled 50-stimulus sequence and signal-detection metrics.
 class Games::NbackStrategy < Games::BaseStrategy
-  STEPS = 20
+  N = 2
+  STEPS = 50
+  TARGET_COUNT = 12
+  DIGITS = (1..9).to_a.freeze
+  STIMULUS_DURATION_MS = 1_500
 
   def category = "memory"
   def spec_version = "nback@1"
   def primary_unit = "%"
-  def secondary_unit = "count"
+  def secondary_unit = "%"
 
-  def setup_game
-    { sequence: Array.new(STEPS) { rand(1..9) }, n: 2, stimulus_duration: 1500 }
+  def setup_game(seed: nil)
+    random = seed.nil? ? Random.new : Random.new(seed)
+    {
+      sequence: build_sequence(random),
+      n: N,
+      stimulus_duration: STIMULUS_DURATION_MS
+    }
   end
 
-  # The browser only reports whether the player pressed Match on each stimulus.
+  # The browser reports only whether Match was pressed for each stimulus.
   def permitted_result_keys = []
-
   def extra_trial_keys = [ :pressed ]
 
   def sample_payload(setup)
-    { "trials" => setup["sequence"].each_index.map { |index| client_trial(match?(setup, index)) } }
+    { "trials" => setup["sequence"].each_index.map { { "pressed" => false } } }
   end
 
-  # One trial per stimulus, including the ones the player let pass. No times
-  # are recorded: the game answers by a single button with a fixed pace.
   def validate_result(setup, payload)
+    return false unless valid_setup?(setup)
+
     list = payload["trials"]
-    return false unless list.is_a?(Array) && list.size == setup["sequence"].size
-
-    list.all? { |trial| trial.is_a?(Hash) && trial["rt_ms"].nil? && [ true, false ].include?(trial["pressed"]) }
+    list.is_a?(Array) && list.size == STEPS &&
+      list.all? { |trial| trial.is_a?(Hash) && trial["rt_ms"].nil? && [ true, false ].include?(trial["pressed"]) }
   end
 
-  # The answer is recounted from the stored sequence. Pressing Match is right
-  # only when the stimulus repeats the one n steps back.
+  # Target status and all outcomes are derived from the persisted sequence.
   def score(setup, payload)
-    list = payload["trials"].each_with_index.map do |trial, index|
-      { "rt_ms" => nil, "correct" => trial["pressed"] == match?(setup, index), "phase" => nil, "pressed" => trial["pressed"] }
+    scored_trials = payload["trials"].each_with_index.map do |trial, index|
+      target = target?(setup["sequence"], index)
+      {
+        "rt_ms" => nil,
+        "correct" => trial["pressed"] == target,
+        "phase" => nil,
+        "pressed" => trial["pressed"],
+        "target" => target
+      }
     end
-    { trials: list }
+
+    { trials: scored_trials, metrics: calculate_metrics(scored_trials) }
   end
 
-  # No times here: not pressing Match when it was needed is a miss, pressing it
-  # when it was not needed is wrong.
+  def primary_metric(result) = result_metrics(result)["hit_rate"]
+  def secondary_metric(result) = result_metrics(result)["false_alarm_rate"]
+
+  def result_metrics(result)
+    result.is_a?(Hash) ? result["metrics"] || {} : {}
+  end
+
+  # ADR 0001: expose rates, event counts, and their denominators as session points.
+  def analytics_points(result)
+    metrics = result_metrics(result)
+    [
+      { metric: "hit_rate", value: metrics["hit_rate"], unit: "%" },
+      { metric: "false_alarm_rate", value: metrics["false_alarm_rate"], unit: "%" },
+      { metric: "hits", value: metrics["hits"], unit: "count" },
+      { metric: "misses", value: metrics["misses"], unit: "count" },
+      { metric: "false_alarms", value: metrics["false_alarms"], unit: "count" },
+      { metric: "target_trials", value: metrics["target_trials"], unit: "count" },
+      { metric: "non_target_trials", value: metrics["non_target_trials"], unit: "count" }
+    ].reject { |point| point[:value].nil? }
+  end
+
+  # No response on a target is a miss; a response on a non-target is a false alarm.
   def trial_outcome(trial)
     return :correct if trial["correct"] == true
 
-    trial["pressed"] == false ? :miss : :wrong
-  end
-
-  def primary_metric(result)
-    list = trials(result)
-    (list.count { |trial| trial["correct"] == true }.to_f / list.size * 100).round(1) if list.any?
-  end
-
-  def secondary_metric(result)
-    list = trials(result)
-    list.count { |trial| trial["correct"] == false }.to_f if list.any?
+    trial["pressed"] ? :wrong : :miss
   end
 
   private
 
-  def match?(setup, index)
-    n = setup["n"]
-    index >= n && setup["sequence"][index] == setup["sequence"][index - n]
+  def build_sequence(random)
+    target_positions = (N...STEPS).to_a.sample(TARGET_COUNT, random: random)
+    sequence = []
+
+    STEPS.times do |index|
+      if target_positions.include?(index)
+        sequence << sequence[index - N]
+      else
+        candidates = DIGITS - (index >= N ? [ sequence[index - N] ] : [])
+        candidates -= [ sequence[index - 1] ] if index.positive? && candidates.size > 1
+        sequence << candidates.sample(random: random)
+      end
+    end
+
+    sequence
   end
 
-  def client_trial(pressed)
-    { "rt_ms" => nil, "correct" => true, "phase" => nil, "pressed" => pressed }
+  def valid_setup?(setup)
+    return false unless setup.is_a?(Hash)
+    return false unless setup["n"] == N && setup["stimulus_duration"] == STIMULUS_DURATION_MS
+
+    sequence = setup["sequence"]
+    return false unless sequence.is_a?(Array) && sequence.size == STEPS
+    return false unless sequence.all? { |digit| digit.is_a?(Integer) && DIGITS.include?(digit) }
+
+    sequence.each_index.count { |index| target?(sequence, index) } == TARGET_COUNT
+  end
+
+  def target?(sequence, index)
+    index >= N && sequence[index] == sequence[index - N]
+  end
+
+  def calculate_metrics(scored_trials)
+    targets = scored_trials.select { |trial| trial["target"] }
+    non_targets = scored_trials.reject { |trial| trial["target"] }
+    hits = targets.count { |trial| trial["pressed"] }
+    misses = targets.size - hits
+    false_alarms = non_targets.count { |trial| trial["pressed"] }
+
+    {
+      "target_trials" => targets.size,
+      "non_target_trials" => non_targets.size,
+      "hits" => hits,
+      "misses" => misses,
+      "false_alarms" => false_alarms,
+      "hit_rate" => percentage(hits, targets.size),
+      "false_alarm_rate" => percentage(false_alarms, non_targets.size)
+    }
+  end
+
+  def percentage(numerator, denominator)
+    denominator.zero? ? nil : (numerator.fdiv(denominator) * 100).round(1)
   end
 end

@@ -52,6 +52,30 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     assert_equal "255 ms (misses: 1; false starts: 1)", metric_text
   end
 
+  test "N-back session shows hit and false-alarm rates with denominators" do
+    sign_in_as(@user)
+    game = Game.find_by!(system_name: "nback")
+    strategy = game.game_strategy
+    setup = JSON.parse(strategy.setup_game(seed: 123).to_json)
+    result = strategy.handle_result(setup, strategy.sample_payload(setup))
+    session = GameSession.create!(
+      game: game, user: @user, setup_game: setup, result: result,
+      metric: strategy.primary_metric(result), metric_secondary: strategy.secondary_metric(result),
+      played_at: Time.current
+    )
+
+    get game_session_path(session)
+
+    assert_response :success
+    assert_select "[data-nback-results]"
+    assert_select "[data-block]", 0
+    assert_includes response.body, "Hit rate"
+    assert_includes response.body, "False-alarm rate"
+    assert_includes response.body, "(0/12)"
+    assert_includes response.body, "(0/38)"
+    assert_includes response.body, "Rates use 12 target trials and 38 non-target trials"
+  end
+
   test "Stroop session shows condition metrics and contrasts" do
     sign_in_as(@user)
     game = Game.find_by!(system_name: "stroop_test")
