@@ -25,6 +25,7 @@ ru:
         median_rt: "Медиана правильных реакций"
         accuracy: "Точность"
         correct_responses: "Правильно"
+        incorrect_responses: "Неправильные ответы"
         errors_count: "Ошибки"
         omissions: "Пропуски"
         contrasts: "Разности времени реакции"
