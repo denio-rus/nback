@@ -27,31 +27,38 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert @strategy.validate_result(@setup, @payload)
   end
 
-  def trial(outcome, rt_ms = nil)
-    { "outcome" => outcome, "rt_ms" => rt_ms }
+  def trial(outcome, index, rt_ms = 250)
+    foreperiod = @setup["intervals"][index]
+    case outcome
+    when "valid"
+      { "signal_onset_ms" => foreperiod, "response_ms" => foreperiod + rt_ms }
+    when "miss"
+      { "signal_onset_ms" => foreperiod, "response_ms" => nil }
+    when "false_start"
+      { "signal_onset_ms" => nil, "response_ms" => foreperiod / 2 }
+    end
   end
 
-  def result_with(*trials)
-    { "trials" => trials }
+  def result_with(*outcomes)
+    { "trials" => outcomes.each_with_index.map { |outcome, index| trial(outcome, index) } }
   end
 
   test "sample payload has one trial per measured interval" do
     assert_equal 20, @payload["trials"].size
   end
 
-  test "primary metric is the median of valid responses only" do
+  test "primary metric is the median of server-derived valid reaction times only" do
     result = @strategy.handle_result(@setup, result_with(
-      trial("valid", 200), trial("miss"), trial("false_start"), trial("valid", 300), trial("valid", 900),
-      *Array.new(10) { trial("miss") }, *Array.new(5) { trial("false_start") }
+      "valid", "miss", "false_start", "valid", "valid",
+      *Array.new(15, "miss")
     ))
 
-    assert_equal 300.0, @strategy.primary_metric(result)
+    assert_equal 250.0, @strategy.primary_metric(result)
   end
 
-  test "secondary metric counts both error types for legacy summaries" do
+  test "secondary metrics count misses and false starts separately" do
     result = @strategy.handle_result(@setup, result_with(
-      *Array.new(15) { trial("valid", 250) },
-      trial("miss"), trial("miss"), trial("false_start"), trial("false_start"), trial("false_start")
+      *Array.new(15, "valid"), "miss", "miss", "false_start", "false_start", "false_start"
     ))
 
     assert_equal 5.0, @strategy.secondary_metric(result)
@@ -60,7 +67,7 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
   end
 
   test "metrics are nil when no valid responses or no trials" do
-    result = @strategy.handle_result(@setup, result_with(*Array.new(20) { trial("false_start") }))
+    result = @strategy.handle_result(@setup, result_with(*Array.new(20, "false_start")))
 
     assert_nil @strategy.primary_metric(result)
     assert_equal 20.0, @strategy.secondary_metric(result)
@@ -70,8 +77,7 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
 
   test "analytics exposes median, misses and false starts as separate points" do
     result = @strategy.handle_result(@setup, result_with(
-      *Array.new(17) { trial("valid", 250) },
-      trial("miss"), trial("false_start"), trial("false_start")
+      *Array.new(17, "valid"), "miss", "false_start", "false_start"
     ))
 
     assert_equal [
@@ -81,9 +87,9 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     ], @strategy.analytics_points(result)
   end
 
-  test "false starts are a distinct trial outcome" do
+  test "false starts are a distinct trial outcome and have no reaction time" do
     result = @strategy.handle_result(@setup, result_with(
-      *Array.new(19) { trial("valid", 250) }, trial("false_start")
+      *Array.new(19, "valid"), "false_start"
     ))
 
     assert_equal :wrong, @strategy.trial_outcome(result["trials"].last)
@@ -91,33 +97,37 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_nil result["trials"].last["rt_ms"]
   end
 
-  test "validation rejects wrong trial counts and malformed outcomes" do
+  test "validation rejects wrong trial counts and malformed timing observations" do
     [ 0, 19, 21 ].each do |size|
-      payload = { "trials" => Array.new(size) { trial("valid", 250) } }
+      payload = { "trials" => Array.new(size) { @payload["trials"].first } }
       assert_not @strategy.validate_result(@setup, payload), "size #{size}"
     end
 
     bad_trials = [
-      trial("valid"), trial("valid", 0), trial("valid", 2_001),
-      trial("miss", 100), trial("false_start", 100),
-      trial("unknown"), trial("miss", "fast"), "text", nil, {}
+      { "signal_onset_ms" => nil, "response_ms" => nil },
+      { "signal_onset_ms" => 500, "response_ms" => 700 },
+      { "signal_onset_ms" => 1_000, "response_ms" => 999 },
+      { "signal_onset_ms" => 1_000, "response_ms" => 3_001 },
+      { "signal_onset_ms" => "soon", "response_ms" => 1_200 },
+      { "signal_onset_ms" => 1_000, "response_ms" => "fast" },
+      "text", nil, {}
     ]
     bad_trials.each do |bad|
-      payload = { "trials" => Array.new(20) { trial("valid", 250) } }
+      payload = @payload.deep_dup
       payload["trials"][0] = bad
       assert_not @strategy.validate_result(@setup, payload), bad.inspect
     end
   end
 
-  test "validation rejects an invalid setup" do
-    invalid_setup = @setup.merge("intervals" => [ 1_000 ])
+  test "validation rejects an invalid stored setup" do
+    invalid_setup = @setup.deep_dup
+    invalid_setup["intervals"][0] = 500
     assert_not @strategy.validate_result(invalid_setup, @payload)
   end
 
-  test "score normalizes trials and derives counters from per-trial outcomes" do
+  test "server derives valid, miss and false start outcomes from raw timings" do
     payload = result_with(
-      *Array.new(17) { trial("valid", 250) },
-      trial("miss"), trial("false_start"), trial("false_start")
+      *Array.new(17, "valid"), "miss", "false_start", "false_start"
     )
     score = @strategy.score(@setup, payload).deep_stringify_keys
 
@@ -127,14 +137,15 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_equal [ true, false, false ], score["trials"].last(3).map { |item| item["correct"] }
   end
 
-  test "handle_result drops unknown keys" do
+  test "handle_result drops unknown keys and does not trust client aggregates" do
     raw = @payload.deep_dup.merge("evil" => 1, "misses" => 99, "false_starts" => 99)
     raw["trials"][0]["hack"] = 1
+    raw["trials"][0]["rt_ms"] = 1
     result = @strategy.handle_result(@setup, raw)
 
     assert_not result.key?("evil")
-    assert_not result.key?("misses") || result["misses"] == 0
-    assert_not result.key?("false_starts") || result["false_starts"] == 0
+    assert_equal 0, result["misses"]
+    assert_equal 0, result["false_starts"]
     assert_not result["trials"][0].key?("hack")
     assert_equal 1, result["format"]
   end
