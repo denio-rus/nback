@@ -10,7 +10,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     visit game_path(@game, locale: locale)
     click_on I18n.t("games.show.play", locale: locale)
 
-    session_match = page.current_path.match(%r{/game_sessions/([^/]+)/play\\z})
+    session_match = page.current_path.match(%r{/game_sessions/([^/]+)/play$})
     raise "Expected to be redirected to the newly created game session, got #{page.current_path}" unless session_match
 
     @session = GameSession.find(session_match[1])
