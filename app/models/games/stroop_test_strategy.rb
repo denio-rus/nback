@@ -94,6 +94,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
 
     condition_metrics(result).each do |condition, metrics|
       points.concat([
+        { metric: "#{condition}_trials", value: metrics["trials"], unit: "count" },
         { metric: "#{condition}_median_rt", value: metrics["median_rt"], unit: "ms" },
         { metric: "#{condition}_accuracy", value: metrics["accuracy"], unit: "%" },
         { metric: "#{condition}_correct_responses", value: metrics["correct_responses"], unit: "count" },
