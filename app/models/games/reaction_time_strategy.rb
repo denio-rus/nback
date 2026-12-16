@@ -1,52 +1,131 @@
 class Games::ReactionTimeStrategy < Games::BaseStrategy
-  TRIALS = 10
-  MAX_RT_MS = 60_000
+  PRACTICE_TRIALS = 4
+  TRIALS = 20
+  FOREPERIOD_RANGE = 1_000..4_000
+  RESPONSE_TIMEOUT_MS = 2_000
+  MAX_SIGNAL_DELAY_MS = 10_000
 
   def category = "vigilance"
-  def spec_version = "reaction_time@1"
+  def spec_version = "reaction_time@2"
   def primary_unit = "ms"
   def secondary_unit = "count"
 
   def setup_game
-    { intervals: Array.new(TRIALS) { rand(1000...4000) } }
+    {
+      practice_intervals: Array.new(PRACTICE_TRIALS) { rand(FOREPERIOD_RANGE) },
+      intervals: Array.new(TRIALS) { rand(FOREPERIOD_RANGE) }
+    }
   end
 
-  # Only the trials are read from the browser; every counter is recomputed.
+  # The browser reports raw timing observations only. Outcome and RT are derived.
   def permitted_result_keys = []
+  def extra_trial_keys = [ :signal_onset_ms, :response_ms ]
 
   def sample_payload(setup)
-    { "trials" => Array.new(setup["intervals"].size) { |i| { "rt_ms" => 250 + i, "correct" => true, "phase" => nil } } }
+    {
+      "trials" => setup["intervals"].each_with_index.map do |interval, index|
+        { "signal_onset_ms" => interval, "response_ms" => interval + 250 + index }
+      end
+    }
   end
 
-  # trials: one entry per interval, rt_ms is a time in ms or nil for a missed trial.
   def validate_result(setup, payload)
+    intervals = setup["intervals"]
     list = payload["trials"]
-    return false unless list.is_a?(Array) && list.size == setup["intervals"].size
+    return false unless intervals.is_a?(Array) && intervals.size == TRIALS
+    return false unless intervals.all? { |interval| interval.is_a?(Integer) && FOREPERIOD_RANGE.cover?(interval) }
+    return false unless list.is_a?(Array) && list.size == intervals.size
 
-    list.all? { |trial| trial.is_a?(Hash) && trial.key?("rt_ms") && valid_rt?(trial["rt_ms"]) }
+    list.each_with_index.all? do |trial, index|
+      next false unless trial.is_a?(Hash)
+
+      signal_onset = trial["signal_onset_ms"]
+      response = trial["response_ms"]
+      foreperiod = intervals[index]
+
+      if signal_onset.nil?
+        # No signal was shown: a response during the foreperiod is a false start.
+        response.is_a?(Numeric) && response >= 0 && response < foreperiod
+      elsif signal_onset.is_a?(Numeric) && signal_onset.between?(foreperiod, foreperiod + MAX_SIGNAL_DELAY_MS)
+        # Signal shown: either no response (miss) or a response inside the window.
+        response.nil? || (
+          response.is_a?(Numeric) &&
+          response >= signal_onset &&
+          response <= signal_onset + RESPONSE_TIMEOUT_MS
+        )
+      else
+        false
+      end
+    end
   end
 
-  # A trial is correct exactly when the player reacted. The client flag and
-  # phase are overwritten, the client only supplies the times.
+  # Derive outcomes and reaction times from raw timing observations on the server.
   def score(_setup, payload)
-    list = payload["trials"].map do |trial|
-      { "rt_ms" => trial["rt_ms"], "correct" => !trial["rt_ms"].nil?, "phase" => nil }
+    list = payload["trials"].each_with_index.map do |trial, index|
+      signal_onset = trial["signal_onset_ms"]
+      response = trial["response_ms"]
+      outcome =
+        if signal_onset.nil?
+          "false_start"
+        elsif response.nil?
+          "miss"
+        else
+          "valid"
+        end
+
+      {
+        "outcome" => outcome,
+        "rt_ms" => outcome == "valid" ? response - signal_onset : nil,
+        "correct" => outcome == "valid",
+        "phase" => nil
+      }
     end
-    { trials: list, misses: list.count { |trial| !trial["correct"] } }
+
+    {
+      trials: list,
+      misses: list.count { |trial| trial["outcome"] == "miss" },
+      false_starts: list.count { |trial| trial["outcome"] == "false_start" }
+    }
   end
 
   def primary_metric(result)
-    Games::Stats.median(trials(result).select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
+    list = trials(result)
+    if list.any? { |trial| trial.key?("outcome") }
+      Games::Stats.median(list.select { |trial| trial["outcome"] == "valid" }.map { |trial| trial["rt_ms"] })
+    else
+      # Keep previously stored reaction_time@1 sessions readable.
+      Games::Stats.median(list.select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
+    end
   end
 
+  # Kept as the legacy single secondary scalar for existing session summaries.
   def secondary_metric(result)
     list = trials(result)
-    list.count { |trial| trial["correct"] == false }.to_f if list.any?
+    return if list.empty?
+
+    if list.any? { |trial| trial.key?("outcome") }
+      list.count { |trial| %w[miss false_start].include?(trial["outcome"]) }.to_f
+    else
+      list.count { |trial| trial["correct"] == false && !trial["rt_ms"].nil? }.to_f
+    end
   end
 
-  private
+  # ADR 0001: expose each session-level scalar as an independent analytics point.
+  def analytics_points(result)
+    [
+      { metric: "median_rt", value: primary_metric(result), unit: "ms" },
+      { metric: "misses", value: result["misses"], unit: "count" },
+      { metric: "false_starts", value: result["false_starts"], unit: "count" }
+    ].reject { |point| point[:value].nil? }
+  end
 
-  def valid_rt?(value)
-    value.nil? || (value.is_a?(Numeric) && value.between?(0, MAX_RT_MS))
+  def trial_outcome(trial)
+    case trial["outcome"]
+    when "valid" then :correct
+    when "miss" then :miss
+    when "false_start" then :wrong
+    else
+      super
+    end
   end
 end

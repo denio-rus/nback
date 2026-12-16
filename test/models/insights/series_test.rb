@@ -8,8 +8,8 @@ class Insights::SeriesTest < ActiveSupport::TestCase
     @day = Time.zone.local(2026, 6, 1, 12)
   end
 
-  def play(metric, game: @game, user: @user, check_in: nil, days: 0, secondary: nil)
-    GameSession.create!(game: game, user: user, check_in: check_in, setup_game: {}, result: {},
+  def play(metric, game: @game, user: @user, check_in: nil, days: 0, secondary: nil, result: {})
+    GameSession.create!(game: game, user: user, check_in: check_in, setup_game: {}, result: result,
                         metric: metric, metric_secondary: secondary, played_at: @day + days.days)
   end
 
@@ -41,6 +41,14 @@ class Insights::SeriesTest < ActiveSupport::TestCase
                  [ first.metric, first.metric_secondary, first.sleep_hours.to_f, first.day_phase, first.flags ]
     assert_nil points.last.day_phase
     assert_equal({}, points.last.flags)
+  end
+
+  test "points expose Reaction Time misses and false starts from the stored result" do
+    play(300, result: { "misses" => 2, "false_starts" => 3 })
+    point = series.points.first
+
+    assert_equal 2, point.misses
+    assert_equal 3, point.false_starts
   end
 
   test "median for odd and even counts" do

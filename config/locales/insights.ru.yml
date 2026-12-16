@@ -12,6 +12,7 @@ ru:
   insights:
     no_metric: "Нет результата"
     primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}; %{second_label}: %{second})"
     units:
       ms: "мс"
       "%": "%"

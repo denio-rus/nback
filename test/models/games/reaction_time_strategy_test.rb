@@ -3,20 +3,23 @@ require "test_helper"
 class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
   setup do
     @strategy = Games::ReactionTimeStrategy.new
-    # Sessions store setup_game as jsonb, so it comes back with string keys.
     @setup = JSON.parse(@strategy.setup_game.to_json)
     @payload = @strategy.sample_payload(@setup)
   end
 
   test "metadata follows the contract" do
     assert_equal "vigilance", @strategy.category
-    assert_equal "reaction_time@1", @strategy.spec_version
+    assert_equal "reaction_time@2", @strategy.spec_version
     assert_equal "ms", @strategy.primary_unit
     assert_equal "count", @strategy.secondary_unit
   end
 
-  test "setup has ten intervals and no embedded texts" do
-    assert_equal 10, @setup["intervals"].size
+  test "setup contains four practice and twenty measured foreperiods" do
+    assert_equal 4, @setup["practice_intervals"].size
+    assert_equal 20, @setup["intervals"].size
+    (@setup["practice_intervals"] + @setup["intervals"]).each do |interval|
+      assert interval.between?(1_000, 4_000)
+    end
     assert_not @setup.key?("locales")
   end
 
@@ -24,95 +27,125 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert @strategy.validate_result(@setup, @payload)
   end
 
-  def trial(rt_ms, correct: !rt_ms.nil?)
-    { "rt_ms" => rt_ms, "correct" => correct, "phase" => nil }
+  def trial(outcome, index, rt_ms = 250)
+    foreperiod = @setup["intervals"][index]
+    case outcome
+    when "valid"
+      { "signal_onset_ms" => foreperiod, "response_ms" => foreperiod + rt_ms }
+    when "miss"
+      { "signal_onset_ms" => foreperiod, "response_ms" => nil }
+    when "false_start"
+      { "signal_onset_ms" => nil, "response_ms" => foreperiod / 2 }
+    end
   end
 
-  def result_with(*times)
-    { "trials" => times.map { |rt| trial(rt) } }
+  def result_with(*outcomes)
+    { "trials" => outcomes.each_with_index.map { |outcome, index| trial(outcome, index) } }
   end
 
-  test "sample payload sends one trial per interval" do
-    assert_equal @setup["intervals"].size, @payload["trials"].size
+  test "sample payload has one trial per measured interval" do
+    assert_equal 20, @payload["trials"].size
   end
 
-  test "primary metric is the median of answered trials" do
-    assert_equal 250.0, @strategy.primary_metric(result_with(200, nil, 300, 900, 100))
+  test "primary metric is the median of server-derived valid reaction times only" do
+    result = @strategy.handle_result(@setup, result_with(
+      "valid", "miss", "false_start", "valid", "valid",
+      *Array.new(15, "miss")
+    ))
+
+    assert_equal 250.0, @strategy.primary_metric(result)
   end
 
-  test "secondary metric counts missed trials" do
-    assert_equal 2.0, @strategy.secondary_metric(result_with(200, nil, nil, 300))
+  test "secondary metrics count misses and false starts separately" do
+    result = @strategy.handle_result(@setup, result_with(
+      *Array.new(15, "valid"), "miss", "miss", "false_start", "false_start", "false_start"
+    ))
+
+    assert_equal 5.0, @strategy.secondary_metric(result)
+    assert_equal 2, result["misses"]
+    assert_equal 3, result["false_starts"]
   end
 
-  test "metrics are nil when nothing was answered" do
-    assert_nil @strategy.primary_metric(result_with(nil, nil))
+  test "metrics are nil when no valid responses or no trials" do
+    result = @strategy.handle_result(@setup, result_with(*Array.new(20, "false_start")))
+
+    assert_nil @strategy.primary_metric(result)
+    assert_equal 20.0, @strategy.secondary_metric(result)
     assert_nil @strategy.primary_metric({})
     assert_nil @strategy.secondary_metric({})
   end
 
-  test "there are no phases" do
-    assert_equal [], @strategy.phases
+  test "analytics exposes median, misses and false starts as separate points" do
+    result = @strategy.handle_result(@setup, result_with(
+      *Array.new(17, "valid"), "miss", "false_start", "false_start"
+    ))
+
+    assert_equal [
+      { metric: "median_rt", value: 250.0, unit: "ms" },
+      { metric: "misses", value: 1, unit: "count" },
+      { metric: "false_starts", value: 2, unit: "count" }
+    ], @strategy.analytics_points(result)
   end
 
-  test "validation rejects a wrong number of trials" do
-    [ 0, 9, 11 ].each do |size|
-      payload = { "trials" => Array.new(size) { trial(250) } }
+  test "false starts are a distinct trial outcome and have no reaction time" do
+    result = @strategy.handle_result(@setup, result_with(
+      *Array.new(19, "valid"), "false_start"
+    ))
 
+    assert_equal :wrong, @strategy.trial_outcome(result["trials"].last)
+    assert_equal "false_start", result["trials"].last["outcome"]
+    assert_nil result["trials"].last["rt_ms"]
+  end
+
+  test "validation rejects wrong trial counts and malformed timing observations" do
+    [ 0, 19, 21 ].each do |size|
+      payload = { "trials" => Array.new(size) { @payload["trials"].first } }
       assert_not @strategy.validate_result(@setup, payload), "size #{size}"
     end
-  end
 
-  test "validation rejects malformed trials" do
-    bad = [
-      "text", nil, 10, {},
-      Array.new(10, 5), Array.new(10, nil),
-      Array.new(10) { trial(-5) }, Array.new(10) { trial(60_001) },
-      Array.new(10) { trial("fast") }, Array.new(10) { { "correct" => true } }
+    bad_trials = [
+      { "signal_onset_ms" => nil, "response_ms" => nil },
+      { "signal_onset_ms" => 500, "response_ms" => 700 },
+      { "signal_onset_ms" => 1_000, "response_ms" => 999 },
+      { "signal_onset_ms" => 1_000, "response_ms" => 3_001 },
+      { "signal_onset_ms" => "soon", "response_ms" => 1_200 },
+      { "signal_onset_ms" => 1_000, "response_ms" => "fast" },
+      "text", nil, {}
     ]
-    bad.each do |trials|
-      assert_not @strategy.validate_result(@setup, { "trials" => trials }), trials.inspect
+    bad_trials.each do |bad|
+      payload = @payload.deep_dup
+      payload["trials"][0] = bad
+      assert_not @strategy.validate_result(@setup, payload), bad.inspect
     end
   end
 
-  test "validation accepts missed trials, also after permit keeps the nil" do
-    payload = { "trials" => Array.new(10) { trial(nil) } }
-
-    assert @strategy.validate_result(@setup, payload)
-    assert @strategy.validate_result(@setup, @strategy.permit(payload))
+  test "validation rejects an invalid stored setup" do
+    invalid_setup = @setup.deep_dup
+    invalid_setup["intervals"][0] = 500
+    assert_not @strategy.validate_result(invalid_setup, @payload)
   end
 
-  test "score recomputes correct from rt_ms instead of trusting the client" do
-    payload = { "trials" => [ trial(200, correct: false), trial(nil, correct: true), trial(300) ] }
+  test "server derives valid, miss and false start outcomes from raw timings" do
+    payload = result_with(
+      *Array.new(17, "valid"), "miss", "false_start", "false_start"
+    )
     score = @strategy.score(@setup, payload).deep_stringify_keys
 
-    assert_equal [ true, false, true ], score["trials"].map { |t| t["correct"] }
     assert_equal 1, score["misses"]
+    assert_equal 2, score["false_starts"]
+    assert_equal [ "miss", "false_start", "false_start" ], score["trials"].last(3).map { |item| item["outcome"] }
+    assert_equal [ false, false, false ], score["trials"].last(3).map { |item| item["correct"] }
   end
 
-  test "a forged correct flag does not change the stored metrics" do
-    forged = @payload.deep_dup
-    forged["trials"][0]["correct"] = false
-    forged["trials"][1] = trial(nil, correct: true)
-    result = @strategy.handle_result(@setup, forged)
-
-    assert_equal 1.0, @strategy.secondary_metric(result)
-    assert_equal false, result["trials"][1]["correct"]
-    assert_equal true, result["trials"][0]["correct"]
-  end
-
-  test "score forces phase to nil" do
-    payload = { "trials" => [ trial(200).merge("phase" => 3) ] }
-
-    assert_nil @strategy.score(@setup, payload)[:trials].first["phase"]
-  end
-
-  test "handle_result drops unknown keys, unknown trial keys and the legacy reactions" do
-    raw = @payload.deep_dup.merge("evil" => 1, "reactions" => [ 1 ])
+  test "handle_result drops unknown keys and does not trust client aggregates" do
+    raw = @payload.deep_dup.merge("evil" => 1, "misses" => 99, "false_starts" => 99)
     raw["trials"][0]["hack"] = 1
+    raw["trials"][0]["rt_ms"] = 1
     result = @strategy.handle_result(@setup, raw)
 
     assert_not result.key?("evil")
-    assert_not result.key?("reactions")
+    assert_equal 0, result["misses"]
+    assert_equal 0, result["false_starts"]
     assert_not result["trials"][0].key?("hack")
     assert_equal 1, result["format"]
   end

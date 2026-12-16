@@ -71,6 +71,15 @@ class Games::BaseStrategy
 
   def secondary_unit = nil
 
+  # Normalized session-level analytics points consumed by Insights. Games may
+  # override this when they expose more than the standard primary/secondary pair.
+  def analytics_points(result)
+    [
+      { metric: "primary", value: primary_metric(result), unit: primary_unit },
+      { metric: "secondary", value: secondary_metric(result), unit: secondary_unit }
+    ].reject { |point| point[:value].nil? || point[:unit].nil? }
+  end
+
   def system_name
     self.class.name.demodulize.delete_suffix("Strategy").underscore
   end

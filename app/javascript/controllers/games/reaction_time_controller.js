@@ -6,18 +6,14 @@ export default class extends Controller {
   static values = {
     submitUrl: String,
     messages: Object,
-    intervals: Array
+    setup: Object
   }
 
   connect() {
     this.timers = createTimers()
-    this.currentTrial = 0
-    this.results = []
-    this.isWaiting = false
-    this.startTime = null
-    this.timeout = null
-
     this.boundKeyHandler = this.handleKeyDown.bind(this)
+    this.state = "ready"
+    this.submitting = false
   }
 
   disconnect() {
@@ -26,72 +22,93 @@ export default class extends Controller {
   }
 
   start() {
+    if (this.state !== "ready") return
+
     this.startBtnTarget.disabled = true
     this.results = []
+    this.practiceIndex = 0
     this.currentTrial = 0
     this.resultsTarget.innerHTML = ""
-
     this.statusTarget.textContent = this.message("get_ready")
+    this.connectKeyboard()
 
-    this.timers.set(() => {
-      this.connectKeyboard()
-      this.runNextTrial()
-    }, 1000)
+    this.timers.set(() => this.runPracticeTrial(), 700)
+  }
+
+  runPracticeTrial() {
+    if (this.practiceIndex >= this.setupValue.practice_intervals.length) {
+      this.statusTarget.textContent = this.message("measured_ready")
+      this.timers.set(() => this.runNextTrial(), 700)
+      return
+    }
+
+    this.practiceIndex++
+    this.statusTarget.textContent = this.message("practice_trial", {
+      current: this.practiceIndex,
+      total: this.setupValue.practice_intervals.length
+    })
+    this.runTrial(this.setupValue.practice_intervals[this.practiceIndex - 1], true)
   }
 
   runNextTrial() {
-    if (this.currentTrial >= this.intervalsValue.length) {
+    if (this.currentTrial >= this.setupValue.intervals.length) {
       this.finish()
       return
     }
 
     this.currentTrial++
-    this.isWaiting = true
-
-    this.statusTarget.textContent = this.message("trial", { current: this.currentTrial, total: this.intervalsValue.length })
-
-    this.showCircleIdle()
-
-    this.timers.set(() => {
-      this.showCircleGo()
-      this.startTime = performance.now()
-
-      const interval = this.intervalsValue[this.currentTrial - 1] || 1500
-
-      this.timeout = this.timers.set(() => {
-        this.handleMiss()
-      }, interval)
-    }, 300) // short pause so the change of color is visible
+    this.statusTarget.textContent = this.message("trial", {
+      current: this.currentTrial,
+      total: this.setupValue.intervals.length
+    })
+    this.runTrial(this.setupValue.intervals[this.currentTrial - 1], false)
   }
 
-  handleKeyDown(e) {
-    if (e.code !== "Space" || !this.isWaiting) return
-    e.preventDefault()
-
-    this.timers.clear(this.timeout)
-
-    const reactionTime = Math.round(performance.now() - this.startTime)
-
-    this.results.push(reactionTime)
-    this.isWaiting = false
+  runTrial(foreperiod, practice) {
+    this.state = "waiting_for_signal"
+    this.isPracticeTrial = practice
+    this.trialStartedAt = performance.now()
+    this.signalOnsetMs = null
     this.showCircleIdle()
 
-    this.addResult(reactionTime)
+    this.signalTimer = this.timers.set(() => {
+      this.signalOnsetMs = Math.round(performance.now() - this.trialStartedAt)
+      this.showCircleGo()
+      this.state = "accepting_response"
+      this.responseTimer = this.timers.set(() => this.completeTrial("miss", practice), 2000)
+    }, foreperiod)
+  }
 
+  handleKeyDown(event) {
+    if (event.code !== "Space" || !["waiting_for_signal", "accepting_response"].includes(this.state)) return
+    event.preventDefault()
+    this.completeTrial("response", this.isPracticeTrial)
+  }
+
+  completeTrial(kind, practice) {
+    if (!["waiting_for_signal", "accepting_response"].includes(this.state)) return
+
+    this.timers.clear(this.signalTimer)
+    this.timers.clear(this.responseTimer)
+    const responseMs = kind === "response" ? Math.round(performance.now() - this.trialStartedAt) : null
+    const signalOnsetMs = this.signalOnsetMs
+    const outcome = kind === "miss" ? "miss" : signalOnsetMs === null ? "false_start" : "valid"
+    const reactionTime = outcome === "valid" ? responseMs - signalOnsetMs : null
+
+    this.state = "trial_completed"
+    this.showCircleIdle()
+
+    if (practice) {
+      this.addPracticeResult(outcome)
+      this.timers.set(() => this.runPracticeTrial(), 700)
+      return
+    }
+
+    this.results.push({ signal_onset_ms: signalOnsetMs, response_ms: responseMs })
+    this.addResult(outcome, reactionTime)
     this.timers.set(() => this.runNextTrial(), 700)
   }
 
-  handleMiss() {
-    if (!this.isWaiting) return
-    this.isWaiting = false
-    this.showCircleIdle()
-    this.results.push(null)
-    this.addResult(null)
-
-    this.timers.set(() => this.runNextTrial(), 7000)
-  }
-
-  // The circle is grey while waiting and green when the player should react.
   showCircleIdle() {
     this.circleTarget.classList.remove("bg-success")
     this.circleTarget.classList.add("bg-ink-muted")
@@ -102,31 +119,38 @@ export default class extends Controller {
     this.circleTarget.classList.add("bg-success")
   }
 
-  addResult(time) {
+  addPracticeResult(outcome) {
+    const key = outcome === "valid" ? "practice_valid" : outcome === "miss" ? "practice_missed" : "practice_false_start"
+    this.appendResult(this.message(key))
+  }
+
+  addResult(outcome, time) {
+    const key = outcome === "valid" ? "trial_result" : outcome === "miss" ? "trial_missed" : "trial_false_start"
+    this.appendResult(this.message(key, { n: this.currentTrial, time }))
+  }
+
+  appendResult(message) {
     const div = document.createElement("div")
     div.className = "py-2"
-    if (time === null) {
-      const missed = document.createElement("span")
-      missed.className = "text-danger"
-      missed.textContent = this.message("trial_missed", { n: this.currentTrial })
-      div.appendChild(missed)
-    } else {
-      div.textContent = this.message("trial_result", { n: this.currentTrial, time })
-    }
+    div.textContent = message
     this.resultsTarget.appendChild(div)
   }
 
-  finish() {
-    this.statusTarget.textContent = this.message("finished")
+  async finish() {
+    if (this.submitting) return
+    this.submitting = true
+    this.state = "submitting"
     this.disconnectKeyboard()
-    this.saveResults()
-  }
+    this.statusTarget.textContent = this.message("saving")
 
-  // One trial per interval: the time in ms, or null for a missed trial. The
-  // server recomputes "correct" and the counters, only the times are used.
-  async saveResults() {
-    const trials = this.results.map((rt) => ({ rt_ms: rt, correct: rt !== null, phase: null }))
-    await submitResult(this.submitUrlValue, { trials })
+    const response = await submitResult(this.submitUrlValue, { trials: this.results })
+    if (response.ok) {
+      this.state = "completed"
+      this.statusTarget.textContent = this.message("finished")
+    } else {
+      this.state = "submission_failed"
+      this.statusTarget.textContent = this.message("save_failed")
+    }
   }
 
   connectKeyboard() {

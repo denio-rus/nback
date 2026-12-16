@@ -2,7 +2,8 @@
 # One query (with the check-in joined in) serves every grouping, so the number
 # of queries does not grow with the number of play-throughs.
 class Insights::Series
-  Point = Struct.new(:session_id, :played_on, :metric, :metric_secondary, :sleep_hours, :flags, :day_phase, :noted) do
+  Point = Struct.new(:session_id, :played_on, :metric, :metric_secondary, :sleep_hours, :flags, :day_phase, :noted,
+                     :misses, :false_starts) do
     # True when the play-through had a check-in, even an almost empty one.
     def noted? = noted == true
   end
@@ -53,8 +54,11 @@ class Insights::Series
                     .includes(:check_in).order(:played_at, :id)
     sessions.map do |session|
       check_in = session.check_in
+      analytics_points = @game.game_strategy.analytics_points(session.result || {})
+      values = analytics_points.to_h { |point| [ point[:metric].to_s, point[:value] ] }
       Point.new(session.id, session.played_at.in_time_zone.to_date, session.metric, session.metric_secondary,
-                check_in&.sleep_hours, check_in&.flags || {}, check_in&.day_phase, !check_in.nil?)
+                check_in&.sleep_hours, check_in&.flags || {}, check_in&.day_phase, !check_in.nil?,
+                values["misses"], values["false_starts"])
     end
   end
 end
