@@ -15,6 +15,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     )
     visit play_game_game_session_path(@game, @session, locale: locale)
   end
+
   test "english texts are shown and the controller connects" do
     start_game(:en)
 
