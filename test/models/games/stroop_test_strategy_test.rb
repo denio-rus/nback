@@ -88,6 +88,8 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     assert_equal false, result["trials"][1]["correct"]
     assert_nil result["trials"][1]["rt_ms"]
     assert_nil result["trials"][1]["answer"]
+    assert_equal 1, result["condition_metrics"].values.sum { |metrics| metrics["incorrect_responses"] }
+    assert_equal 1, result["condition_metrics"].values.sum { |metrics| metrics["omissions"] }
   end
 
   test "condition medians, counts, accuracy and contrasts are calculated separately" do
