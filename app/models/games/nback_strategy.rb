@@ -12,7 +12,7 @@ class Games::NbackStrategy < Games::BaseStrategy
   def secondary_unit = "%"
 
   def setup_game(seed: nil)
-    random = seed.nil? ? Random : Random.new(seed)
+    random = seed.nil? ? Random.new : Random.new(seed)
     {
       sequence: build_sequence(random),
       n: N,
