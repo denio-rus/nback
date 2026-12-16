@@ -25,6 +25,7 @@ en:
         median_rt: "Median correct RT"
         accuracy: "Accuracy"
         correct_responses: "Correct"
+        incorrect_responses: "Incorrect"
         errors_count: "Errors"
         omissions: "Omissions"
         contrasts: "RT contrasts"
