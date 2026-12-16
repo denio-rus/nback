@@ -7,50 +7,9 @@
   <p data-metric class="mt-6 text-4xl font-semibold"><%= primary_with_secondary(@game_session, @strategy) %></p>
 
   <% if @strategy.system_name == "stroop_test" %>
-    <% condition_metrics = @strategy.condition_metrics(@game_session.result) %>
-    <% contrasts = @strategy.contrasts(@game_session.result) %>
-    <% if condition_metrics.any? %>
-      <section data-condition-results class="mt-8">
-        <h2 class="font-bold text-xl"><%= t("games.stroop_test.ui.condition_results") %></h2>
-        <div class="mt-3 overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead>
-              <tr class="border-b border-line text-ink-muted">
-                <th class="py-2 pr-3"></th>
-                <th class="py-2 pr-3"><%= t("games.stroop_test.ui.median_rt") %></th>
-                <th class="py-2 pr-3"><%= t("games.stroop_test.ui.accuracy") %></th>
-                <th class="py-2 pr-3"><%= t("games.stroop_test.ui.correct_responses") %></th>
-                <th class="py-2 pr-3"><%= t("games.stroop_test.ui.errors_count") %></th>
-                <th class="py-2"><%= t("games.stroop_test.ui.omissions") %></th>
-              </tr>
-            </thead>
-            <tbody>
-              <% %w[congruent incongruent neutral].each do |condition| %>
-                <% metrics = condition_metrics.fetch(condition) %>
-                <tr class="border-b border-line">
-                  <th class="py-2 pr-3 font-medium"><%= t("games.stroop_test.ui.conditions.#{condition}") %></th>
-                  <td class="py-2 pr-3"><%= metrics["median_rt"].nil? ? "—" : format_with_unit(metrics["median_rt"], "ms") %></td>
-                  <td class="py-2 pr-3"><%= metrics["accuracy"].nil? ? "—" : "#{format_number(metrics["accuracy"])}%" %></td>
-                  <td class="py-2 pr-3"><%= "#{metrics["correct_responses"]}/#{metrics["trials"]}" %></td>
-                  <td class="py-2 pr-3"><%= metrics["errors"] %></td>
-                  <td class="py-2"><%= metrics["omissions"] %></td>
-                </tr>
-              <% end %>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section data-condition-contrasts class="mt-6">
-        <h2 class="font-bold text-lg"><%= t("games.stroop_test.ui.contrasts") %></h2>
-        <ul class="mt-2 space-y-1 text-sm">
-          <% %w[stroop_interference_ms stroop_facilitation_ms stroop_effect_ms].each do |metric| %>
-            <li><%= t("games.stroop_test.ui.#{metric}") %>: <%= contrasts[metric].nil? ? "—" : format_with_unit(contrasts[metric], "ms") %></li>
-          <% end %>
-        </ul>
-        <p class="mt-2 text-xs text-ink-muted"><%= t("games.stroop_test.ui.contrast_threshold") %></p>
-      </section>
-    <% end %>
+    <%= render "games/stroop_test_results",
+      condition_metrics: @strategy.condition_metrics(@game_session.result),
+      contrasts: @strategy.contrasts(@game_session.result) %>
   <% end %>
 
   <% if @game_session.check_in && check_in_lines(@game_session.check_in).any? %>
