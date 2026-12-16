@@ -7,112 +7,189 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     @payload = @strategy.sample_payload(@setup)
   end
 
-  test "metadata follows the contract" do
+  test "metadata follows the MVP contract without changing the strategy version" do
     assert_equal "executive", @strategy.category
     assert_equal "stroop_test@1", @strategy.spec_version
     assert_equal "ms", @strategy.primary_unit
     assert_equal "count", @strategy.secondary_unit
   end
 
-  test "setup has 50 word and color pairs" do
-    assert_equal 50, @setup["sequence"].size
-    assert(@setup["sequence"].all? { |pair| pair.size == 2 })
+  test "setup has exactly 30 congruent, 30 incongruent and 20 neutral trials" do
+    sequence = @setup["sequence"]
+
+    assert_equal 80, sequence.size
+    assert_equal({ "congruent" => 30, "incongruent" => 30, "neutral" => 20 },
+      sequence.map { |trial| trial["condition"] }.tally)
+    assert(sequence.all? { |trial| trial.keys.sort == %w[condition ink_color word] })
   end
 
-  # Fixed material: the second element of a pair is the ink color, the right answer.
-  FIXED_SETUP = { "sequence" => [ %w[red blue], %w[green green], %w[blue yellow], %w[yellow red] ] }.freeze
-
-  def trial(answer, rt_ms = answer && 400)
-    { "rt_ms" => rt_ms, "correct" => true, "phase" => nil, "answer" => answer }
+  test "ink colors are balanced within each condition" do
+    @setup["sequence"].group_by { |trial| trial["condition"] }.each do |condition, group|
+      counts = group.map { |trial| trial["ink_color"] }.tally.values
+      assert_operator counts.max - counts.min, :<=, 1, condition
+    end
   end
 
-  def result_of(*trials) = { "trials" => trials }
+  test "incongruent ordered word and ink pairs occur two or three times each" do
+    pairs = @setup["sequence"].select { |trial| trial["condition"] == "incongruent" }
+                    .tally { |trial| [ trial["word"], trial["ink_color"] ] }
 
-  test "sample payload passes validation and sends one trial per stimulus" do
+    assert_equal 12, pairs.size
+    assert(pairs.values.all? { |count| count.between?(2, 3) })
+  end
+
+  test "neutral stimuli are XXXX in one of the four ink colors" do
+    neutral = @setup["sequence"].select { |trial| trial["condition"] == "neutral" }
+
+    assert(neutral.all? { |trial| trial["word"] == "XXXX" && Games::StroopTestStrategy::COLORS.include?(trial["ink_color"]) })
+  end
+
+  test "sequence avoids long condition runs and immediate repeated stimuli" do
+    sequence = @setup["sequence"]
+
+    sequence.each_cons(4) do |four|
+      assert_operator four.map { |trial| trial["condition"] }.uniq.size, :>, 1
+    end
+    sequence.each_cons(2) do |pair|
+      refute_equal pair.first.values_at("word", "ink_color"), pair.last.values_at("word", "ink_color")
+    end
+  end
+
+  test "sample payload passes validation and sends one answer per stimulus" do
     assert @strategy.validate_result(@setup, @payload)
-    assert_equal 50, @payload["trials"].size
+    assert_equal 80, @payload["trials"].size
+    assert(@payload["trials"].all? { |trial| trial.keys.sort == %w[answer rt_ms] })
   end
 
-  test "score compares the answer with the ink color of the stored pair" do
-    answers = [ "blue", "red", "yellow", nil ]
-    trials = @strategy.score(FIXED_SETUP, result_of(*answers.map { |a| trial(a) }))[:trials]
+  test "server derives condition, stimulus and correctness from stored setup" do
+    raw = @payload.deep_dup
+    raw["trials"][0]["answer"] = "red"
+    raw["trials"][0]["correct"] = true
+    raw["trials"][0]["condition"] = "neutral"
+    result = @strategy.handle_result(@setup, raw)
+    stimulus = @setup["sequence"][0]
+    scored = result["trials"][0]
 
-    assert_equal [ true, false, true, false ], trials.map { |t| t["correct"] }
+    assert_equal stimulus["condition"], scored["condition"]
+    assert_equal stimulus["word"], scored["word"]
+    assert_equal stimulus["ink_color"], scored["ink_color"]
+    assert_equal("red" == stimulus["ink_color"], scored["correct"])
+    refute scored.key?("client_condition")
   end
 
-  test "the word is not the answer: reading the word is an error" do
-    trials = @strategy.score(FIXED_SETUP, result_of(trial("red"), trial("green"), trial("blue"), trial("yellow")))[:trials]
+  test "score keeps wrong answers and omissions distinct" do
+    raw = @payload.deep_dup
+    raw["trials"][0]["answer"] = Games::StroopTestStrategy::COLORS.find { |color| color != @setup["sequence"][0]["ink_color"] }
+    raw["trials"][1] = { "answer" => nil, "rt_ms" => nil }
+    result = @strategy.handle_result(@setup, raw)
 
-    assert_equal [ false, true, false, false ], trials.map { |t| t["correct"] }
+    assert_equal false, result["trials"][0]["correct"]
+    assert_not_nil result["trials"][0]["rt_ms"]
+    assert_equal false, result["trials"][1]["correct"]
+    assert_nil result["trials"][1]["rt_ms"]
+    assert_nil result["trials"][1]["answer"]
   end
 
-  test "a forged correct flag does not change the stored metrics" do
-    forged = result_of(trial("red"), trial("red"), trial("red"), trial(nil))
-    forged["trials"].each { |t| t["correct"] = true }
-    result = @strategy.handle_result(FIXED_SETUP, forged)
+  test "condition medians, counts, accuracy and contrasts are calculated separately" do
+    result = @strategy.handle_result(@setup, payload_with_ten_correct_per_condition)
 
-    assert_equal [ false, false, false, false ], result["trials"].map { |t| t["correct"] }
-    assert_equal 4.0, @strategy.secondary_metric(result)
-    assert_nil @strategy.primary_metric(result)
+    metrics = result["condition_metrics"]
+    assert_equal [ 30, 30, 20 ], %w[congruent incongruent neutral].map { |key| metrics[key]["trials"] }
+    assert_equal [ 10, 10, 10 ], %w[congruent incongruent neutral].map { |key| metrics[key]["correct_responses"] }
+    assert_equal [ 20, 20, 10 ], %w[congruent incongruent neutral].map { |key| metrics[key]["errors"] }
+    assert_equal [ 20, 20, 10 ], %w[congruent incongruent neutral].map { |key| metrics[key]["omissions"] }
+    assert_equal [ 300.0, 500.0, 400.0 ], %w[congruent incongruent neutral].map { |key| metrics[key]["median_rt"] }
+    assert_in_delta 100.0 / 3, metrics["congruent"]["accuracy"], 0.001
+    assert_equal({
+      "stroop_interference_ms" => 100.0,
+      "stroop_facilitation_ms" => 100.0,
+      "stroop_effect_ms" => 200.0
+    }, result["contrasts"])
   end
 
-  test "score keeps rt and answer and sets no phase" do
-    stored = @strategy.score(FIXED_SETUP, result_of(trial("blue", 512).merge("phase" => 7)))[:trials].first
+  test "contrasts are nil when any condition has fewer than ten correct responses" do
+    raw = payload_with_ten_correct_per_condition
+    raw["trials"].each_with_index do |trial, index|
+      next unless @setup["sequence"][index]["condition"] == "neutral"
+      trial["answer"] = nil
+      trial["rt_ms"] = nil
+      break
+    end
+    # Keep only nine correct neutral responses.
+    result = @strategy.handle_result(@setup, raw)
 
-    assert_equal({ "rt_ms" => 512, "correct" => true, "phase" => nil, "answer" => "blue" }, stored)
+    assert_nil result["contrasts"]["stroop_interference_ms"]
+    assert_nil result["contrasts"]["stroop_facilitation_ms"]
+    assert_nil result["contrasts"]["stroop_effect_ms"]
   end
 
-  test "primary metric is the median rt of correct answers only" do
-    result = result_of(
-      { "rt_ms" => 300, "correct" => true }, { "rt_ms" => 500, "correct" => true },
-      { "rt_ms" => 100, "correct" => false }, { "rt_ms" => nil, "correct" => false }
-    )
+  test "primary metric is the median of all correct responses and secondary is total errors" do
+    result = @strategy.handle_result(@setup, payload_with_ten_correct_per_condition)
 
     assert_equal 400.0, @strategy.primary_metric(result)
+    assert_equal 50.0, @strategy.secondary_metric(result)
   end
 
-  test "secondary metric is the number of errors, nil without trials" do
-    result = result_of({ "correct" => false }, { "correct" => true }, { "correct" => false })
+  test "analytics points expose condition metrics and contrasts" do
+    result = @strategy.handle_result(@setup, payload_with_ten_correct_per_condition)
+    points = @strategy.analytics_points(result).index_by { |point| point[:metric] }
 
-    assert_equal 2.0, @strategy.secondary_metric(result)
-    assert_nil @strategy.secondary_metric({})
-    assert_nil @strategy.primary_metric({})
+    assert_equal({ metric: "congruent_median_rt", value: 300.0, unit: "ms" }, points["congruent_median_rt"])
+    assert_equal({ metric: "neutral_accuracy", value: 50.0, unit: "%" }, points["neutral_accuracy"])
+    assert_equal({ metric: "stroop_effect_ms", value: 200.0, unit: "ms" }, points["stroop_effect_ms"])
   end
 
-  test "there are no phases" do
-    assert_equal [], @strategy.phases
-  end
-
-  test "validation rejects a wrong number of trials" do
-    [ 0, 3, 5 ].each do |size|
-      assert_not @strategy.validate_result(FIXED_SETUP, result_of(*Array.new(size) { trial("red") })), "size #{size}"
+  test "validation rejects wrong trial counts, malformed answers and invalid setup" do
+    [ 0, 79, 81 ].each do |size|
+      assert_not @strategy.validate_result(@setup, { "trials" => Array.new(size) { { "answer" => "red", "rt_ms" => 400 } } })
     end
-  end
 
-  test "validation rejects malformed trials" do
-    bad = [
-      "text", nil, 4, {},
-      Array.new(4, 5), Array.new(4, nil),
-      Array.new(4) { trial("purple") }, Array.new(4) { trial(5) },
-      Array.new(4) { trial("red", -1) }, Array.new(4) { trial("red", 60_001) },
-      Array.new(4) { trial("red", "fast") }, Array.new(4) { trial("red", nil) },
-      Array.new(4) { trial(nil, 300) }, Array.new(4) { trial("red").except("answer") }
+    bad_trials = [
+      { "answer" => "purple", "rt_ms" => 400 },
+      { "answer" => "red", "rt_ms" => -1 },
+      { "answer" => "red", "rt_ms" => 2_001 },
+      { "answer" => "red", "rt_ms" => "fast" },
+      { "answer" => nil, "rt_ms" => 400 },
+      { "answer" => "red", "rt_ms" => nil },
+      {}
     ]
-    bad.each do |trials|
-      assert_not @strategy.validate_result(FIXED_SETUP, { "trials" => trials }), trials.inspect
+    bad_trials.each do |bad|
+      payload = @payload.deep_dup
+      payload["trials"][0] = bad
+      assert_not @strategy.validate_result(@setup, payload), bad.inspect
     end
+
+    invalid_setup = @setup.deep_dup
+    invalid_setup["sequence"][0]["condition"] = "neutral"
+    assert_not @strategy.validate_result(invalid_setup, @payload)
   end
 
-  test "validation accepts missed stimuli" do
-    assert @strategy.validate_result(FIXED_SETUP, result_of(*Array.new(4) { trial(nil) }))
-  end
-
-  test "handle_result drops unknown keys, unknown trial keys and the legacy totals" do
-    raw = @payload.deep_dup.merge("evil" => 1, "correct" => 50, "errors" => 0, "total_trials" => 50)
+  test "handle_result drops unknown keys and client-calculated fields" do
+    raw = @payload.deep_dup.merge("evil" => 1, "condition_metrics" => {}, "contrasts" => {})
     raw["trials"][0]["hack"] = 1
     result = @strategy.handle_result(@setup, raw)
 
-    assert_equal %w[format trials], result.keys.sort
+    assert_equal %w[condition_metrics contrasts format trials], result.keys.sort
     assert_not result["trials"][0].key?("hack")
+  end
+
+  private
+
+  def payload_with_ten_correct_per_condition
+    seen = Hash.new(0)
+    {
+      "trials" => @setup["sequence"].map do |stimulus|
+        condition = stimulus["condition"]
+        index = seen[condition]
+        seen[condition] += 1
+        if index < 10
+          rt = { "congruent" => 300, "incongruent" => 500, "neutral" => 400 }.fetch(condition)
+          { "answer" => stimulus["ink_color"], "rt_ms" => rt }
+        else
+          wrong = Games::StroopTestStrategy::COLORS.find { |color| color != stimulus["ink_color"] }
+          { "answer" => wrong, "rt_ms" => 1_000 }
+        end
+      end
+    }
   end
 end
