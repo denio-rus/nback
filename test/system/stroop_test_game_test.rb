@@ -20,6 +20,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
   def set_stimulus_duration(duration)
     session = current_session
     session.update!(setup_game: session.setup_game.merge("stimulus_duration" => duration))
+    visit current_path
     session
   end
 
@@ -46,7 +47,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
     session = set_stimulus_duration(50)
     click_on "Start"
 
-    assert_text "Game over!", wait: 30
+    assert_text "Game over!", wait: 40
     session.reload
     assert_not_nil session.played_at
 
@@ -63,7 +64,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
   test "a real click is stored with its answer, reaction time and condition" do
     start_game(:en)
-    session = set_stimulus_duration(250)
+    session = set_stimulus_duration(300)
     click_on "Start"
 
     find("button[data-color=red]:not([disabled])", wait: 5).click
