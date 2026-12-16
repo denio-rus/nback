@@ -7,7 +7,7 @@
 
 **Mind at Play** is a web application for personal self-observation through short interactive cognitive games and voluntary self-reported check-ins.
 
-A user completes a game, optionally records contextual information (such as sleep duration, time of day, or other circumstances), and can later review their history and charts of their own results.
+A registered user completes a game, optionally records contextual information (such as sleep duration, time of day, or other circumstances), and can later review their history and charts of their own results. An unregistered visitor can try a game and see that run's result, but the result is not saved for future visits.
 
 The product helps people notice changes and view them alongside their personal context. It does not explain the causes of those changes or make judgments about a person's condition.
 
@@ -21,9 +21,11 @@ The product is intended for people who are interested in observing their own cog
 
 A user:
 - independently decides whether to play a game or record a check-in;
-- can return to games and build a personal history;
-- reviews their own results over time;
+- can try games without registering and see the result of the current run;
+- registers to save results, build a personal history, and review their own results over time;
 - interprets the data themselves and decides whether observed differences matter to them.
+
+The application must make the distinction clear: without registration, a result is available for the current run only and is not retained as a personal history. The application does not create a persistent anonymous identity or promise to recognize a visitor on a later visit.
 
 The product does not assume that users have specialized knowledge of psychology, medicine, or statistics. The interface should be understandable without professional terminology.
 
@@ -36,7 +38,7 @@ The product does not assume that users have specialized knowledge of psychology,
 5. For signed-in users, the session is added to their personal history.
 6. As data accumulates, the user can open the personal trends section and review results for a particular game by date and selected conditions.
 
-A check-in must not become an obstacle to playing. Users can play without registering; anonymous sessions are not added to an account's personal history.
+A check-in must not become an obstacle to playing. Users can play without registering and see the result of that run. Without registration, results are not saved for future visits and no persistent anonymous identity or personal history is created. The interface must clearly explain this before the user relies on the result being retained.
 
 ## 4. What Users Observe
 
@@ -150,9 +152,10 @@ The MVP is built around the following capabilities:
 
 - registration, email address confirmation, nickname-based sign-in, and password recovery;
 - a catalog of cognitive games;
-- game sessions for both signed-in and anonymous users;
+- game sessions for signed-in users;
+- anonymous game play with an individual result that is not retained for future visits;
 - an optional pre-session check-in for signed-in users;
-- result persistence and personal session history;
+- result persistence and personal session history for signed-in users;
 - viewing the result of an individual session;
 - a personal trends section organized by game;
 - interface localization;
@@ -178,7 +181,7 @@ Any expansion should preserve the core principles: personal observation, descrip
 | Term | Meaning |
 |---|---|
 | Game | An interactive task with defined rules and metrics |
-| Session | One run of a game by a signed-in user or anonymous visitor |
+| Session | One run of a game by a signed-in user or unregistered visitor; only registered users' results are retained in personal history |
 | Trial | An individual stimulus, question, or action within a session |
 | Result | Data produced by a completed session |
 | Context / check-in | Voluntary information recorded by the user about circumstances before a session |
