@@ -186,7 +186,6 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
           rt = { "congruent" => 300, "incongruent" => 500, "neutral" => 400 }.fetch(condition)
           { "answer" => stimulus["ink_color"], "rt_ms" => rt }
         else
-          wrong = Games::StroopTestStrategy::COLORS.find { |color| color != stimulus["ink_color"] }
           { "answer" => nil, "rt_ms" => nil }
         end
       end
