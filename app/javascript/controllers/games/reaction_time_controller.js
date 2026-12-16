@@ -66,6 +66,7 @@ export default class extends Controller {
 
   runTrial(foreperiod, practice) {
     this.state = "waiting_for_signal"
+    this.isPracticeTrial = practice
     this.startTime = null
     this.showCircleIdle()
 
@@ -82,8 +83,7 @@ export default class extends Controller {
     event.preventDefault()
 
     if (this.state === "waiting_for_signal") {
-      this.completeTrial("false_start", null, this.practiceIndex <= this.setupValue.practice_intervals.length &&
-        this.currentTrial === 0)
+      this.completeTrial("false_start", null, this.isPracticeTrial)
       return
     }
 
