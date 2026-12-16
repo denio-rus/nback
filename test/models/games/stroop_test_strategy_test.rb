@@ -32,7 +32,7 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
 
   test "incongruent ordered word and ink pairs occur two or three times each" do
     pairs = @setup["sequence"].select { |trial| trial["condition"] == "incongruent" }
-                    .tally { |trial| [ trial["word"], trial["ink_color"] ] }
+                    .map { |trial| [ trial["word"], trial["ink_color"] ] }.tally
 
     assert_equal 12, pairs.size
     assert(pairs.values.all? { |count| count.between?(2, 3) })
@@ -187,7 +187,7 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
           { "answer" => stimulus["ink_color"], "rt_ms" => rt }
         else
           wrong = Games::StroopTestStrategy::COLORS.find { |color| color != stimulus["ink_color"] }
-          { "answer" => wrong, "rt_ms" => 1_000 }
+          { "answer" => nil, "rt_ms" => nil }
         end
       end
     }
