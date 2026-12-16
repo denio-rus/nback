@@ -52,6 +52,28 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     assert_equal "255 ms (misses: 1; false starts: 1)", metric_text
   end
 
+  test "Stroop session shows condition metrics and contrasts" do
+    sign_in_as(@user)
+    game = Game.find_by!(system_name: "stroop_test")
+    strategy = game.game_strategy
+    setup = JSON.parse(strategy.setup_game.to_json)
+    result = strategy.handle_result(setup, strategy.sample_payload(setup))
+    session = GameSession.create!(
+      game: game, user: @user, setup_game: setup, result: result,
+      metric: strategy.primary_metric(result), metric_secondary: strategy.secondary_metric(result),
+      played_at: Time.current
+    )
+
+    get game_session_path(session)
+
+    assert_response :success
+    assert_select "[data-condition-results]"
+    assert_select "[data-condition-contrasts]"
+    assert_includes response.body, "Results by condition"
+    assert_includes response.body, "Congruent"
+    assert_includes response.body, "Interference"
+  end
+
   test "other user gets 404" do
     sign_in_as(users(:two))
     get game_session_path(finished_session)
