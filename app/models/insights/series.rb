@@ -49,10 +49,11 @@ class Insights::Series
                     .includes(:check_in).order(:played_at, :id)
     sessions.map do |session|
       check_in = session.check_in
-      result = session.result || {}
+      analytics_points = @game.game_strategy.analytics_points(session.result || {})
+      values = analytics_points.to_h { |point| [ point[:metric].to_s, point[:value] ] }
       Point.new(session.id, session.played_at.in_time_zone.to_date, session.metric, session.metric_secondary,
                 check_in&.sleep_hours, check_in&.flags || {}, check_in&.day_phase, !check_in.nil?,
-                result["misses"], result["false_starts"])
+                values["misses"], values["false_starts"])
     end
   end
 end
