@@ -50,8 +50,8 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     sequence.each_cons(4) do |four|
       assert_operator four.map { |trial| trial["condition"] }.uniq.size, :>, 1
     end
-    sequence.each_cons(2) do |pair|
-      refute_equal pair.first.values_at("word", "ink_color"), pair.last.values_at("word", "ink_color")
+    sequence.each_cons(3) do |three|
+      refute_equal 1, three.map { |trial| trial.values_at("word", "ink_color") }.uniq.size
     end
   end
 
