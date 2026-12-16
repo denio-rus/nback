@@ -1,7 +1,5 @@
 require_relative "application_system_test_case"
 
-# Plays the real reaction_time game in headless Chrome: translated texts,
-# the Rails-built submit url and the stored result.
 class ReactionTimeGameTest < ApplicationSystemTestCase
   setup do
     Games::Registry.sync!
@@ -11,6 +9,15 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
   def start_game(locale)
     visit game_path(@game, locale: locale)
     click_on I18n.t("games.show.play", locale: locale)
+
+    @session = GameSession.order(:id).last
+    @session.update!(
+      setup_game: {
+        "practice_intervals" => Array.new(4, 1_000),
+        "intervals" => Array.new(20, 1_000)
+      }
+    )
+    visit play_game_game_session_path(@game, @session, locale: locale)
   end
 
   test "english texts are shown and the controller connects" do
@@ -28,25 +35,39 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     assert_button "Начать тест"
   end
 
-  test "a real key press is stored through the prefixed submit url" do
+  test "practice trials are excluded and false starts are stored separately" do
     start_game(:ru)
     click_on "Начать тест"
 
-    # Press space as soon as the circle turns green, ten times.
-    10.times do |index|
-      assert_text "Попытка #{index + 1} / 10", wait: 10
-      assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
+    4.times do |index|
+      assert_text "Тренировка #{index + 1} / 4", wait: 5
+      assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
       find("body").send_keys(:space)
-      assert_text "Попытка #{index + 1}: ", wait: 3
     end
 
-    assert_text "Тест завершён!", wait: 15
-    session = GameSession.order(:id).last
-    assert_not_nil session.reload.played_at
+    assert_text "Попытка 1 / 20", wait: 5
+    find("body").send_keys(:space)
+    assert_text "Попытка 1: фальстарт", wait: 3
+
+    19.times do |index|
+      trial_number = index + 2
+      assert_text "Попытка #{trial_number} / 20", wait: 5
+      assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
+      find("body").send_keys(:space)
+    end
+
+    assert_text "Тест завершён!", wait: 10
+    session = @session.reload
     trials = session.result["trials"]
-    assert_equal 10, trials.size
-    assert(trials.all? { |trial| trial["rt_ms"].is_a?(Integer) && trial["correct"] })
-    assert_equal 1, session.result["format"]
+
+    assert_not_nil session.played_at
+    assert_equal 20, trials.size
+    assert_equal 1, session.result["false_starts"]
+    assert_equal 0, session.result["misses"]
+    assert_equal 1, trials.count { |trial| trial["outcome"] == "false_start" }
+    assert_equal 19, trials.count { |trial| trial["outcome"] == "valid" }
+    assert_nil trials.first["rt_ms"]
     assert_not_nil session.metric
+    assert_equal 1.0, session.metric_secondary
   end
 end
