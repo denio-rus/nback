@@ -138,6 +138,7 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
 
     assert_equal({ metric: "congruent_median_rt", value: 300.0, unit: "ms" }, points["congruent_median_rt"])
     assert_equal({ metric: "neutral_accuracy", value: 50.0, unit: "%" }, points["neutral_accuracy"])
+    assert_equal({ metric: "neutral_trials", value: 20, unit: "count" }, points["neutral_trials"])
     assert_equal({ metric: "stroop_effect_ms", value: 200.0, unit: "ms" }, points["stroop_effect_ms"])
   end
 
