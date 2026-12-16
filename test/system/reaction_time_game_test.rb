@@ -14,7 +14,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     @session.update!(
       setup_game: {
         "practice_intervals" => Array.new(4, 1_000),
-        "intervals" => Array.new(20, 1_000)
+        "intervals" => [ 4_000 ] + Array.new(19, 1_000)
       }
     )
     visit play_game_game_session_path(@game, @session, locale: locale)
