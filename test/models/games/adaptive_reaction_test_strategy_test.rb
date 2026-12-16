@@ -27,7 +27,7 @@ class Games::AdaptiveReactionTestStrategyTest < ActiveSupport::TestCase
 
   test "metadata follows the contract" do
     assert_equal "executive", @strategy.category
-    assert_equal "adaptive_reaction_test@2", @strategy.spec_version
+    assert_equal "adaptive_reaction_test@1", @strategy.spec_version
     assert_equal "ms", @strategy.primary_unit
     assert_equal "count", @strategy.secondary_unit
   end

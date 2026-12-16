@@ -13,7 +13,7 @@ class Games::AdaptiveReactionTestStrategy < Games::BaseStrategy
   }.freeze
 
   def category = "executive"
-  def spec_version = "adaptive_reaction_test@2"
+  def spec_version = "adaptive_reaction_test@1"
   def primary_unit = "ms"
   def secondary_unit = "count"
   def phases = RULES.keys
