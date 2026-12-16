@@ -10,7 +10,10 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     visit game_path(@game, locale: locale)
     click_on I18n.t("games.show.play", locale: locale)
 
-    @session = GameSession.order(:id).last
+    session_match = page.current_path.match(%r{/game_sessions/([^/]+)/play\\z})
+    raise "Expected to be redirected to the newly created game session, got #{page.current_path}" unless session_match
+
+    @session = GameSession.find(session_match[1])
     @session.update!(
       setup_game: {
         "practice_intervals" => Array.new(4, 1_000),
