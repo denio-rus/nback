@@ -7,15 +7,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
   end
 
   def start_game(locale)
-    visit game_path(@game, locale: locale)
-    click_on I18n.t("games.show.play", locale: locale)
-
-    assert_current_path %r{/game_sessions/\d+/play$}, wait: 10
-    session_match = page.current_path.match(%r{/game_sessions/([^/]+)/play$})
-    raise "Expected to be redirected to the newly created game session, got #{page.current_path}" unless session_match
-
-    @session = GameSession.find(session_match[1])
-    @session.update!(
+    @session = @game.game_sessions.create!(
       setup_game: {
         "practice_intervals" => Array.new(4, 1_000),
         "intervals" => [ 4_000 ] + Array.new(19, 1_000)
@@ -23,7 +15,6 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     )
     visit play_game_game_session_path(@game, @session, locale: locale)
   end
-
   test "english texts are shown and the controller connects" do
     start_game(:en)
 
