@@ -18,10 +18,11 @@ class StroopTestGameTest < ApplicationSystemTestCase
   end
 
   def set_stimulus_duration(duration)
-    session = current_session
-    session.update!(setup_game: session.setup_game.merge("stimulus_duration" => duration))
-    visit current_path
-    session
+    page.execute_script(<<~JS)
+      document.querySelector("[data-controller='games--stroop-test']")
+        .setAttribute("data-games--stroop-test-stimulus-duration-value", "#{duration}")
+    JS
+    current_session
   end
 
   test "english texts are shown" do
@@ -34,6 +35,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
   test "russian texts are shown and color keys stay in English" do
     start_game(:ru)
+    assert_selector "h1", text: "Тест Струпа"
     click_on "Начать"
 
     assert_button "Красный"
