@@ -20,10 +20,14 @@ This document defines repository workflow and commit-safety rules for all contri
 - Prefer explicit paths or interactive hunk staging.
 - Do not use `git add .` or `git add -A` as a shortcut.
 
-## Commit Authorization
+## Commits
 
-- Never create a commit unless the project owner explicitly asks for a commit or has explicitly delegated committing as part of the task.
-- Preparing changes and committing them are separate actions.
+- Coding agents are authorized to create commits as a normal part of an assigned implementation task. No separate per-commit approval is required.
+- Create commits at coherent milestones; each commit must contain one logically complete, task-related change.
+- Before staging or committing, inspect the working tree and diff, including untracked files. Stage only files and hunks belonging to the current task.
+- Do not commit unrelated or unexplained working-tree changes.
+- Do not amend, rebase, reset, or rewrite existing commits unless the project owner explicitly requests it.
+- Creating a commit does not by itself authorize merging a pull request or pushing changes outside the agreed task workflow.
 
 ## Work Log
 
