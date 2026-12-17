@@ -36,8 +36,14 @@
     </div>
   </div>
 
-  <div class="mt-8 text-center text-sm text-ink-muted">
-    <%= t("games.stroop_test.ui.correct") %>: <span data-games--stroop-test-target="correct">0</span> /
-    <%= t("games.stroop_test.ui.errors") %>: <span data-games--stroop-test-target="errors">0</span>
+  <div data-games--stroop-test-target="serverResult" aria-live="polite"></div>
+
+  <%# Live in-play feedback only; the controller hides it when the game ends. %>
+  <%# The wrapper has no display utility, so the hidden attribute is not overridden. %>
+  <div data-games--stroop-test-target="liveStats">
+    <div class="mt-8 text-center text-sm text-ink-muted">
+      <%= t("games.stroop_test.ui.correct") %>: <span data-games--stroop-test-target="correct">0</span> /
+      <%= t("games.stroop_test.ui.errors") %>: <span data-games--stroop-test-target="errors">0</span>
+    </div>
   </div>
 </div>

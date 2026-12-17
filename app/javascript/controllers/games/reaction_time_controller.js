@@ -1,8 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
-import { t, createTimers, submitResult } from "controllers/games/base"
+import { t, createTimers, submitResult, resultHtml } from "controllers/games/base"
 
 export default class extends Controller {
-  static targets = ["circle", "status", "results", "startBtn"]
+  static targets = ["circle", "status", "results", "serverResult", "startBtn"]
   static values = {
     submitUrl: String,
     messages: Object,
@@ -14,9 +14,11 @@ export default class extends Controller {
     this.boundKeyHandler = this.handleKeyDown.bind(this)
     this.state = "ready"
     this.submitting = false
+    this.disconnected = false
   }
 
   disconnect() {
+    this.disconnected = true
     this.timers.clearAll()
     this.disconnectKeyboard()
   }
@@ -29,6 +31,8 @@ export default class extends Controller {
     this.practiceIndex = 0
     this.currentTrial = 0
     this.resultsTarget.innerHTML = ""
+    this.resultsTarget.hidden = false
+    this.serverResultTarget.innerHTML = ""
     this.statusTarget.textContent = this.message("get_ready")
     this.connectKeyboard()
 
@@ -141,16 +145,24 @@ export default class extends Controller {
     this.submitting = true
     this.state = "submitting"
     this.disconnectKeyboard()
+    // The per-trial list is in-play feedback only; the server result replaces it.
+    this.resultsTarget.hidden = true
     this.statusTarget.textContent = this.message("saving")
 
     const response = await submitResult(this.submitUrlValue, { trials: this.results })
-    if (response.ok) {
-      this.state = "completed"
-      this.statusTarget.textContent = this.message("finished")
-    } else {
+    if (this.disconnected) return
+
+    const html = resultHtml(response)
+    if (html === null) {
       this.state = "submission_failed"
       this.statusTarget.textContent = this.message("save_failed")
+      return
     }
+
+    this.state = "completed"
+    // html is trusted server-rendered output (the result partial).
+    this.serverResultTarget.innerHTML = html
+    this.statusTarget.textContent = this.message("finished")
   }
 
   connectKeyboard() {

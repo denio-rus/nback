@@ -4,17 +4,7 @@
   <h1 class="text-3xl font-bold"><%= @game.title %></h1>
   <p class="mt-1 text-ink-muted"><%= @game_session.played_at.in_time_zone.strftime("%Y-%m-%d %H:%M") %></p>
 
-  <p data-metric class="mt-6 text-4xl font-semibold"><%= primary_with_secondary(@game_session, @strategy) %></p>
-
-  <% if @strategy.system_name == "stroop_test" %>
-    <%= render "games/stroop_test_results",
-      condition_metrics: @strategy.condition_metrics(@game_session.result),
-      contrasts: @strategy.contrasts(@game_session.result) %>
-  <% elsif @strategy.system_name == "nback" %>
-    <%= render "games/nback_results", metrics: @strategy.result_metrics(@game_session.result) %>
-  <% elsif @strategy.system_name == "adaptive_reaction_test" %>
-    <%= render "games/adaptive_reaction_test_results", series: @strategy.analytics_series(@game_session.result) %>
-  <% end %>
+  <%= render "game_sessions/result", game_session: @game_session, strategy: @strategy %>
 
   <% if @game_session.check_in && check_in_lines(@game_session.check_in).any? %>
     <section data-check-in class="mt-6">

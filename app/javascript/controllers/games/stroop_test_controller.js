@@ -1,8 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
-import { t, createTimers, submitResult } from "controllers/games/base"
+import { t, createTimers, submitResult, resultHtml } from "controllers/games/base"
 
 export default class extends Controller {
-  static targets = ["stimulus", "status", "buttonsContainer", "colorBtn", "startBtn", "correct", "errors"]
+  static targets = ["stimulus", "status", "buttonsContainer", "colorBtn", "startBtn", "correct", "errors", "liveStats", "serverResult"]
   static values = {
     submitUrl: String,
     messages: Object,
@@ -11,11 +11,13 @@ export default class extends Controller {
   }
 
   connect() {
+    this.disconnected = false
     this.timers = createTimers()
     this.resetGame()
   }
 
   disconnect() {
+    this.disconnected = true
     this.timers.clearAll()
   }
 
@@ -28,6 +30,9 @@ export default class extends Controller {
     this.isGameActive = false
     this.hasAnswered = false
     this.currentColor = null
+    this.liveStatsTarget.hidden = false
+    this.serverResultTarget.innerHTML = ""
+    this.updateStats()
   }
 
   start() {
@@ -110,7 +115,9 @@ export default class extends Controller {
 
   finish() {
     this.isGameActive = false
-    this.statusTarget.textContent = this.message("finished", { correct: this.correctCount, errors: this.errorCount })
+    // Live counters are in-play feedback only; the server result is the final figure.
+    this.liveStatsTarget.hidden = true
+    this.statusTarget.textContent = this.message("saving")
     this.saveResults()
   }
 
@@ -140,7 +147,18 @@ export default class extends Controller {
   }
 
   async saveResults() {
-    await submitResult(this.submitUrlValue, { trials: this.trials })
+    const response = await submitResult(this.submitUrlValue, { trials: this.trials })
+    if (this.disconnected) return
+
+    const html = resultHtml(response)
+    if (html === null) {
+      this.statusTarget.textContent = this.message("save_failed")
+      return
+    }
+
+    // html is server-rendered ERB output returned by resultHtml, so it is trusted.
+    this.serverResultTarget.innerHTML = html
+    this.statusTarget.textContent = this.message("finished")
   }
 
   message(key, vars) {

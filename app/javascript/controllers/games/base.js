@@ -61,3 +61,14 @@ export async function submitResult(url, result) {
     return { ok: false, status: 0, body: null }
   }
 }
+
+// Takes the { ok, status, body } from submitResult and returns the rendered
+// result html, or null on any failure (callers treat null as an error).
+// Never throws, whatever shape the response has.
+export function resultHtml(response) {
+  if (response?.ok !== true) return null
+
+  const html = response.body?.html
+  return typeof html === "string" && html !== "" ? html : null
+}
+

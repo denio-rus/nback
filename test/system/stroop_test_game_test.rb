@@ -1,4 +1,5 @@
 require_relative "application_system_test_case"
+require_relative "../test_helpers/result_fetch_stub"
 
 # Plays the real Stroop game in headless Chrome: translated texts, the color
 # buttons keep their English data-color keys, and results are stored by condition.
@@ -80,5 +81,58 @@ class StroopTestGameTest < ApplicationSystemTestCase
     assert_kind_of Integer, first["rt_ms"]
     assert_includes %w[congruent incongruent neutral], first["condition"]
     assert_equal session.setup_game["sequence"].first["ink_color"], first["ink_color"]
+  end
+
+  def status_text
+    find("[data-games--stroop-test-target='status']").text
+  end
+
+  def play_to_the_end
+    click_on "Start"
+  end
+
+  test "the server-rendered result replaces the live counters when the game ends" do
+    start_game(:en)
+    set_stimulus_duration(50)
+    assert_selector "[data-games--stroop-test-target='liveStats']"
+    play_to_the_end
+
+    assert_selector "[data-games--stroop-test-target='serverResult'] [data-condition-results]", wait: 40
+    assert_selector "[data-games--stroop-test-target='serverResult'] [data-metric]"
+    assert_equal I18n.t("games.stroop_test.ui.finished", locale: :en), status_text
+    assert_no_match(/\d/, status_text)
+    assert_no_selector "[data-games--stroop-test-target='liveStats']"
+  end
+
+  test "the exact server fragment is shown and no local figure stands in for it" do
+    start_game(:en)
+    set_stimulus_duration(50)
+    ResultFetchStub.install(page, html: "<p data-stub-result>SERVER</p>")
+    play_to_the_end
+
+    assert_selector "[data-games--stroop-test-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 40
+    assert_no_selector "[data-condition-results]"
+    assert_equal I18n.t("games.stroop_test.ui.finished", locale: :en), status_text
+    assert_no_selector "[data-games--stroop-test-target='liveStats']"
+  end
+
+  test "a failed submission shows an unconfirmed message and no result" do
+    start_game(:en)
+    set_stimulus_duration(50)
+    assert_selector "[data-games--stroop-test-target='liveStats']"
+    controller = find("[data-controller='games--stroop-test']", visible: true)
+    page.execute_script(
+      "arguments[0].setAttribute(arguments[1], arguments[2])",
+      controller,
+      "data-games--stroop-test-submit-url-value",
+      "/no_such_path/submit_result"
+    )
+    play_to_the_end
+
+    assert_text I18n.t("games.stroop_test.ui.save_failed", locale: :en), wait: 40
+    assert_no_selector "[data-condition-results]"
+    assert_no_selector "[data-metric]"
+    assert_no_selector "[data-games--stroop-test-target='liveStats']"
+    assert_no_text "Game over!"
   end
 end

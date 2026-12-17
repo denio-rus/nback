@@ -134,6 +134,100 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_nil session.reload.result
   end
 
+  RESULT_MARKERS = {
+    "nback" => "[data-nback-results]",
+    "stroop_test" => "[data-condition-results]",
+    "adaptive_reaction_test" => "[data-adaptive-phase-results]",
+    "reaction_time" => nil
+  }.freeze
+
+  def result_fragment = Nokogiri::HTML.fragment(JSON.parse(response.body)["html"])
+
+  def start_session_for(game)
+    post game_game_sessions_path(game)
+    GameSession.order(:id).last
+  end
+
+  def sample_result_for(session)
+    strategy = session.game.game_strategy
+    strategy.sample_payload(JSON.parse(session.setup_game.to_json))
+  end
+
+  Games::Registry.system_names.each do |system_name|
+    test "submit_result responds with the rendered result partial for #{system_name}" do
+      game = Game.find_by!(system_name: system_name)
+      session = start_session_for(game)
+
+      submit(session, sample_result_for(session), game: game)
+
+      assert_response :ok
+      fragment = result_fragment
+      assert_not_empty fragment.css("[data-metric]")
+      marker = RESULT_MARKERS.fetch(system_name)
+      assert_not_empty fragment.css(marker), "expected #{marker}" if marker
+      assert_equal %w[html], JSON.parse(response.body).keys
+    end
+  end
+
+  test "submit_result fragment shows the server-computed N-back hit rate, not a client value" do
+    session = start_session
+    # The client sends only the pressed flags; every target is missed here.
+    submit(session, { trials: session.setup_game["sequence"].map { { pressed: false } } })
+
+    assert_response :ok
+    session.reload
+    expected = ApplicationController.helpers.format_number(session.result.dig("metrics", "hit_rate"))
+    assert_equal session.metric, session.result.dig("metrics", "hit_rate")
+    hit_rate = result_fragment.css("[data-nback-results] dd").first.text.squish
+    assert_includes hit_rate, "#{expected}%"
+  end
+
+  test "anonymous submit succeeds and the fragment has no link to the breakdown page" do
+    session = start_session
+    submit(session, valid_result(session))
+
+    assert_response :ok
+    fragment = result_fragment
+    assert_not_empty fragment.css("[data-metric]")
+    hrefs = fragment.css("a[href]").map { |node| node["href"] }
+    assert_not hrefs.any? { |href| href.match?(%r{/game_sessions/#{session.id}\z}) }, hrefs.inspect
+    assert_not_includes JSON.parse(response.body)["html"], game_session_path(session)
+  end
+
+  test "submit_result fragment metric equals the one on the show page for the owner" do
+    sign_in_as(@user)
+    session = start_session
+    submit(session, valid_result(session))
+    assert_response :ok
+    fragment_metric = result_fragment.css("[data-metric]").first.text.squish
+
+    get game_session_path(session)
+
+    assert_equal css_select("[data-metric]").first.text.squish, fragment_metric
+  end
+
+  test "submit_result fragment follows the request locale" do
+    session = start_session
+    post submit_result_game_game_session_path(@game, session, locale: :ru),
+      params: { result: valid_result(session) }, as: :json
+
+    assert_response :ok
+    assert_includes JSON.parse(response.body)["html"], I18n.t("games.nback.ui.hit_rate", locale: :ru)
+  end
+
+  test "failure responses carry no html" do
+    session = start_session
+    submit(session, { trials: [] })
+    assert_response :unprocessable_entity
+    assert_not JSON.parse(response.body).key?("html")
+
+    submit(session, valid_result(session))
+    assert_response :ok
+    submit(session, valid_result(session))
+    assert_response :conflict
+    assert_not JSON.parse(response.body).key?("html")
+  end
+
   test "an inactive game cannot be started" do
     @game.update!(active: false)
 

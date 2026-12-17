@@ -1,4 +1,5 @@
 require_relative "application_system_test_case"
+require_relative "../test_helpers/result_fetch_stub"
 
 class ReactionTimeGameTest < ApplicationSystemTestCase
   setup do
@@ -6,14 +7,27 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     @game = Game.find_by!(system_name: "reaction_time")
   end
 
-  def start_game(locale)
+  # Defaults give the production-sized setup used by the long play-through test.
+  def start_game(locale, practice: 4, trials: 20, foreperiod: 1_000, first_foreperiod: 4_000)
     @session = @game.game_sessions.create!(
       setup_game: {
-        "practice_intervals" => Array.new(4, 1_000),
-        "intervals" => [ 4_000 ] + Array.new(19, 1_000)
+        "practice_intervals" => Array.new(practice, foreperiod),
+        "intervals" => [ first_foreperiod ] + Array.new(trials - 1, foreperiod)
       }
     )
     visit play_game_game_session_path(@game, @session, locale: locale)
+  end
+
+  def status_text
+    find("[data-games--reaction-time-target='status']").text
+  end
+
+  # Presses Space on every green circle, practice and measured trials alike.
+  def play_through(count)
+    count.times do
+      assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
+      find("body").send_keys(:space)
+    end
   end
 
   test "english texts are shown and the controller connects" do
@@ -53,6 +67,9 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     end
 
     assert_text "Тест завершён!", wait: 10
+    assert_selector "[data-games--reaction-time-target='serverResult'] [data-metric]"
+    assert_no_selector "[data-games--reaction-time-target='results']"
+    assert_equal I18n.t("games.reaction_time.ui.finished", locale: :ru), status_text
     session = @session.reload
     trials = session.result["trials"]
 
@@ -65,5 +82,35 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     assert_nil trials.first["rt_ms"]
     assert_not_nil session.metric
     assert_equal 1.0, session.metric_secondary
+  end
+
+  test "the exact server fragment is shown and no local figure stands in for it" do
+    start_game(:en, practice: 1, trials: 3, foreperiod: 300, first_foreperiod: 300)
+    ResultFetchStub.install(page, html: "<p data-stub-result>SERVER</p>")
+    click_on "Start test"
+    play_through(4)
+
+    assert_selector "[data-games--reaction-time-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 10
+    assert_no_selector "[data-metric]"
+    assert_no_selector "[data-games--reaction-time-target='results']"
+    assert_equal I18n.t("games.reaction_time.ui.finished", locale: :en), status_text
+  end
+
+  test "a failed submission shows an unconfirmed message and no result" do
+    start_game(:en, practice: 1, trials: 3, foreperiod: 300, first_foreperiod: 300)
+    controller = find("[data-controller='games--reaction-time']", visible: true)
+    page.execute_script(
+      "arguments[0].setAttribute(arguments[1], arguments[2])",
+      controller,
+      "data-games--reaction-time-submit-url-value",
+      "/no_such_path/submit_result"
+    )
+    click_on "Start test"
+    play_through(4)
+
+    assert_text I18n.t("games.reaction_time.ui.save_failed", locale: :en), wait: 10
+    assert_no_selector "[data-metric]"
+    assert_no_selector "[data-games--reaction-time-target='results']"
+    assert_no_text "Test finished!"
   end
 end

@@ -1,8 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
-import { t, createTimers, submitResult } from "controllers/games/base"
+import { t, createTimers, submitResult, resultHtml } from "controllers/games/base"
 
 export default class extends Controller {
-  static targets = ["stimulus", "status", "startBtn", "matchBtn", "hits", "misses", "falseAlarms"]
+  static targets = ["stimulus", "status", "startBtn", "matchBtn", "hits", "misses", "falseAlarms", "liveStats", "serverResult"]
   static values = {
     submitUrl: String,
     messages: Object,
@@ -12,11 +12,13 @@ export default class extends Controller {
   }
 
   connect() {
+    this.disconnected = false
     this.timers = createTimers()
     this.resetGame()
   }
 
   disconnect() {
+    this.disconnected = true
     this.timers.clearAll()
   }
 
@@ -31,6 +33,8 @@ export default class extends Controller {
     this.hasAnswered = false
     this.expectedMatch = false
     this.matchBtnTarget.disabled = true
+    this.liveStatsTarget.hidden = false
+    this.serverResultTarget.innerHTML = ""
     this.updateStats()
   }
 
@@ -111,6 +115,8 @@ export default class extends Controller {
     this.isTrialActive = false
     this.startBtnTarget.disabled = true
     this.matchBtnTarget.disabled = true
+    // Live counters are in-play feedback only; the server result is the final figure.
+    this.liveStatsTarget.hidden = true
     this.statusTarget.textContent = this.message("saving")
     this.saveResults()
   }
@@ -122,18 +128,20 @@ export default class extends Controller {
   }
 
   // The server validates every response against the sequence stored for this session.
+  // States: running -> submitting -> completed | submission_failed.
   async saveResults() {
     const response = await submitResult(this.submitUrlValue, { trials: this.trials })
-    if (!response.ok) {
+    if (this.disconnected) return
+
+    const html = resultHtml(response)
+    if (html === null) {
       this.statusTarget.textContent = this.message("submission_failed")
       return
     }
 
-    this.statusTarget.textContent = this.message("finished", {
-      hits: this.hitCount,
-      misses: this.missCount,
-      false_alarms: this.falseAlarmCount
-    })
+    // html is server-rendered ERB output returned by resultHtml, so it is trusted.
+    this.serverResultTarget.innerHTML = html
+    this.statusTarget.textContent = this.message("finished")
   }
 
   message(key, vars) {
