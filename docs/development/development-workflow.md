@@ -76,10 +76,13 @@ For unrelated tasks, do not load the game-creator skill.
 Follow `docs/development/test-strategy.md` for testing principles, TDD, test selection, and verification commands.
 
 - Add or update tests for the behavior and important boundary cases.
-- Run focused checks first, then the relevant broader suites and static checks.
-- Verify the actual output of each command. Do not report a check as passing unless it completed successfully.
+- Run focused tests first. Add adjacent tests only when the change crosses a boundary or affects a shared contract.
+- Do not run the full Rails suite, full JavaScript suite, or full system suite by default. CI owns exhaustive verification; the project owner may run full local checks and provide the output.
+- Avoid background polling loops for long-running commands. Use one foreground run where possible; diagnose a failure before rerunning.
+- Verify the actual exit status. Do not report a check as passing unless it completed successfully.
 - If an unrelated existing failure appears, report it and do not fix it without the project owner's approval.
 - Review the final diff for scope, accidental changes, weakened tests, and debug code.
+- Report focused checks completed and full checks deferred to CI or owner acceptance.
 
 After implementation, assess whether the change makes any existing documentation inaccurate. This is a relevance check, not a requirement to reread architecture documents for every task.
 
@@ -93,7 +96,7 @@ State clearly which checks were run and which were not.
 
 ## 7. Review Is an Independent Responsibility
 
-Every proposed code change must receive a review before it is accepted.
+Every proposed code change must receive one independent review before it is accepted.
 
 - The developer is responsible for understanding and following the existing architecture while implementing the change.
 - The reviewer is independently responsible for verifying that the actual implementation conforms to the applicable architecture, ADRs, and component contracts. This is a required part of review, not an optional quality check.
@@ -102,11 +105,11 @@ Every proposed code change must receive a review before it is accepted.
 - Do not treat the developer's summary or claimed ADR compliance as proof. Verify the relevant behavior in the diff and current code.
 - If a change appears to require departing from an accepted ADR, stop and request an explicit architecture decision before approving the implementation. Do not approve a local workaround as a substitute.
 
-The reviewer should report findings with actionable evidence and distinguish blocking issues from non-blocking suggestions. The project owner retains final decision authority.
+The reviewer should report findings with actionable evidence and distinguish blocking issues from non-blocking suggestions. After fixes, the reviewer performs a targeted follow-up on the findings and affected code, not another full review by default. CI is the default owner of full-suite verification; review should inspect its results rather than rerun all checks. The project owner retains final decision authority.
 
 ## 8. Keep Scope and Ownership Clear
 
 - Do not change unrelated files or include unrelated working-tree changes.
 - Do not make product, architecture, or data-contract decisions that require owner approval.
 - Ask before moving to the next plan stage when approval is required.
-- Follow `docs/development/git-workflow.md` for branch, staging, and commit rules. A commit requires the project owner's explicit authorization.
+- Follow `docs/development/git-workflow.md` for branch, staging, and commit rules. Agents are authorized to create scoped commits as part of assigned implementation tasks; no separate approval is required.

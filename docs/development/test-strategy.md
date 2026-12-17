@@ -88,9 +88,10 @@ For implementation work, use the following loop:
 3. **Run the focused test.** Confirm that it fails for the expected reason. A syntax error or unrelated setup failure is not a useful red test.
 4. **Implement the smallest change.** Avoid unrelated cleanup while establishing the behavior.
 5. **Run the focused test again.** Confirm it passes.
-6. **Run adjacent tests.** Include other strategies, callers, and readers affected by the change.
-7. **Run the appropriate broader suite and static checks.**
+6. **Run adjacent tests** only where the change crosses a boundary or shares a contract.
+7. **Run relevant static checks** for the files changed.
 8. **Review the diff.** Check for accidental changes, weakened assertions, skipped tests, debug code, and stale comments/docs.
+9. Record any broader checks that remain for CI or the project owner. Do not run the full suite by habit.
 
 TDD is the default for:
 - business rules and scoring;
@@ -267,14 +268,41 @@ A format version should describe the stored result layout. A game specification 
 
 ## 11. Test Groups and Execution
 
-Use the following conceptual groups to balance feedback speed and coverage:
+Use the narrowest test group that gives meaningful confidence. The goal is fast feedback during implementation; exhaustive verification belongs to CI and the project owner's final acceptance, not to every agent iteration.
 
-| Group | When | Contents |
-|---|---|---|
-| Focused | During TDD | One test or one test file directly related to the change |
-| Fast | Frequently | Relevant unit/model tests and JavaScript tests |
-| Standard | Before review or commit | Full Rails test suite, JavaScript tests, and RuboCop |
-| Full / CI-equivalent | Before merge or release | Standard checks, security/dependency audits, import-map audit, and system tests |
+| Group | When | Contents | Default owner |
+|---|---|---|---|
+| Focused | During implementation | One test or test file directly related to the change | Implementing agent |
+| Adjacent | After focused tests pass | Tests for affected callers, boundaries, and shared contracts | Implementing agent |
+| Full CI | Pull request / before merge | Complete Rails and JavaScript suites, system tests, lint, security and dependency checks | GitHub Actions |
+| Manual acceptance | After CI / before merge | Owner's acceptance checklist and any checks that require the owner's environment | Project owner |
+
+### 11.1. Agent Verification Defaults
+
+- Start with one focused test command. Do not run all test suites before understanding which behavior changed.
+- For Ruby changes, run the relevant test file or test line, then directly affected neighboring tests when needed.
+- For JavaScript changes, run the relevant `test/javascript/*.mjs` file with Node's test runner. Run the full JavaScript suite only when a shared helper or contract affects multiple test files, or when specifically requested.
+- For browser behavior, run the smallest relevant system test. Do not run the full system suite for a local logic change that is already covered below the browser boundary.
+- Run lint on changed files where practical. Run security/dependency audits when the change affects the relevant security-sensitive code or dependencies; CI runs the full configured checks.
+- Do not rerun a passing command merely to obtain a cleaner log. Preserve its exit status and concise summary.
+- If a command fails, diagnose that failure before deciding whether a rerun is useful. Do not repeat the same command unchanged when the failure is environmental, unrelated, or caused by a known setup issue.
+- Do not start long-running commands in the background and repeatedly poll logs with `sleep`/ `tail`. Prefer one foreground invocation with an appropriate timeout. If the environment requires a background process, capture its PID and exit status and inspect the log only when there is new information.
+- Never claim a test passed unless its process completed successfully with exit code zero.
+
+### 11.2. Full Verification
+
+The CI workflow is the authoritative full verification path. It currently runs:
+
+- `bin/rails test`;
+- `node --test test/javascript/*.mjs`;
+- `bin/rails test:system`;
+- RuboCop;
+- Brakeman and bundler-audit;
+- Importmap audit.
+
+Do not duplicate this entire workload locally by default. A project owner may run the full suite locally and provide the output to the agent. The agent should analyze the supplied output, identify failures relevant to the change, and request only the additional focused evidence needed.
+
+If CI is unavailable or the task explicitly requires local full verification, state why the full run is necessary and run it once. Do not make repeated full-suite attempts part of the normal workflow.
 
 Current useful commands:
 
@@ -288,7 +316,10 @@ bin/rails test test/models/games/base_strategy_test.rb
 # One test by line number
 bin/rails test test/models/games/base_strategy_test.rb:42
 
-# JavaScript tests
+# One JavaScript test file
+node --test test/javascript/<relevant-file>.mjs
+
+# Full JavaScript suite (normally CI)
 node --test test/javascript/*.mjs
 
 # Browser system tests
@@ -305,10 +336,6 @@ bin/bundler-audit
 bin/importmap audit
 ```
 
-The current CI runs Rails tests, JavaScript tests, system tests, RuboCop, Brakeman, bundler-audit, and Importmap audit in separate jobs. Keep local verification aligned with CI.
-
-Local command execution limits vary by environment. Adapt how long-running commands are run to the available tools; do not assume machine-specific paths, timing, or timeout limits.
-
 Do not run two full Rails test suites against the same local test databases simultaneously. The suite uses parallel workers and creates worker-specific test databases.
 
 ## 12. Flaky Tests and Failure Diagnosis
@@ -319,11 +346,11 @@ If a test fails and the task did not modify that test or its relevant behavior, 
 
 When a test is intermittent:
 1. record the exact command, environment, and failure;
-2. inspect logs, screenshots, browser console output, and server output;
+2. inspect the relevant error, logs, screenshots, browser console output, and server output;
 3. identify timing, shared state, random input, parallel execution, or external dependency as possible causes;
 4. reproduce with controlled input and the narrowest useful test;
 5. fix the underlying nondeterminism;
-6. rerun the focused test repeatedly for diagnosis, then run the relevant broader suite.
+6. rerun the focused test to confirm the fix, then run only the relevant broader checks.
 
 Retries may help establish intermittency during diagnosis. They must not be used as evidence that the underlying problem is fixed.
 
@@ -331,18 +358,17 @@ Avoid arbitrary waits. Synchronize on application state, use deterministic fixtu
 
 ## 13. Definition of Done
 
-A change is not considered verified until:
-
+A change is ready for review when:
 - [ ] Tests cover the new behavior and relevant failure/boundary cases.
 - [ ] Bug fixes include a regression test that fails without the fix.
-- [ ] Relevant Ruby, JavaScript, request, and system tests have been run.
-- [ ] Relevant lint, security, and dependency checks have been run.
+- [ ] Focused tests and any necessary adjacent tests have completed successfully.
+- [ ] Relevant lint or static checks have been run.
 - [ ] No test was weakened, skipped, or removed merely to make the suite pass.
 - [ ] Network failure, duplicate request, and recovery implications have been considered for state-changing browser flows.
 - [ ] Historical result compatibility has been considered when stored contracts change.
-- [ ] The final report lists the exact checks run and any checks not run, with reasons.
+- [ ] The implementation agent reports exact commands run, exit status, and checks deferred to CI or owner acceptance.
 
-Not every change requires every test group. Select the checks based on the components and contracts affected, and state explicitly what was not exercised.
+A change does not need every test group locally. Select checks based on the components and contracts affected. CI remains responsible for the complete configured suite, and the final report must state any checks not run locally.
 
 ## 14. Maintaining This Document
 

@@ -33,7 +33,7 @@ When reviewing a change, follow `docs/development/code-review.md`. This is a rev
 
 Follow `docs/development/git-workflow.md` for repository, staging, and commit practices.
 
-Never create a commit without explicit authorization from the project owner.
+Coding agents may create scoped commits as part of assigned tasks without asking for separate commit authorization. Follow `docs/development/git-workflow.md` for safeguards. Do not merge pull requests without the project owner's explicit approval.
 
 ## Development workflow
 
