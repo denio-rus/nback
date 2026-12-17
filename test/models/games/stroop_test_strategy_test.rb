@@ -163,7 +163,7 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     end
 
     invalid_setup = @setup.deep_dup
-    invalid_setup["sequence"][0]["condition"] = "neutral"
+    invalid_setup["sequence"][0]["condition"] = "invalid"
     assert_not @strategy.validate_result(invalid_setup, @payload)
   end
 
