@@ -50,7 +50,20 @@ A change that contradicts an accepted ADR, shared contract, or established compo
 
 The reviewer verifies conformance; the reviewer does not unilaterally change product requirements or accepted architecture.
 
-## 5. Findings and Review Outcome
+## 5. Review Scope and Cost
+
+Perform one independent review of the complete PR diff against its acceptance criteria and applicable architecture. Do not repeat the same full review because a test command was rerun or because the author made a small correction.
+
+The reviewer should not rerun the full test suite by default. Inspect the CI results and the implementation agent's verification report. Run a focused check only when the diff or evidence leaves a specific question unresolved. Do not spend review time reproducing unrelated environment failures.
+
+After the author addresses findings, perform a targeted follow-up:
+- verify each blocking finding against the changed lines and relevant call sites;
+- inspect the surrounding diff for regressions introduced by the fix;
+- request another full review only if the implementation changed substantially, the original review missed a material area, or the owner explicitly asks for it.
+
+Do not turn non-blocking suggestions into mandatory revision cycles. The project owner decides whether to accept them or defer them.
+
+## 6. Findings and Review Outcome
 
 Report findings in order of severity. Each finding should include:
 
