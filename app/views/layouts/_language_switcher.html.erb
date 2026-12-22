@@ -1,9 +1,33 @@
-<%# Plain links to the current page in every language; nothing is stored. %>
-<div class="flex items-center gap-2 text-sm">
-  <% I18n.available_locales.each do |locale| %>
-    <%= link_to t("languages.#{locale}"), url_for(locale: locale),
-                class: "hover:text-accent-ink/80 transition #{'font-bold' if locale == I18n.locale}",
-                aria: { current: ("true" if locale == I18n.locale) },
-                lang: locale %>
-  <% end %>
-</div>
+<%# The flag shows the current locale; the native disclosure keeps all language choices accessible. %>
+<details class="relative">
+  <summary class="flex h-9 w-10 cursor-pointer list-none items-center justify-center rounded-lg transition hover:bg-accent-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+           aria-label="<%= t("layout.mobile_menu.change_language") %>"
+           title="<%= t("layout.mobile_menu.change_language") %>">
+    <% if I18n.locale == :ru %>
+      <svg viewBox="0 0 30 20" class="h-4 w-6 overflow-hidden rounded-sm shadow-sm" aria-hidden="true">
+        <rect width="30" height="20" fill="#fff"/>
+        <rect y="6.67" width="30" height="6.66" fill="#0039a6"/>
+        <rect y="13.33" width="30" height="6.67" fill="#d52b1e"/>
+      </svg>
+    <% else %>
+      <svg viewBox="0 0 60 30" class="h-4 w-6 overflow-hidden rounded-sm shadow-sm" aria-hidden="true">
+        <clipPath id="uk-flag-clip"><path d="M0 0h60v30H0z"/></clipPath>
+        <g clip-path="url(#uk-flag-clip)">
+          <path fill="#012169" d="M0 0h60v30H0z"/>
+          <path stroke="#fff" stroke-width="6" d="m0 0 60 30M60 0 0 30"/>
+          <path stroke="#c8102e" stroke-width="2.5" d="m0 0 60 30M60 0 0 30"/>
+          <path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/>
+          <path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/>
+        </g>
+      </svg>
+    <% end %>
+  </summary>
+  <div class="absolute right-0 z-50 mt-2 min-w-36 rounded-xl border border-accent-ink/10 bg-surface p-1 text-ink shadow-xl">
+    <% I18n.available_locales.each do |locale| %>
+      <%= link_to t("languages.#{locale}"), url_for(locale: locale),
+                  class: "block rounded-lg px-3 py-2 text-sm transition hover:bg-ink/5 #{'font-semibold' if locale == I18n.locale}",
+                  aria: { current: ("true" if locale == I18n.locale) },
+                  lang: locale %>
+    <% end %>
+  </div>
+</details>
