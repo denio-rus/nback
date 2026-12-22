@@ -15,3 +15,6 @@ ru:
     mobile_menu:
       open: "Открыть меню навигации"
       close: "Закрыть меню навигации"
+      preferences: "Настройки"
+      account: "Аккаунт"
+      change_language: "Изменить язык"
