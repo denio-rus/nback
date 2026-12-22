@@ -1,7 +1,7 @@
 <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
   <% @games.each do |game| %>
-    <article class="group overflow-hidden rounded-3xl border border-line bg-surface-raised shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-      <%= link_to game_path(game), class: "block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent" do %>
+    <article class="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface-raised shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+      <%= link_to game_path(game), class: "block flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent" do %>
         <div class="flex h-64 items-center justify-center bg-surface p-10">
           <%= image_tag "games/nback.svg",
                         class: "h-full w-full object-contain drop-shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-3",
@@ -19,7 +19,7 @@
         </div>
       <% end %>
 
-      <div class="px-7 pb-7">
+      <div class="mt-auto px-7 pb-7">
         <button type="button"
                 disabled
                 aria-disabled="true"
