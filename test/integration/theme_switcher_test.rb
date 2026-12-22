@@ -24,20 +24,21 @@ class ThemeSwitcherTest < ActionDispatch::IntegrationTest
     assert_select "html[data-theme]", count: 0
   end
 
-  test "switcher has one button per theme with a localized name" do
+  test "desktop and mobile switchers have one button per theme with a localized name" do
     get "/ru/games"
 
-    assert_select "[data-controller=theme] button", count: ApplicationHelper::THEMES.size
-    assert_select "[data-controller=theme] button[data-theme-name-param=dark]", text: "Тёмная"
-    assert_select "[data-controller=theme] button[data-theme-name-param=light]", text: "Светлая"
+    expected_button_count = ApplicationHelper::THEMES.size * 2
+    assert_select "[data-controller=theme] button", count: expected_button_count
+    assert_select "[data-controller=theme] button[data-theme-name-param=dark]", text: "Тёмная", count: 2
+    assert_select "[data-controller=theme] button[data-theme-name-param=light]", text: "Светлая", count: 2
 
     get "/en/games"
-    assert_select "[data-controller=theme] button[data-theme-name-param=dark]", text: "Dark"
+    assert_select "[data-controller=theme] button[data-theme-name-param=dark]", text: "Dark", count: 2
   end
 
-  test "switcher buttons are real buttons that do not submit forms" do
+  test "desktop and mobile switcher buttons are real buttons that do not submit forms" do
     get "/en/games"
 
-    assert_select "[data-controller=theme] button[type=button]", count: ApplicationHelper::THEMES.size
+    assert_select "[data-controller=theme] button[type=button]", count: ApplicationHelper::THEMES.size * 2
   end
 end
