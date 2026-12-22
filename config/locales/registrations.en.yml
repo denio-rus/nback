@@ -3,8 +3,8 @@ en:
     new:
       title: "Sign up"
     form:
-      nickname: "Nickname"
-      nickname_hint: "Please do not use your real name."
+      nickname: "Pseudonym"
+      nickname_hint: "For privacy, we recommend using a fictional name."
       email: "Email"
       email_hint: "Used once to confirm your address and later only to reset your password. We do not store it."
       email_confirmation: "Repeat email"
