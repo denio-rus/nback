@@ -14,6 +14,7 @@
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
   --color-accent-ink: var(--accent-ink);
   --color-danger: var(--danger);
   --color-success: var(--success);
@@ -35,6 +36,7 @@
   --ink-muted: oklch(0.5 0.02 260);
   --line: oklch(0.85 0.01 260);
   --accent: oklch(0.5 0.2 275);
+  --accent-secondary: oklch(0.52 0.18 235);
   --accent-ink: oklch(0.99 0 0);
   --danger: oklch(0.55 0.22 27);
   --success: oklch(0.55 0.15 150);
@@ -52,6 +54,7 @@
   --ink-muted: oklch(0.72 0.02 260);
   --line: oklch(0.36 0.02 260);
   --accent: oklch(0.68 0.16 275);
+  --accent-secondary: oklch(0.68 0.15 235);
   --accent-ink: oklch(0.15 0.02 260);
   --danger: oklch(0.7 0.19 27);
   --success: oklch(0.72 0.16 150);
