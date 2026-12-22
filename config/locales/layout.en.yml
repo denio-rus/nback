@@ -12,3 +12,6 @@ en:
       about: "About"
       news: "News"
       articles: "Articles"
+    mobile_menu:
+      open: "Open navigation menu"
+      close: "Close navigation menu"
