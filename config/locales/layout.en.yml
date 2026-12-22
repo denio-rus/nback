@@ -15,3 +15,6 @@ en:
     mobile_menu:
       open: "Open navigation menu"
       close: "Close navigation menu"
+      preferences: "Preferences"
+      account: "Account"
+      change_language: "Change language"
