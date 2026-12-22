@@ -12,3 +12,9 @@ ru:
       about: "О проекте"
       news: "Новости"
       articles: "Статьи"
+    mobile_menu:
+      open: "Открыть меню навигации"
+      close: "Закрыть меню навигации"
+      preferences: "Настройки"
+      account: "Аккаунт"
+      change_language: "Изменить язык"

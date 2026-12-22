@@ -1,13 +1,23 @@
-<%# One button per theme. The choice stays in this browser (localStorage). %>
-<div data-controller="theme" class="flex items-center gap-1 text-sm" role="group" aria-label="<%= t("themes.label") %>">
-  <% ApplicationHelper::THEMES.each do |theme| %>
-    <button type="button"
-            data-theme-target="button"
-            data-theme-name-param="<%= theme %>"
-            data-action="click->theme#choose"
-            aria-pressed="false"
-            class="px-2 py-1 rounded hover:bg-accent-ink/20 transition aria-pressed:font-bold aria-pressed:underline">
-      <%= t("themes.#{theme}") %>
-    </button>
-  <% end %>
+<%# One icon button toggles the browser-local color theme. %>
+<div data-controller="theme"
+     data-theme-themes-value="<%= ApplicationHelper::THEMES.to_json %>"
+     class="flex items-center"
+     role="group"
+     aria-label="<%= t("themes.label") %>">
+  <button type="button"
+          data-theme-target="button"
+          data-theme-light-label="<%= t("themes.switch_to_light") %>"
+          data-theme-dark-label="<%= t("themes.switch_to_dark") %>"
+          data-action="click->theme#choose"
+          aria-label="<%= t("themes.switch_to_dark") %>"
+          title="<%= t("themes.switch_to_dark") %>"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg transition hover:bg-accent-ink/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink">
+    <svg data-theme-target="lightIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="hidden h-5 w-5" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+    </svg>
+    <svg data-theme-target="darkIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
+      <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+    </svg>
+  </button>
 </div>

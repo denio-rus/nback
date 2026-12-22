@@ -24,20 +24,15 @@ class ThemeSwitcherTest < ActionDispatch::IntegrationTest
     assert_select "html[data-theme]", count: 0
   end
 
-  test "switcher has one button per theme with a localized name" do
+  test "desktop and mobile switchers render one accessible icon toggle each" do
     get "/ru/games"
 
-    assert_select "[data-controller=theme] button", count: ApplicationHelper::THEMES.size
-    assert_select "[data-controller=theme] button[data-theme-name-param=dark]", text: "Тёмная"
-    assert_select "[data-controller=theme] button[data-theme-name-param=light]", text: "Светлая"
+    assert_select "[data-controller=theme] button[type=button]", count: 2
+    assert_select "[data-controller=theme] button[data-theme-light-label='Включить светлую тему']", count: 2
+    assert_select "[data-controller=theme] button[data-theme-dark-label='Включить тёмную тему']", count: 2
+    assert_select "[data-controller=theme] button svg[aria-hidden=true]", count: 4
 
     get "/en/games"
-    assert_select "[data-controller=theme] button[data-theme-name-param=dark]", text: "Dark"
-  end
-
-  test "switcher buttons are real buttons that do not submit forms" do
-    get "/en/games"
-
-    assert_select "[data-controller=theme] button[type=button]", count: ApplicationHelper::THEMES.size
+    assert_select "[data-controller=theme] button[data-theme-dark-label='Switch to dark theme']", count: 2
   end
 end

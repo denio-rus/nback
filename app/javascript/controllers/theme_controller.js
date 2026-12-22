@@ -3,28 +3,37 @@ import { Controller } from "@hotwired/stimulus"
 // Switches the color theme. The choice is kept in localStorage, never on the
 // server. The initial theme is set by the inline script in the layout head.
 export default class extends Controller {
-  static targets = ["button"]
+  static targets = ["button", "lightIcon", "darkIcon"]
+  static values = { themes: Array }
 
   connect() {
+    this.handleThemeChange = this.markCurrent.bind(this)
+    document.addEventListener("theme:changed", this.handleThemeChange)
     this.markCurrent()
   }
 
-  choose({ params: { name } }) {
-    if (!this.allowedThemes().includes(name)) return
+  disconnect() {
+    document.removeEventListener("theme:changed", this.handleThemeChange)
+  }
 
-    document.documentElement.dataset.theme = name
-    try { localStorage.setItem("theme", name) } catch (_error) { /* storage may be blocked */ }
-    this.markCurrent()
+  choose() {
+    const current = document.documentElement.dataset.theme
+    const next = current === "dark" ? "light" : "dark"
+
+    if (!this.themesValue.includes(next)) return
+
+    document.documentElement.dataset.theme = next
+    try { localStorage.setItem("theme", next) } catch (_error) { /* storage may be blocked */ }
+    document.dispatchEvent(new Event("theme:changed"))
   }
 
   markCurrent() {
-    const current = document.documentElement.dataset.theme
-    this.buttonTargets.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.themeNameParam === current))
-    })
-  }
+    const isDark = document.documentElement.dataset.theme === "dark"
+    const label = isDark ? this.buttonTarget.dataset.themeLightLabel : this.buttonTarget.dataset.themeDarkLabel
 
-  allowedThemes() {
-    return this.buttonTargets.map((button) => button.dataset.themeNameParam)
+    this.buttonTarget.setAttribute("aria-label", label)
+    this.buttonTarget.setAttribute("title", label)
+    this.lightIconTarget.classList.toggle("hidden", !isDark)
+    this.darkIconTarget.classList.toggle("hidden", isDark)
   }
 }
