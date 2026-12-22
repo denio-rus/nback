@@ -66,7 +66,7 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "nav a[href=?]", "/ru/games", minimum: 1
-    assert_select "nav a[href^=?]", "/en/", count: 1 # only the language switcher points to English
+    assert_select "nav a[href^=?]", "/en/", count: 2 # desktop and mobile language switchers
   end
 
   test "health check works without a prefix" do
