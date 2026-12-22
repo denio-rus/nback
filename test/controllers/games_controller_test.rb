@@ -22,6 +22,16 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select "h3", text: "N-Back", count: 0
   end
 
+  test "game card links to the game page and shows a disabled details button" do
+    game = Game.find_by!(system_name: "nback")
+
+    get games_url(locale: :ru)
+
+    assert_response :success
+    assert_select "main article a[href=?]", game_path(game, locale: :ru), text: /N-Back/
+    assert_select "main article button[disabled][aria-disabled='true']", text: "Подробнее о тесте"
+  end
+
   test "show hides an inactive game" do
     game = Game.find_by!(system_name: "nback")
     game.update!(active: false)
