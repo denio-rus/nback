@@ -83,23 +83,23 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     assert_select "html[lang=?]", "en"
   end
 
-  test "language switcher shows the current flag and accessible language choices" do
+  test "language switcher renders the current SVG flag and accessible language choices" do
     get "/ru/games"
 
-    assert_select "nav details summary[aria-label=?] span[aria-hidden="true"]", "Изменить язык"
-    assert_select "nav a[href=?][lang=\"en\"]", "/en/games", text: "English"
-    assert_select "nav a[href=?][lang=\"ru\"][aria-current=\"true\"]", "/ru/games", text: "Русский"
+    assert_select "nav details summary[aria-label=?] img[src*='flags/ru'][alt=''][aria-hidden='true']", "Изменить язык", count: 2
+    assert_select "nav a[href=?][lang='en']", "/en/games", text: "English"
+    assert_select "nav a[href=?][lang='ru'][aria-current='true']", "/ru/games", text: "Русский"
 
     get "/en/games"
 
-    assert_select "nav details summary[aria-label=?] svg", "Change language"
-    assert_select "nav a[href=?][lang=\"ru\"]", "/ru/games", text: "Русский"
+    assert_select "nav details summary[aria-label=?] img[src*='flags/en'][alt=''][aria-hidden='true']", "Change language", count: 2
+    assert_select "nav a[href=?][lang='ru']", "/ru/games", text: "Русский"
   end
 
   test "language switcher keeps the current page" do
     get "/ru/session/new"
 
-    assert_select "nav a[href=?][lang=\"en\"]", "/en/session/new", text: "English"
+    assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
   end
 
   test "mobile menu groups preferences and account separately from navigation" do
