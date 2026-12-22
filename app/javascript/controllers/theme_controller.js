@@ -3,30 +3,31 @@ import { Controller } from "@hotwired/stimulus"
 // Switches the color theme. The choice is kept in localStorage, never on the
 // server. The initial theme is set by the inline script in the layout head.
 export default class extends Controller {
-  static targets = ["button"]
+  static targets = ["button", "lightIcon", "darkIcon"]
+  static values = { themes: Array }
 
   connect() {
     this.markCurrent()
   }
 
-  choose({ params: { name } }) {
-    if (!this.allowedThemes().includes(name)) return
+  choose() {
+    const current = document.documentElement.dataset.theme
+    const next = current === "dark" ? "light" : "dark"
 
-    document.documentElement.dataset.theme = name
-    try { localStorage.setItem("theme", name) } catch (_error) { /* storage may be blocked */ }
+    if (!this.themesValue.includes(next)) return
+
+    document.documentElement.dataset.theme = next
+    try { localStorage.setItem("theme", next) } catch (_error) { /* storage may be blocked */ }
     this.markCurrent()
   }
 
   markCurrent() {
-    const buttons = document.querySelectorAll("[data-theme-target~='button']")
-    const current = document.documentElement.dataset.theme
+    const isDark = document.documentElement.dataset.theme === "dark"
+    const label = isDark ? this.buttonTarget.dataset.themeLightLabel : this.buttonTarget.dataset.themeDarkLabel
 
-    buttons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.themeNameParam === current))
-    })
-  }
-
-  allowedThemes() {
-    return this.buttonTargets.map((button) => button.dataset.themeNameParam)
+    this.buttonTarget.setAttribute("aria-label", label)
+    this.buttonTarget.setAttribute("title", label)
+    this.lightIconTarget.classList.toggle("hidden", !isDark)
+    this.darkIconTarget.classList.toggle("hidden", isDark)
   }
 }

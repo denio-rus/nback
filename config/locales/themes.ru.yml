@@ -1,5 +1,5 @@
 ru:
   themes:
     label: "Цветовая тема"
-    light: "Светлая"
-    dark: "Тёмная"
+    switch_to_light: "Включить светлую тему"
+    switch_to_dark: "Включить тёмную тему"
