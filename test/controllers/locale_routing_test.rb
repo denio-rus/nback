@@ -87,6 +87,7 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     get "/ru/games"
 
     assert_select "nav details summary[aria-label=?] img[src*='flags/ru'][alt=''][aria-hidden='true']", "Изменить язык", count: 2
+    assert_select "nav details > div.absolute.left-0", count: 2
     assert_select "nav a[href=?][lang='en']", "/en/games", text: "English"
     assert_select "nav a[href=?][lang='ru'][aria-current='true']", "/ru/games", text: "Русский"
 
