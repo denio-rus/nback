@@ -86,14 +86,14 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   test "language switcher renders the current SVG flag and accessible language choices" do
     get "/ru/games"
 
-    assert_select "nav details summary[aria-label=?] img[src*='flags/ru'][alt=''][aria-hidden='true']", "Изменить язык", count: 2
-    assert_select "nav details > div.absolute[class~='left-0'][class~='right-auto'][class~='xl:left-auto'][class~='xl:right-0']", count: 2
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false'] img[src*='flags/ru'][alt=''][aria-hidden='true']", "Изменить язык", count: 2
+    assert_select "nav [data-language-menu-target='menu'].hidden.bg-surface-raised", count: 2
     assert_select "nav a[href=?][lang='en']", "/en/games", text: "English"
     assert_select "nav a[href=?][lang='ru'][aria-current='true']", "/ru/games", text: "Русский"
 
     get "/en/games"
 
-    assert_select "nav details summary[aria-label=?] img[src*='flags/en'][alt=''][aria-hidden='true']", "Change language", count: 2
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false'] img[src*='flags/en'][alt=''][aria-hidden='true']", "Change language", count: 2
     assert_select "nav a[href=?][lang='ru']", "/ru/games", text: "Русский"
   end
 
