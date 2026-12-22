@@ -9,7 +9,7 @@ class LanguageSwitcherTest < ApplicationSystemTestCase
     toggle.click
     assert_selector "[data-language-menu-target='menu']:not(.hidden)", visible: true
     find("body").send_keys(:escape)
-    assert_selector "[data-language-menu-target='menu'].hidden"
+    assert_no_selector "[data-language-menu-target='menu']:not(.hidden)", visible: true
   end
 
   test "language menu opens inside the mobile navigation" do
@@ -24,6 +24,6 @@ class LanguageSwitcherTest < ApplicationSystemTestCase
     language_toggle.click
     assert_selector "#mobile-navigation [data-language-menu-target='menu']:not(.hidden)", visible: true
     find("body").send_keys(:escape)
-    assert_selector "#mobile-navigation [data-language-menu-target='menu'].hidden"
+    assert_no_selector "#mobile-navigation [data-language-menu-target='menu']:not(.hidden)", visible: true
   end
 end
