@@ -17,7 +17,7 @@ class AuthLocalizationTest < ActionDispatch::IntegrationTest
 
     get "/ru/registrations/new"
     assert_select "h1", "Регистрация"
-    assert_select "body", /настоящее имя/i
+    assert_select "body", /вымышленное имя/i
     assert_select "input[type=submit][value=?]", "Зарегистрироваться"
   end
 
