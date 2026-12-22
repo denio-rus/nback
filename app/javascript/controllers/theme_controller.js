@@ -7,7 +7,13 @@ export default class extends Controller {
   static values = { themes: Array }
 
   connect() {
+    this.handleThemeChange = this.markCurrent.bind(this)
+    document.addEventListener("theme:changed", this.handleThemeChange)
     this.markCurrent()
+  }
+
+  disconnect() {
+    document.removeEventListener("theme:changed", this.handleThemeChange)
   }
 
   choose() {
@@ -18,7 +24,7 @@ export default class extends Controller {
 
     document.documentElement.dataset.theme = next
     try { localStorage.setItem("theme", next) } catch (_error) { /* storage may be blocked */ }
-    this.markCurrent()
+    document.dispatchEvent(new Event("theme:changed"))
   }
 
   markCurrent() {
