@@ -30,7 +30,7 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   end
 
   test "root ignores garbage and oversized headers" do
-    [ "'; DROP TABLE users;--", ";;;,,,", "x" * 10_000, "../../etc/passwd" ].each do |header|
+    [ "'; DROP TABLE users;--", ";;,,", "x" * 10_000, "../../etc/passwd" ].each do |header|
       root_with header
 
       assert_redirected_to "/en/games", header.first(20)
@@ -83,16 +83,30 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     assert_select "html[lang=?]", "en"
   end
 
-  test "language switcher links to the same page in every language" do
+  test "language switcher shows the current flag and accessible language choices" do
     get "/ru/games"
 
-    assert_select "nav a[href=?]", "/en/games", text: "English"
-    assert_select "nav a[href=?]", "/ru/games", text: "Русский"
+    assert_select 'nav details summary[aria-label="Изменить язык"] svg'
+    assert_select 'nav a[href=?][lang="en"]', "/en/games", text: "English"
+    assert_select 'nav a[href=?][lang="ru"][aria-current="true"]', "/ru/games", text: "Русский"
+
+    get "/en/games"
+
+    assert_select 'nav details summary[aria-label="Change language"] svg'
+    assert_select 'nav a[href=?][lang="ru"]', "/ru/games", text: "Русский"
   end
 
   test "language switcher keeps the current page" do
     get "/ru/session/new"
 
-    assert_select "nav a[href=?]", "/en/session/new", text: "English"
+    assert_select 'nav a[href=?][lang="en"]', "/en/session/new", text: "English"
+  end
+
+  test "mobile menu groups preferences and account separately from navigation" do
+    get "/en/games"
+
+    assert_select '#mobile-navigation p', text: "Preferences"
+    assert_select '#mobile-navigation p', text: "Account"
+    assert_select '#mobile-navigation a', text: "Games"
   end
 end
