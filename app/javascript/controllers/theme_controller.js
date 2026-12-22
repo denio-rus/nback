@@ -18,8 +18,10 @@ export default class extends Controller {
   }
 
   markCurrent() {
+    const buttons = document.querySelectorAll("[data-theme-target~='button']")
     const current = document.documentElement.dataset.theme
-    this.buttonTargets.forEach((button) => {
+
+    buttons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.themeNameParam === current))
     })
   }
