@@ -10,7 +10,7 @@ export default class extends Controller {
   open() {
     this.menuTarget.classList.remove("hidden")
     this.toggleTarget.setAttribute("aria-expanded", "true")
-    this.toggleTarget.setAttribute("aria-label", this.toggleTarget.dataset.closeLabel || "Close menu")
+    this.toggleTarget.setAttribute("aria-label", this.toggleTarget.dataset.closeLabel)
     this.openIconTarget.classList.add("hidden")
     this.closeIconTarget.classList.remove("hidden")
   }
@@ -20,7 +20,7 @@ export default class extends Controller {
 
     this.menuTarget.classList.add("hidden")
     this.toggleTarget.setAttribute("aria-expanded", "false")
-    this.toggleTarget.setAttribute("aria-label", this.toggleTarget.dataset.openLabel || "Open menu")
+    this.toggleTarget.setAttribute("aria-label", this.toggleTarget.dataset.openLabel)
     this.openIconTarget.classList.remove("hidden")
     this.closeIconTarget.classList.add("hidden")
   }
