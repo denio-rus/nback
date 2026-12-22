@@ -19,7 +19,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[name=?]", "user[age_decade]", count: 0
     assert_select "select[name=?]", "user[gender]", count: 0
     assert_select "select[name=?]", "user[age_decade]", count: 0
-    assert_select "body", /real name/i
+    assert_select "body", /fictional name/i
   end
 
   test "creates unconfirmed user and sends mail with token link" do
