@@ -2,5 +2,6 @@ ru:
   games:
     index:
       start: "Начать"
+      details: "Подробнее"
     show:
       play: "Играть"
