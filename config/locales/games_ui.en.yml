@@ -2,6 +2,6 @@ en:
   games:
     index:
       start: "Start"
-      details: "Test details"
+      details: "Details"
     show:
       play: "Play"
