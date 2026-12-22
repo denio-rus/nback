@@ -8,7 +8,7 @@
                   aria: { hidden: true },
                   class: "h-5 w-7 rounded-sm shadow-sm" %>
   </summary>
-  <div class="absolute right-0 z-50 mt-2 min-w-36 rounded-xl border border-accent-ink/10 bg-surface p-1 text-ink shadow-xl">
+  <div class="absolute left-0 z-50 mt-2 min-w-36 rounded-xl xl:left-auto xl:right-0" border border-accent-ink/10 bg-surface p-1 text-ink shadow-xl">
     <% I18n.available_locales.each do |locale| %>
       <%= link_to t("languages.#{locale}"), url_for(locale: locale),
                   class: "block rounded-lg px-3 py-2 text-sm transition hover:bg-ink/5 #{'font-semibold' if locale == I18n.locale}",
