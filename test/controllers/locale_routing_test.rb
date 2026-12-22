@@ -86,7 +86,7 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   test "language switcher shows the current flag and accessible language choices" do
     get "/ru/games"
 
-    assert_select "nav details summary[aria-label=?] svg", "Изменить язык"
+    assert_select "nav details summary[aria-label=?] span[aria-hidden="true"]", "Изменить язык"
     assert_select "nav a[href=?][lang=\"en\"]", "/en/games", text: "English"
     assert_select "nav a[href=?][lang=\"ru\"][aria-current=\"true\"]", "/ru/games", text: "Русский"
 
