@@ -86,27 +86,27 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   test "language switcher shows the current flag and accessible language choices" do
     get "/ru/games"
 
-    assert_select 'nav details summary[aria-label="Изменить язык"] svg'
-    assert_select 'nav a[href=?][lang="en"]', "/en/games", text: "English"
-    assert_select 'nav a[href=?][lang="ru"][aria-current="true"]', "/ru/games", text: "Русский"
+    assert_select "nav details summary[aria-label=?] svg", "Изменить язык"
+    assert_select "nav a[href=?][lang=\"en\"]", "/en/games", text: "English"
+    assert_select "nav a[href=?][lang=\"ru\"][aria-current=\"true\"]", "/ru/games", text: "Русский"
 
     get "/en/games"
 
-    assert_select 'nav details summary[aria-label="Change language"] svg'
-    assert_select 'nav a[href=?][lang="ru"]', "/ru/games", text: "Русский"
+    assert_select "nav details summary[aria-label=?] svg", "Change language"
+    assert_select "nav a[href=?][lang=\"ru\"]", "/ru/games", text: "Русский"
   end
 
   test "language switcher keeps the current page" do
     get "/ru/session/new"
 
-    assert_select 'nav a[href=?][lang="en"]', "/en/session/new", text: "English"
+    assert_select "nav a[href=?][lang=\"en\"]", "/en/session/new", text: "English"
   end
 
   test "mobile menu groups preferences and account separately from navigation" do
     get "/en/games"
 
-    assert_select '#mobile-navigation p', text: "Preferences"
-    assert_select '#mobile-navigation p', text: "Account"
-    assert_select '#mobile-navigation a', text: "Games"
+    assert_select "#mobile-navigation p", text: "Preferences"
+    assert_select "#mobile-navigation p", text: "Account"
+    assert_select "#mobile-navigation a", text: "Games"
   end
 end
