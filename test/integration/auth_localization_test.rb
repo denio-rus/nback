@@ -13,7 +13,7 @@ class AuthLocalizationTest < ActionDispatch::IntegrationTest
   test "sign up page is localized and asks not to use a real name" do
     get "/en/registrations/new"
     assert_select "h1", "Sign up"
-    assert_select "body", /real name/i
+    assert_select "body", /fictional name/i
 
     get "/ru/registrations/new"
     assert_select "h1", "Регистрация"
