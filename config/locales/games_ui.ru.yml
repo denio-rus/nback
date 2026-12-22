@@ -2,6 +2,6 @@ ru:
   games:
     index:
       start: "Начать"
-      details: "Подробнее о тесте"
+      details: "Подробнее"
     show:
       play: "Играть"
