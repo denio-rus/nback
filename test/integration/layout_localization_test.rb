@@ -31,10 +31,10 @@ class LayoutLocalizationTest < ActionDispatch::IntegrationTest
     assert_select "nav button", text: "Выйти"
   end
 
-  test "games list has a localized start button and no placeholder level badge" do
+  test "games list has a localized details button and no placeholder level badge" do
     get "/en/games"
 
-    assert_select "a", text: "Start", minimum: 1
+    assert_select "button[disabled]", text: "Details", minimum: 1
     assert_no_match(/Уровень|Level 1/, response.body)
   end
 
