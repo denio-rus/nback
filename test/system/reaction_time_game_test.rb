@@ -48,9 +48,10 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     assert_button "Начать"
   end
 
-  test "the response area starts the test and accepts mouse clicks" do
+  test "the start button disappears and the response area accepts mouse clicks" do
     start_game(:en, practice: 1, trials: 1, foreperiod: 300, first_foreperiod: 300)
     start_test(:en)
+    assert_no_button "Start"
     assert_text "Practice 1 / 1", wait: 5
     assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
     response_area.click
@@ -128,7 +129,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     controller = find("[data-controller='games--reaction-time']", visible: true)
     page.execute_script("arguments[0].setAttribute(arguments[1], arguments[2])", controller,
       "data-games--reaction-time-submit-url-value", "/no_such_path/submit_result")
-    response_area.click
+    start_test(:en)
     play_through(4)
     assert_text I18n.t("games.reaction_time.ui.save_failed", locale: :en), wait: 10
     assert_no_selector "[data-metric]"
