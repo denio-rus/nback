@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import { t, createTimers, submitResult, resultHtml } from "controllers/games/base"
 
 export default class extends Controller {
-  static targets = ["circle", "status", "results", "serverResult"]
+  static targets = ["circle", "status", "results", "serverResult", "startBtn"]
   static values = { submitUrl: String, messages: Object, setup: Object }
 
   connect() {
@@ -20,7 +20,7 @@ export default class extends Controller {
   }
 
   handleClick() {
-    if (this.state === "ready") return this.start()
+    if (this.state === "ready") return
     if (["waiting_for_signal", "accepting_response"].includes(this.state)) {
       this.completeTrial("response", this.isPracticeTrial)
     }
@@ -28,6 +28,7 @@ export default class extends Controller {
 
   start() {
     if (this.state !== "ready") return
+    this.startBtnTarget.hidden = true
     this.results = []
     this.practiceIndex = 0
     this.currentTrial = 0
