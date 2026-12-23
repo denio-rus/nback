@@ -60,6 +60,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
   test "Spanish texts and stimulus words are shown while color keys stay stable" do
     start_game(:es)
+    click_on "Empezar"
 
     assert_selector "h1", text: "Prueba de Stroop"
     assert_button "Rojo"
