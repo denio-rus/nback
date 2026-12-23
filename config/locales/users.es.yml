@@ -1,0 +1,12 @@
+es:
+  users:
+    show:
+      title: "Perfil"
+      nickname: "Seudónimo"
+      destroy: "Eliminar cuenta"
+      destroy_hint: "Esto eliminará tu cuenta, todos tus resultados y tus notas previas a las pruebas. Esta acción no se puede deshacer."
+      password_placeholder: "Tu contraseña"
+      confirm_destroy: "¿Eliminar la cuenta y todos sus resultados?"
+    destroy:
+      success: "La cuenta se ha eliminado."
+      wrong_password: "La contraseña es incorrecta. No se ha eliminado nada."
