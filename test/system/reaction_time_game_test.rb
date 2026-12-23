@@ -106,14 +106,14 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
     find("body").send_keys(:space)
     first_result = find("[data-games--reaction-time-target='results']").text
-    assert_match(/\\A\\d+ ms\\z/, first_result)
+    assert_match(/\A\d+ ms\z/, first_result)
 
     assert_text "2 / 20", wait: 5
     assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
     find("body").send_keys(:space)
     latest_result = find("[data-games--reaction-time-target='results']").text
-    assert_match(/\\A\\d+ ms\\z/, latest_result)
-    assert_no_text first_result if first_result != latest_result
+    assert_match(/\A\d+ ms\z/, latest_result)
+    assert_equal 0, find("[data-games--reaction-time-target='results']").all(:xpath, "./*").size
 
     play_through(18)
     assert_text "Test finished!", wait: 10
@@ -132,7 +132,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
   end
 
   test "a failed submission shows an unconfirmed message and no result" do
-    start_game(:en, practice: 1, trials: 3, foreperiod: 300, first_foreperiod: 300)
+    start_game(:en)
     controller = find("[data-controller='games--reaction-time']", visible: true)
     page.execute_script("arguments[0].setAttribute(arguments[1], arguments[2])", controller,
       "data-games--reaction-time-submit-url-value", "/no_such_path/submit_result")
