@@ -1,8 +1,8 @@
 require_relative "application_system_test_case"
 require_relative "../test_helpers/result_fetch_stub"
 
-# Plays the real Stroop game in headless Chrome: translated texts, the color
-# buttons keep their English data-color keys, and results are stored by condition.
+# Plays the real Stroop game in headless Chrome: translated stimuli and UI,
+# stable English color keys, and results stored by condition.
 class StroopTestGameTest < ApplicationSystemTestCase
   setup do
     Games::Registry.sync!
@@ -29,15 +29,23 @@ class StroopTestGameTest < ApplicationSystemTestCase
     current_session
   end
 
-  test "english texts are shown" do
+  def stimulus_words
+    controller = find("[data-controller='games--stroop-test']", visible: true)
+    sequence = JSON.parse(controller["data-games--stroop-test-sequence-value"])
+    sequence.map { |trial| trial.fetch("word") }.uniq
+  end
+
+  test "english texts and stimulus words are shown" do
     start_game(:en)
 
     assert_selector "h1", text: "Stroop test"
     assert_text "Press \"Start\""
     assert_button "Start"
+    assert_includes stimulus_words, "red"
+    assert_includes stimulus_words, "green"
   end
 
-  test "russian texts are shown and color keys stay in English" do
+  test "russian texts and stimulus words are shown while color keys stay in English" do
     start_game(:ru)
     assert_selector "h1", text: "Тест Струпа"
     click_on "Начать"
@@ -46,6 +54,18 @@ class StroopTestGameTest < ApplicationSystemTestCase
     assert_button "Зелёный"
     assert_selector "button[data-color=red]", text: "Красный"
     assert_selector "button[data-color=yellow]", text: "Жёлтый"
+    assert_includes stimulus_words, "красный"
+    assert_includes stimulus_words, "зелёный"
+  end
+
+  test "Spanish texts and stimulus words are shown while color keys stay stable" do
+    start_game(:es)
+
+    assert_selector "h1", text: "Prueba de Stroop"
+    assert_button "Rojo"
+    assert_selector "button[data-color=red]", text: "Rojo"
+    assert_includes stimulus_words, "rojo"
+    assert_includes stimulus_words, "verde"
   end
 
   test "a full play-through stores all 80 trials and condition metrics" do
