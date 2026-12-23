@@ -34,7 +34,9 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
 
     assert @strategy.validate_result(short_setup, short_payload)
     assert_not @strategy.validate_result(short_setup.merge("intervals" => []), { "trials" => [] })
-    assert_not @strategy.validate_result(short_setup.merge("intervals" => Array.new(21, 1_000)), short_payload)
+
+    long_setup = short_setup.merge("intervals" => Array.new(21, 1_000))
+    assert_not @strategy.validate_result(long_setup, @strategy.sample_payload(long_setup))
   end
 
   def trial(outcome, index, rt_ms = 250)
