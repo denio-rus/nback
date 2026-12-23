@@ -32,6 +32,9 @@ export default class extends Controller {
     this.isTrialActive = false
     this.hasAnswered = false
     this.expectedMatch = false
+    this.startBtnTarget.hidden = false
+    this.startBtnTarget.disabled = false
+    this.matchBtnTarget.hidden = true
     this.matchBtnTarget.disabled = true
     this.liveStatsTarget.hidden = false
     this.serverResultTarget.innerHTML = ""
@@ -41,7 +44,8 @@ export default class extends Controller {
   start() {
     this.resetGame()
     this.isGameActive = true
-    this.startBtnTarget.disabled = true
+    this.startBtnTarget.hidden = true
+    this.matchBtnTarget.hidden = false
     this.matchBtnTarget.disabled = true
     this.statusTarget.textContent = this.message("started")
     this.timers.set(() => this.showNextStimulus(), 1200)
@@ -113,7 +117,8 @@ export default class extends Controller {
   finish() {
     this.isGameActive = false
     this.isTrialActive = false
-    this.startBtnTarget.disabled = true
+    this.startBtnTarget.hidden = true
+    this.matchBtnTarget.hidden = true
     this.matchBtnTarget.disabled = true
     // Live counters are in-play feedback only; the server result is the final figure.
     this.liveStatsTarget.hidden = true
