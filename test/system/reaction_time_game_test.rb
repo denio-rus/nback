@@ -62,7 +62,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     play_through_with_mouse(2)
     assert_text "Test finished!", wait: 10
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-metric]"
-    assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(@game)
+    assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game)
     assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path
   end
 
