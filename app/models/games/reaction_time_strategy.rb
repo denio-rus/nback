@@ -32,7 +32,7 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
   def validate_result(setup, payload)
     intervals = setup["intervals"]
     list = payload["trials"]
-    return false unless intervals.is_a?(Array) && intervals.size == TRIALS
+    return false unless intervals.is_a?(Array) && intervals.size.between?(1, TRIALS)
     return false unless intervals.all? { |interval| interval.is_a?(Integer) && FOREPERIOD_RANGE.cover?(interval) }
     return false unless list.is_a?(Array) && list.size == intervals.size
 

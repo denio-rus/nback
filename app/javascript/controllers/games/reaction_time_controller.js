@@ -3,11 +3,7 @@ import { t, createTimers, submitResult, resultHtml } from "controllers/games/bas
 
 export default class extends Controller {
   static targets = ["circle", "status", "results", "serverResult", "startBtn"]
-  static values = {
-    submitUrl: String,
-    messages: Object,
-    setup: Object
-  }
+  static values = { submitUrl: String, messages: Object, setup: Object }
 
   connect() {
     this.timers = createTimers()
@@ -23,19 +19,26 @@ export default class extends Controller {
     this.disconnectKeyboard()
   }
 
+  handleClick() {
+    if (this.state === "ready") return
+    if (["waiting_for_signal", "accepting_response"].includes(this.state)) {
+      this.completeTrial("response", this.isPracticeTrial)
+    }
+  }
+
   start() {
     if (this.state !== "ready") return
-
-    this.startBtnTarget.disabled = true
+    this.startBtnTarget.hidden = true
     this.results = []
     this.practiceIndex = 0
     this.currentTrial = 0
-    this.resultsTarget.innerHTML = ""
+    this.resultsTarget.textContent = ""
     this.resultsTarget.hidden = false
     this.serverResultTarget.innerHTML = ""
+    this.circleTarget.textContent = ""
+    this.circleTarget.setAttribute("aria-label", this.message("response"))
     this.statusTarget.textContent = this.message("get_ready")
     this.connectKeyboard()
-
     this.timers.set(() => this.runPracticeTrial(), 700)
   }
 
@@ -45,25 +48,18 @@ export default class extends Controller {
       this.timers.set(() => this.runNextTrial(), 700)
       return
     }
-
     this.practiceIndex++
     this.statusTarget.textContent = this.message("practice_trial", {
-      current: this.practiceIndex,
-      total: this.setupValue.practice_intervals.length
+      current: this.practiceIndex, total: this.setupValue.practice_intervals.length
     })
     this.runTrial(this.setupValue.practice_intervals[this.practiceIndex - 1], true)
   }
 
   runNextTrial() {
-    if (this.currentTrial >= this.setupValue.intervals.length) {
-      this.finish()
-      return
-    }
-
+    if (this.currentTrial >= this.setupValue.intervals.length) return this.finish()
     this.currentTrial++
     this.statusTarget.textContent = this.message("trial", {
-      current: this.currentTrial,
-      total: this.setupValue.intervals.length
+      current: this.currentTrial, total: this.setupValue.intervals.length
     })
     this.runTrial(this.setupValue.intervals[this.currentTrial - 1], false)
   }
@@ -74,7 +70,6 @@ export default class extends Controller {
     this.trialStartedAt = performance.now()
     this.signalOnsetMs = null
     this.showCircleIdle()
-
     this.signalTimer = this.timers.set(() => {
       this.signalOnsetMs = Math.round(performance.now() - this.trialStartedAt)
       this.showCircleGo()
@@ -91,25 +86,21 @@ export default class extends Controller {
 
   completeTrial(kind, practice) {
     if (!["waiting_for_signal", "accepting_response"].includes(this.state)) return
-
     this.timers.clear(this.signalTimer)
     this.timers.clear(this.responseTimer)
     const responseMs = kind === "response" ? Math.round(performance.now() - this.trialStartedAt) : null
     const signalOnsetMs = this.signalOnsetMs
     const outcome = kind === "miss" ? "miss" : signalOnsetMs === null ? "false_start" : "valid"
     const reactionTime = outcome === "valid" ? responseMs - signalOnsetMs : null
-
     this.state = "trial_completed"
     this.showCircleIdle()
-
     if (practice) {
-      this.addPracticeResult(outcome)
+      this.showFeedback(this.message(outcome === "valid" ? "practice_valid" : outcome === "miss" ? "trial_missed" : "trial_false_start"))
       this.timers.set(() => this.runPracticeTrial(), 700)
       return
     }
-
     this.results.push({ signal_onset_ms: signalOnsetMs, response_ms: responseMs })
-    this.addResult(outcome, reactionTime)
+    this.showFeedback(this.message(outcome === "valid" ? "trial_result" : outcome === "miss" ? "trial_missed" : "trial_false_start", { time: reactionTime }))
     this.timers.set(() => this.runNextTrial(), 700)
   }
 
@@ -123,57 +114,29 @@ export default class extends Controller {
     this.circleTarget.classList.add("bg-success")
   }
 
-  addPracticeResult(outcome) {
-    const key = outcome === "valid" ? "practice_valid" : outcome === "miss" ? "practice_missed" : "practice_false_start"
-    this.appendResult(this.message(key))
-  }
-
-  addResult(outcome, time) {
-    const key = outcome === "valid" ? "trial_result" : outcome === "miss" ? "trial_missed" : "trial_false_start"
-    this.appendResult(this.message(key, { n: this.currentTrial, time }))
-  }
-
-  appendResult(message) {
-    const div = document.createElement("div")
-    div.className = "py-2"
-    div.textContent = message
-    this.resultsTarget.appendChild(div)
-  }
+  showFeedback(message) { this.resultsTarget.textContent = message }
 
   async finish() {
     if (this.submitting) return
     this.submitting = true
     this.state = "submitting"
     this.disconnectKeyboard()
-    // The per-trial list is in-play feedback only; the server result replaces it.
     this.resultsTarget.hidden = true
     this.statusTarget.textContent = this.message("saving")
-
     const response = await submitResult(this.submitUrlValue, { trials: this.results })
     if (this.disconnected) return
-
     const html = resultHtml(response)
     if (html === null) {
       this.state = "submission_failed"
       this.statusTarget.textContent = this.message("save_failed")
       return
     }
-
     this.state = "completed"
-    // html is trusted server-rendered output (the result partial).
     this.serverResultTarget.innerHTML = html
     this.statusTarget.textContent = this.message("finished")
   }
 
-  connectKeyboard() {
-    document.addEventListener("keydown", this.boundKeyHandler)
-  }
-
-  disconnectKeyboard() {
-    document.removeEventListener("keydown", this.boundKeyHandler)
-  }
-
-  message(key, vars) {
-    return t(this.messagesValue, key, vars)
-  }
+  connectKeyboard() { document.addEventListener("keydown", this.boundKeyHandler) }
+  disconnectKeyboard() { document.removeEventListener("keydown", this.boundKeyHandler) }
+  message(key, vars) { return t(this.messagesValue, key, vars) }
 }

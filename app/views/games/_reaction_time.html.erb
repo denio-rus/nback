@@ -3,29 +3,32 @@
      data-games--reaction-time-messages-value="<%= t("games.reaction_time.ui").to_json %>"
      data-games--reaction-time-setup-value="<%= @game_session.setup_game.to_json %>">
 
-  <h1 class="text-3xl font-bold mb-6"><%= t("games.reaction_time.ui.title") %></h1>
+  <h1 class="text-2xl font-semibold mb-4 text-center"><%= t("games.reaction_time.ui.title") %></h1>
+  <p data-games--reaction-time-target="status"
+     class="text-sm text-ink-muted text-center mb-4"
+     aria-live="polite"><%= t("games.reaction_time.ui.press_start") %></p>
 
-  <p data-games--reaction-time-target="status" class="text-xl mb-8">
-    <%= t("games.reaction_time.ui.press_start") %>
-  </p>
-
-  <div class="flex justify-center mb-10">
-    <div data-games--reaction-time-target="circle"
-         class="w-52 h-52 rounded-full bg-ink-muted transition-colors duration-100 shadow-xl">
-    </div>
+  <div class="flex justify-center mb-5">
+    <button type="button"
+            data-games--reaction-time-target="circle"
+            data-action="click->games--reaction-time#handleClick"
+            aria-label="<%= t("games.reaction_time.ui.press_start") %>"
+            class="w-52 h-52 rounded-full bg-ink-muted text-accent-ink shadow-lg transition-colors duration-100
+                   flex items-center justify-center text-base font-medium
+                   focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+    </button>
   </div>
-
-  <div class="text-center">
-    <button data-action="click->games--reaction-time#start"
+  <div class="text-center mb-5">
+    <button type="button"
             data-games--reaction-time-target="startBtn"
-            class="px-8 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-xl text-lg font-medium">
+            data-action="click->games--reaction-time#start"
+            class="px-8 py-3 bg-accent hover:opacity-90 text-accent-ink rounded-xl font-medium">
       <%= t("games.reaction_time.ui.start") %>
     </button>
   </div>
 
   <div data-games--reaction-time-target="results"
-       class="mt-12 max-w-md mx-auto text-lg">
-  </div>
-
+       class="min-h-6 text-center text-base font-semibold tabular-nums"
+       aria-live="polite"></div>
   <div data-games--reaction-time-target="serverResult" aria-live="polite"></div>
 </div>
