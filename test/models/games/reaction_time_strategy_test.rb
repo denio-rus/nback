@@ -27,6 +27,16 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert @strategy.validate_result(@setup, @payload)
   end
 
+  test "validation accepts shorter sessions using their configured interval count" do
+    short_setup = @setup.deep_dup
+    short_setup["intervals"] = short_setup["intervals"].first(2)
+    short_payload = @strategy.sample_payload(short_setup)
+
+    assert @strategy.validate_result(short_setup, short_payload)
+    assert_not @strategy.validate_result(short_setup.merge("intervals" => []), { "trials" => [] })
+    assert_not @strategy.validate_result(short_setup.merge("intervals" => Array.new(21, 1_000)), short_payload)
+  end
+
   def trial(outcome, index, rt_ms = 250)
     foreperiod = @setup["intervals"][index]
     case outcome
