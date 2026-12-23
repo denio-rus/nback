@@ -120,8 +120,8 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path(locale: :en)
     sessions_before_repeat = @game.game_sessions.count
     click_link I18n.t("game_sessions.result.repeat", locale: :en)
-    assert_equal sessions_before_repeat + 1, @game.game_sessions.count
     assert_button "Start"
+    assert_equal sessions_before_repeat + 1, @game.game_sessions.count
   end
 
   test "the exact server fragment is shown and no local figure stands in for it" do
