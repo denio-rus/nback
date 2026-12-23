@@ -18,6 +18,11 @@ es:
           green: "Verde"
           blue: "Azul"
           yellow: "Amarillo"
+        stimulus_words:
+          red: "rojo"
+          green: "verde"
+          blue: "azul"
+          yellow: "amarillo"
         secondary_label: "errores"
         condition_results: "Resultados por condición"
         conditions:
