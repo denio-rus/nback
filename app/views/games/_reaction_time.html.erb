@@ -9,14 +9,14 @@
      aria-live="polite"><%= t("games.reaction_time.ui.press_start") %></p>
 
   <div class="flex justify-center mb-5">
-    <div role="button" tabindex="0"
+    <button type="button"
             data-games--reaction-time-target="circle"
             data-action="click->games--reaction-time#handleClick"
             aria-label="<%= t("games.reaction_time.ui.press_start") %>"
             class="w-52 h-52 rounded-full bg-ink-muted text-accent-ink shadow-lg transition-colors duration-100
                    flex items-center justify-center text-base font-medium
                    focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-    </div>
+    </button>
   </div>
   <div class="text-center mb-5">
     <button type="button"
