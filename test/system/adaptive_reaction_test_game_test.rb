@@ -96,7 +96,7 @@ class AdaptiveReactionTestGameTest < ApplicationSystemTestCase
     assert_selector "[data-games--adaptive-reaction-test-target='serverResult'] [data-metric]"
     assert_equal I18n.t("games.adaptive_reaction_test.ui.finished", locale: :en), status_text
     assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
-    assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path
+    assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path(locale: :en)
   end
 
   test "the exact server fragment is shown and no local figure stands in for it" do
