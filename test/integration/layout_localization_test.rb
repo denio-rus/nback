@@ -22,6 +22,14 @@ class LayoutLocalizationTest < ActionDispatch::IntegrationTest
     assert_select "nav a", text: "Регистрация"
   end
 
+  test "navigation is in Spanish for /es" do
+    get "/es/games"
+
+    assert_select "nav a", text: "Pruebas"
+    assert_select "nav a", text: "Iniciar sesión"
+    assert_select "nav a", text: "Registrarse"
+  end
+
   test "signed in navigation shows profile and sign out" do
     sign_in_as(users(:one))
 
@@ -42,6 +50,12 @@ class LayoutLocalizationTest < ActionDispatch::IntegrationTest
     get game_path(@game, locale: :ru)
 
     assert_select "a", text: "Играть"
+  end
+
+  test "Spanish game page has a localized play button" do
+    get game_path(@game, locale: :es)
+
+    assert_select "a", text: "Jugar"
   end
 
   # Game partials (app/views/games/_<name>.html.erb) are localized in Task 2.6,
