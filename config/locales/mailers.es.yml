@@ -1,0 +1,14 @@
+es:
+  mailers:
+    passwords:
+      reset:
+        subject: "Restablece tu contraseña"
+        intro: "Puedes restablecer tu contraseña en"
+        link_text: "esta página para restablecer la contraseña"
+        expires: "Este enlace caducará en %{time}."
+    registrations:
+      confirm:
+        subject: "Confirma tu dirección de correo electrónico"
+        intro: "Para terminar el registro, abre"
+        link_text: "esta página de confirmación"
+        expires: "Este enlace caducará en %{time}."
