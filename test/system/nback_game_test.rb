@@ -117,7 +117,7 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_no_selector "[data-games--nback-target='liveStats']"
     assert_no_text "Hits:"
     assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
-    assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path
+    assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path(locale: :en)
     sessions_before_repeat = @game.game_sessions.count
     click_link I18n.t("game_sessions.result.repeat", locale: :en)
     assert_equal sessions_before_repeat + 1, @game.game_sessions.count
