@@ -1,0 +1,7 @@
+es:
+  games:
+    index:
+      start: "Empezar"
+      details: "Más información"
+    show:
+      play: "Jugar"
