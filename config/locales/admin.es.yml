@@ -1,0 +1,57 @@
+es:
+  admin:
+    forbidden: "Acceso denegado"
+    feedback_messages:
+      index:
+        title: "Comentarios"
+        note: "Los más recientes primero, hasta %{limit} mensajes. Los mensajes son anónimos."
+        empty: "Todavía no hay mensajes."
+        destroy: "Eliminar"
+        confirm: "¿Eliminar este mensaje?"
+      destroyed: "Mensaje eliminado."
+    articles:
+      created: "Artículo guardado."
+      updated: "Artículo actualizado."
+      destroyed: "Artículo eliminado."
+      back: "Volver a la lista"
+      kinds:
+        article: "Artículo"
+        news: "Noticias"
+      statuses:
+        draft: "Borrador"
+        scheduled: "Programado"
+        published: "Publicado"
+      index:
+        title: "Artículos y noticias"
+        new: "Nuevo artículo"
+        edit: "Editar"
+        destroy: "Eliminar"
+        confirm: "¿Eliminar este artículo y todas sus traducciones?"
+        empty: "Todavía no hay artículos."
+      new:
+        title: "Nuevo artículo"
+      edit:
+        title: "Editar artículo"
+      form:
+        submit: "Guardar"
+        slug_hint: "Letras latinas minúsculas, números y guiones. Se convertirá en la dirección de la página."
+        markdown_hint: "El texto se escribe en Markdown: ## título, **negrita**, *cursiva*, [texto](https://example.com), - elemento de lista. El HTML sin procesar no se muestra."
+        optional_language: "Opcional. Si se deja vacío este idioma, los visitantes verán el texto en inglés."
+        errors:
+          one: "Un error impidió guardar el artículo:"
+          other: "%{count} errores impidieron guardar el artículo:"
+  activerecord:
+    attributes:
+      article:
+        slug: "Identificador"
+        kind: "Tipo"
+        publish: "Publicado"
+        translations: "Textos"
+      article/translations:
+        title: "Título"
+        body: "Texto"
+        locale: "Idioma"
+      article_translation:
+        title: "Título"
+        body: "Texto"
+        locale: "Idioma"

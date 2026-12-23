@@ -1,0 +1,13 @@
+es:
+  articles:
+    read_more: "Leer más"
+    fallback_notice: "Este texto todavía no está disponible en tu idioma. Se muestra la versión en inglés."
+    index:
+      title:
+        article: "Artículos"
+        news: "Noticias"
+      empty: "Todavía no hay contenido."
+    show:
+      back:
+        article: "Todos los artículos"
+        news: "Todas las noticias"

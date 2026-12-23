@@ -1,0 +1,21 @@
+es:
+  registrations:
+    new:
+      title: "Registrarse"
+    form:
+      nickname: "Seudónimo"
+      nickname_hint: "Por privacidad, recomendamos utilizar un nombre ficticio."
+      email: "Correo electrónico"
+      email_hint: "Se utiliza una vez para confirmar tu dirección y después solo para restablecer la contraseña. No lo almacenamos."
+      email_confirmation: "Repite el correo electrónico"
+      password: "Contraseña"
+      password_confirmation: "Repite la contraseña"
+      submit: "Registrarse"
+      errors_header:
+        one: "%{count} error impidió guardar:"
+        other: "%{count} errores impidieron guardar:"
+    check_mail:
+      title: "Revisa tu correo"
+      body: "Hemos enviado un enlace a la dirección que indicaste. Ábrelo para terminar el registro."
+      hint: "El enlace es válido durante 24 horas. Si no llega, vuelve a registrarte con la misma dirección."
+    rate_limited: "Inténtalo más tarde."

@@ -95,8 +95,9 @@ class Admin::ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "input[name=?][value=?]", "article[translations_attributes][0][title]", "Only in English"
     assert_select "input[name=?]", "article[translations_attributes][0][id]"
-    assert_select "input[name=?][value=?]", "article[translations_attributes][1][locale]", "ru"
-    assert_select "input[name=?]", "article[translations_attributes][1][id]", count: 0
+    russian_index = I18n.available_locales.index(:ru)
+    assert_select "input[name=?][value=?]", "article[translations_attributes][#{russian_index}][locale]", "ru"
+    assert_select "input[name=?]", "article[translations_attributes][#{russian_index}][id]", count: 0
   end
 
   test "edit form of a published article has the publish box checked" do
@@ -172,7 +173,8 @@ class Admin::ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
     assert_select "#error_explanation"
     # The text typed into the other language stays in the form.
-    assert_select "input[name=?][value=?]", "article[translations_attributes][1][title]", "Заголовок"
+    russian_index = I18n.available_locales.index(:ru)
+    assert_select "input[name=?][value=?]", "article[translations_attributes][#{russian_index}][title]", "Заголовок"
   end
 
   test "bad slug re-renders form" do

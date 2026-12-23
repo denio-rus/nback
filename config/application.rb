@@ -18,7 +18,7 @@ module MindAtPlay
 
     # Languages: English is the default and the fallback. Locale files are
     # grouped in folders (config/locales/games/*.yml).
-    config.i18n.available_locales = %i[en ru]
+    config.i18n.available_locales = %i[en es ru]
     config.i18n.default_locale = :en
     config.i18n.fallbacks = [ :en ]
     config.i18n.load_path += Dir[Rails.root.join("config/locales/**/*.yml")]

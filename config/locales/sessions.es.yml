@@ -1,0 +1,12 @@
+es:
+  sessions:
+    new:
+      title: "Iniciar sesión"
+      nickname_placeholder: "Introduce tu seudónimo"
+      password_placeholder: "Introduce tu contraseña"
+      submit: "Iniciar sesión"
+      forgot_password: "¿Has olvidado tu contraseña?"
+    create:
+      invalid: "Prueba con otro seudónimo o contraseña."
+      unconfirmed: "Confirma primero tu dirección de correo electrónico: sigue el enlace del mensaje que te enviamos."
+    rate_limited: "Inténtalo más tarde."

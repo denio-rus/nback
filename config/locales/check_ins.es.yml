@@ -1,0 +1,29 @@
+es:
+  game_sessions:
+    new:
+      title: "Antes de empezar"
+  check_ins:
+    form:
+      title: "¿Cómo te encuentras ahora?"
+      why: "Todo es opcional. Una nota hace que tus gráficos personales sean más útiles; puedes omitirla con un solo botón."
+      sleep_hours: "Horas de sueño anoche"
+      day_phase: "Momento del día"
+      flags: "Alguna de estas opciones"
+      start: "Empezar con una nota"
+      skip: "Omitir"
+      errors:
+        sleep_hours: "Las horas de sueño deben ser un número entre 0 y 24."
+        day_phase: "Elige uno de los momentos del día indicados."
+        flags: "No se pudieron guardar las marcas. Inténtalo de nuevo."
+        user: "No se pudo guardar la nota. Inténtalo de nuevo."
+    day_phases:
+      morning: "Mañana"
+      day: "Día"
+      evening: "Tarde"
+      night: "Noche"
+    flags:
+      alcohol: "Alcohol"
+      meds: "Medicamentos"
+      illness: "Enfermedad"
+      hungry: "Hambre"
+      rested: "Me siento descansado"

@@ -1,0 +1,28 @@
+es:
+  games:
+    adaptive_reaction_test:
+      title: "Prueba de reacción adaptativa"
+      description: "Responde lo más rápido posible mientras la regla de los botones cambia entre las distintas partes."
+      ui:
+        title: "Prueba de reacción adaptativa"
+        press_start: "Pulsa «Empezar»"
+        start: "Empezar"
+        get_ready: "Prepárate..."
+        saving: "Guardando resultados..."
+        finished: "¡Prueba terminada!"
+        save_failed: "No se pudo confirmar el resultado. Recarga la página antes de volver a intentarlo."
+        part_intro: "Parte %{part} de %{total}. Lee la regla y pulsa Comenzar."
+        part: "Parte %{part} de %{total}"
+        rule: "Regla: rojo significa %{red}, verde significa %{green}"
+        begin_part: "Comenzar"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "errores"
+        results_title: "Resultados por fase"
+        phase_header: "Fase"
+        phase: "Fase %{phase}"
+        median_rt: "Tiempo de reacción correcto mediano"
+        correct_responses: "Respuestas correctas"
+        errors: "Errores"
+        interpretation: "En la fase 2 se invierte la correspondencia; las fases 1 y 3 utilizan la misma. Las diferencias pueden reflejar la inversión de la regla, la práctica, el orden o la fatiga; no son una medida aislada de la capacidad de alternar reglas ni de la flexibilidad cognitiva."
