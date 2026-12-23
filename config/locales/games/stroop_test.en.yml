@@ -18,6 +18,11 @@ en:
           green: "Green"
           blue: "Blue"
           yellow: "Yellow"
+        stimulus_words:
+          red: "red"
+          green: "green"
+          blue: "blue"
+          yellow: "yellow"
         secondary_label: "errors"
         condition_results: "Results by condition"
         conditions:
