@@ -12,11 +12,11 @@
 
 <div class="mt-8 flex flex-col items-center gap-3">
   <% if Current.user %>
-    <%= link_to t("game_sessions.result.repeat"), new_game_game_session_path(game_session.game),
+    <%= link_to t("game_sessions.result.repeat"), new_game_game_session_path(game_id: game_session.game),
       class: "inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 font-medium text-accent-ink hover:opacity-90",
       data: { result_action: "repeat" } %>
   <% else %>
-    <%= link_to t("game_sessions.result.repeat"), game_game_sessions_path(game_session.game),
+    <%= link_to t("game_sessions.result.repeat"), game_game_sessions_path(game_id: game_session.game),
       class: "inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 font-medium text-accent-ink hover:opacity-90",
       data: { turbo_method: :post, result_action: "repeat" } %>
   <% end %>
