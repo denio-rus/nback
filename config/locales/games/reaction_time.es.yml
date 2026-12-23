@@ -6,6 +6,7 @@ es:
       ui:
         title: "Tiempo de reacción simple"
         press_start: "Haz clic para empezar"
+        response: "Haz clic cuando el círculo se vuelva verde"
         start: "Empezar"
         get_ready: "Prepárate..."
         measured_ready: "Prepárate"

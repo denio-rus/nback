@@ -35,6 +35,7 @@ export default class extends Controller {
     this.resultsTarget.hidden = false
     this.serverResultTarget.innerHTML = ""
     this.circleTarget.textContent = ""
+    this.circleTarget.setAttribute("aria-label", this.message("response"))
     this.statusTarget.textContent = this.message("get_ready")
     this.connectKeyboard()
     this.timers.set(() => this.runPracticeTrial(), 700)
@@ -112,9 +113,7 @@ export default class extends Controller {
     this.circleTarget.classList.add("bg-success")
   }
 
-  showFeedback(message) {
-    this.resultsTarget.textContent = message
-  }
+  showFeedback(message) { this.resultsTarget.textContent = message }
 
   async finish() {
     if (this.submitting) return
