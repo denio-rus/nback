@@ -1,0 +1,49 @@
+es:
+  layout:
+    nav:
+      insights: "Mis tendencias"
+  games:
+    categories:
+      perception: "Percepción"
+      executive: "Funciones ejecutivas"
+      memory: "Memoria"
+      metacognition: "Metacognición"
+      vigilance: "Atención sostenida"
+  insights:
+    no_metric: "Sin resultado"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}; %{second_label}: %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "cantidad"
+    same_device_note: "Compara los intentos realizados en el mismo dispositivo"
+    summary:
+      count:
+        one: "%{count} intento"
+        other: "%{count} intentos"
+      full: "%{count_text}, mediana %{median}, rango de %{min} a %{max}"
+    index:
+      title: "Mis tendencias"
+      intro: "Solo tú puedes ver estos gráficos. Elige una prueba para ver tus resultados a lo largo del tiempo."
+      no_plays: "Todavía no hay intentos"
+      open: "Abrir"
+    show:
+      title: "Mis tendencias: %{game}"
+      no_points: "Todavía no hay intentos. Haz esta prueba y el gráfico aparecerá aquí."
+      all: "Todos los intentos"
+      all_hint: "Cada punto representa un intento. Abre un punto para ver sus detalles. Eje vertical: resultado, %{unit}."
+      date_axis: "Fecha"
+      sleep: "Horas de sueño y resultado"
+      sleep_axis: "Horas de sueño"
+      flags: "Según la nota anterior a la prueba"
+      flags_hint: "Solo se incluyen los intentos con una nota. Círculo: con la marca. Rombo: sin ella."
+      flag_with: "Con «%{flag}»: %{summary}"
+      flag_without: "Sin «%{flag}»: %{summary}"
+      phases: "Según el momento del día"
+      phase_line: "%{phase}: %{summary}"
+      back: "Todas las pruebas"
+      point_title: "%{date}: %{value}"
