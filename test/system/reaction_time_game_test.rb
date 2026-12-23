@@ -63,7 +63,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     assert_text "Test finished!", wait: 10
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-metric]"
     assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
-    assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path
+    assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path(locale: :en)
   end
 
   test "practice trials are excluded and false starts are stored separately" do
