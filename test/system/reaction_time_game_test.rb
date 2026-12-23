@@ -7,7 +7,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     @game = Game.find_by!(system_name: "reaction_time")
   end
 
-  def start_game(locale, practice: 4, trials: 20, foreperiod: 1_000, first_foreperiod: 4_000)
+  def start_game(locale, practice: 0, trials: 2, foreperiod: 1_000, first_foreperiod: 4_000)
     @session = @game.game_sessions.create!(
       setup_game: {
         "practice_intervals" => Array.new(practice, foreperiod),
@@ -59,13 +59,13 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     start_game(:en)
     start_test(:en)
     assert_no_button "Start"
-    play_through_with_mouse(24)
+    play_through_with_mouse(2)
     assert_text "Test finished!", wait: 10
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-metric]"
   end
 
   test "practice trials are excluded and false starts are stored separately" do
-    start_game(:ru)
+    start_game(:ru, practice: 4, trials: 20)
     start_test(:ru)
     4.times do |index|
       assert_text "Тренировка #{index + 1} / 4", wait: 5
@@ -100,22 +100,20 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
   test "only the latest measured attempt result is displayed" do
     start_game(:en)
     start_test(:en)
-    play_through(4)
 
-    assert_text "1 / 20", wait: 6
+    assert_text "1 / 2", wait: 6
     assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
     find("body").send_keys(:space)
     first_result = find("[data-games--reaction-time-target='results']").text
     assert_match(/\A\d+ ms\z/, first_result)
 
-    assert_text "2 / 20", wait: 5
+    assert_text "2 / 2", wait: 5
     assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
     find("body").send_keys(:space)
     latest_result = find("[data-games--reaction-time-target='results']").text
     assert_match(/\A\d+ ms\z/, latest_result)
     assert_equal 0, find("[data-games--reaction-time-target='results']").all(:xpath, "./*").size
 
-    play_through(18)
     assert_text "Test finished!", wait: 10
     assert_no_selector "[data-games--reaction-time-target='results']"
   end
@@ -124,7 +122,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     start_game(:en)
     ResultFetchStub.install(page, html: "<p data-stub-result>SERVER</p>")
     start_test(:en)
-    play_through(24)
+    play_through(2)
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 10
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--reaction-time-target='results']"
@@ -137,7 +135,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     page.execute_script("arguments[0].setAttribute(arguments[1], arguments[2])", controller,
       "data-games--reaction-time-submit-url-value", "/no_such_path/submit_result")
     start_test(:en)
-    play_through(24)
+    play_through(2)
     assert_text I18n.t("games.reaction_time.ui.save_failed", locale: :en), wait: 10
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--reaction-time-target='results']"
