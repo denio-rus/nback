@@ -124,7 +124,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     start_game(:en)
     ResultFetchStub.install(page, html: "<p data-stub-result>SERVER</p>")
     start_test(:en)
-    play_through(4)
+    play_through(24)
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 10
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--reaction-time-target='results']"
