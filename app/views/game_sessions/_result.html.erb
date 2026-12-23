@@ -9,3 +9,18 @@
 <% elsif strategy.system_name == "adaptive_reaction_test" %>
   <%= render "games/adaptive_reaction_test_results", series: strategy.analytics_series(game_session.result) %>
 <% end %>
+
+<div class="mt-8 flex flex-col items-center gap-3">
+  <% if Current.user %>
+    <%= link_to t("game_sessions.result.repeat"), new_game_game_session_path(game_id: game_session.game),
+      class: "inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 font-medium text-accent-ink hover:opacity-90",
+      data: { result_action: "repeat" } %>
+  <% else %>
+    <%= link_to t("game_sessions.result.repeat"), game_game_sessions_path(game_id: game_session.game),
+      class: "inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 font-medium text-accent-ink hover:opacity-90",
+      data: { turbo_method: :post, result_action: "repeat" } %>
+  <% end %>
+  <%= link_to t("game_sessions.result.back_to_games"), games_path,
+    class: "text-sm text-ink-muted underline underline-offset-4",
+    data: { result_action: "games-index" } %>
+</div>

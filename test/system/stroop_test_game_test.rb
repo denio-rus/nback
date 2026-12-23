@@ -123,6 +123,8 @@ class StroopTestGameTest < ApplicationSystemTestCase
     assert_equal I18n.t("games.stroop_test.ui.finished", locale: :en), status_text
     assert_no_match(/\d/, status_text)
     assert_no_selector "[data-games--stroop-test-target='liveStats']"
+    assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
+    assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path(locale: :en)
   end
 
   test "the exact server fragment is shown and no local figure stands in for it" do
@@ -155,5 +157,6 @@ class StroopTestGameTest < ApplicationSystemTestCase
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--stroop-test-target='liveStats']"
     assert_no_text "Game over!"
+    assert_no_selector "[data-result-action]"
   end
 end

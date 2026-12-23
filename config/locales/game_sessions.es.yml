@@ -19,3 +19,6 @@ es:
         wrong: "Intento %{n}: respuesta incorrecta"
         miss: "Intento %{n}: sin respuesta"
       back: "Volver a la prueba"
+    result:
+      repeat: "Repetir la prueba"
+      back_to_games: "← Volver a las pruebas"
