@@ -1,17 +1,14 @@
 <%# The language control is an explicit button so it behaves consistently across desktop and mobile layouts. %>
 <div class="relative" data-controller="language-menu" data-action="click@window->language-menu#closeOnOutside keydown@window->language-menu#closeOnEscape">
   <button type="button"
-          class="flex h-9 w-10 cursor-pointer items-center justify-center rounded-lg transition hover:bg-accent-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+          class="flex min-h-9 min-w-10 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium transition hover:bg-accent-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
           data-language-menu-target="toggle"
           data-action="click->language-menu#toggle"
           aria-haspopup="true"
           aria-expanded="false"
           aria-label="<%= t("layout.mobile_menu.change_language") %>"
           title="<%= t("layout.mobile_menu.change_language") %>">
-    <%= image_tag "flags/#{I18n.locale}.svg",
-                  alt: "",
-                  aria: { hidden: true },
-                  class: "h-5 w-7 rounded-sm shadow-sm" %>
+    <span><%= t("languages.#{I18n.locale}") %></span>
   </button>
   <div class="absolute left-0 z-50 mt-2 hidden min-w-36 rounded-xl border border-line bg-surface-raised p-1 text-ink shadow-xl"
        data-language-menu-target="menu">

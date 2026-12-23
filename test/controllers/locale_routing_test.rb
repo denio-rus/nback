@@ -83,18 +83,23 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     assert_select "html[lang=?]", "en"
   end
 
-  test "language switcher renders the current SVG flag and accessible language choices" do
+  test "language switcher shows the current language name and accessible choices" do
     get "/ru/games"
 
-    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false'] img[src*='flags/ru'][alt=''][aria-hidden='true']", "Изменить язык", count: 2
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Изменить язык", text: "Русский", count: 2
     assert_select "nav [data-language-menu-target='menu'].hidden.bg-surface-raised", count: 2
     assert_select "nav a[href=?][lang='en']", "/en/games", text: "English"
     assert_select "nav a[href=?][lang='ru'][aria-current='true']", "/ru/games", text: "Русский"
 
     get "/en/games"
 
-    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false'] img[src*='flags/en'][alt=''][aria-hidden='true']", "Change language", count: 2
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Change language", text: "English", count: 2
     assert_select "nav a[href=?][lang='ru']", "/ru/games", text: "Русский"
+
+    get "/es/games"
+
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Cambiar idioma", text: "Español", count: 2
+    assert_select "nav a[href=?][lang='es'][aria-current='true']", "/es/games", text: "Español"
   end
 
   test "language switcher keeps the current page" do
