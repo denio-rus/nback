@@ -1,0 +1,23 @@
+es:
+  games:
+    nback:
+      title: "N-Back"
+      description: "Responde solo cuando el dígito actual coincide con el que apareció dos pasos antes. La tarea incluye 50 estímulos, 12 de ellos objetivos."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "Pulsa Coincide solo cuando el dígito actual sea igual al que apareció dos estímulos antes. Los dos primeros estímulos no pueden ser objetivos."
+        press_start: "Pulsa «Empezar»"
+        start: "Empezar"
+        match: "Coincide"
+        started: "La prueba ha comenzado..."
+        hits: "Aciertos"
+        misses: "Omisiones"
+        false_alarms: "Falsas alarmas"
+        saving: "Guardando resultados..."
+        finished: "¡Prueba terminada! A continuación se muestra el resultado calculado por el servidor."
+        submission_failed: "No se pudo confirmar el resultado. Recarga la página antes de volver a intentarlo."
+        results: "Rendimiento"
+        hit_rate: "Tasa de aciertos"
+        false_alarm_rate: "Tasa de falsas alarmas"
+        denominator_note: "Las tasas se calculan utilizando %{targets} ensayos objetivo y %{non_targets} ensayos no objetivo como denominadores."
+        secondary_label: "tasa de falsas alarmas"
