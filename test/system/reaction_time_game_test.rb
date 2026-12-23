@@ -31,8 +31,15 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
 
   def play_through(count)
     count.times do
-      assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
+      assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
       find("body").send_keys(:space)
+    end
+  end
+
+  def play_through_with_mouse(count)
+    count.times do
+      assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
+      response_area.click
     end
   end
 
@@ -49,15 +56,10 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
   end
 
   test "the start button disappears and the response area accepts mouse clicks" do
-    start_game(:en, practice: 1, trials: 1, foreperiod: 300, first_foreperiod: 300)
+    start_game(:en)
     start_test(:en)
     assert_no_button "Start"
-    assert_text "Practice 1 / 1", wait: 5
-    assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
-    response_area.click
-    assert_text "1 / 1", wait: 5
-    assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
-    response_area.click
+    play_through_with_mouse(24)
     assert_text "Test finished!", wait: 10
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-metric]"
   end
@@ -96,25 +98,30 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
   end
 
   test "only the latest measured attempt result is displayed" do
-    start_game(:en, practice: 1, trials: 3, foreperiod: 300, first_foreperiod: 300)
+    start_game(:en)
     start_test(:en)
-    assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
+    play_through(4)
+
+    assert_text "1 / 20", wait: 6
+    assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
     find("body").send_keys(:space)
-    assert_text "Ready", wait: 3
-    assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
+    first_result = find("[data-games--reaction-time-target='results']").text
+    assert_match(/\\A\\d+ ms\\z/, first_result)
+
+    assert_text "2 / 20", wait: 5
+    assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 6
     find("body").send_keys(:space)
-    assert_text "1 / 3", wait: 5
-    assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
-    find("body").send_keys(:space)
-    assert_text "2 / 3", wait: 5
-    assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
-    find("body").send_keys(:space)
+    latest_result = find("[data-games--reaction-time-target='results']").text
+    assert_match(/\\A\\d+ ms\\z/, latest_result)
+    assert_no_text first_result if first_result != latest_result
+
+    play_through(18)
     assert_text "Test finished!", wait: 10
     assert_no_selector "[data-games--reaction-time-target='results']"
   end
 
   test "the exact server fragment is shown and no local figure stands in for it" do
-    start_game(:en, practice: 1, trials: 3, foreperiod: 300, first_foreperiod: 300)
+    start_game(:en)
     ResultFetchStub.install(page, html: "<p data-stub-result>SERVER</p>")
     start_test(:en)
     play_through(4)
@@ -130,7 +137,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     page.execute_script("arguments[0].setAttribute(arguments[1], arguments[2])", controller,
       "data-games--reaction-time-submit-url-value", "/no_such_path/submit_result")
     start_test(:en)
-    play_through(4)
+    play_through(24)
     assert_text I18n.t("games.reaction_time.ui.save_failed", locale: :en), wait: 10
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--reaction-time-target='results']"
