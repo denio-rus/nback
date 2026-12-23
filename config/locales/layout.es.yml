@@ -1,0 +1,20 @@
+es:
+  layout:
+    nav:
+      games: "Pruebas"
+      profile: "Perfil"
+      sign_out: "Cerrar sesión"
+      sign_in: "Iniciar sesión"
+      sign_up: "Registrarse"
+      admin_users: "Usuarios"
+      admin_feedback: "Comentarios"
+      admin_articles: "Editor de artículos"
+      about: "Acerca de"
+      news: "Noticias"
+      articles: "Artículos"
+    mobile_menu:
+      open: "Abrir menú de navegación"
+      close: "Cerrar menú de navegación"
+      preferences: "Preferencias"
+      account: "Cuenta"
+      change_language: "Cambiar idioma"
