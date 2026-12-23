@@ -35,7 +35,7 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_selector "h1", text: "N-Back (N=2)"
     assert_text "first two stimuli cannot be targets"
     assert_button "Start"
-    assert_button "Match", disabled: true
+    assert_no_button "Match"
   end
 
   test "russian instructions and controls are shown" do
@@ -44,7 +44,7 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_selector "h1", text: "N-Back (N=2)"
     assert_text "Первые два стимула не могут быть целевыми"
     assert_button "Начать"
-    assert_button "Совпадает", disabled: true
+    assert_no_button "Совпадает"
     assert_text "Попадания"
     assert_text "Ложные срабатывания"
   end
@@ -53,6 +53,7 @@ class NbackGameTest < ApplicationSystemTestCase
     start_game(:ru)
     session = set_stimulus_duration(10)
     click_on "Начать"
+    assert_no_button "Начать"
     assert_button "Совпадает", disabled: true
     assert_button "Совпадает", disabled: false, wait: 5
 
@@ -78,6 +79,8 @@ class NbackGameTest < ApplicationSystemTestCase
     start_game(:en)
     session = set_stimulus_duration(1_000)
     click_on "Start"
+    assert_no_button "Start"
+    assert_button "Match", disabled: true
 
     find("[data-games--nback-target='stimulus']", text: /\A[1-9]\z/, wait: 5)
     click_on "Match"
