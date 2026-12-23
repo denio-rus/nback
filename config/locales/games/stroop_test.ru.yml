@@ -18,6 +18,11 @@ ru:
           green: "Зелёный"
           blue: "Синий"
           yellow: "Жёлтый"
+        stimulus_words:
+          red: "красный"
+          green: "зелёный"
+          blue: "синий"
+          yellow: "жёлтый"
         secondary_label: "ошибок"
         condition_results: "Результаты по условиям"
         conditions:
