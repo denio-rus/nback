@@ -94,7 +94,7 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     get "/en/games"
 
     assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Change language", text: "English", count: 2
-    assert_select "nav a[href=?][lang='ru']", "/en/games", text: "Русский"
+    assert_select "nav a[href=?][lang='ru']", "/ru/games", text: "Русский"
 
     get "/es/games"
 
