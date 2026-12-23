@@ -5,6 +5,7 @@ class LanguageSwitcherTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(1440, 900)
     visit games_path(locale: :en)
 
+    find("nav details > summary", visible: true).click
     toggle = find("button[data-language-menu-target='toggle']", visible: true)
     toggle.click
     assert_selector "[data-language-menu-target='menu']:not(.hidden)", visible: true
