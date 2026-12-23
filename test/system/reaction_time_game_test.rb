@@ -21,6 +21,10 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     find("[data-games--reaction-time-target='status']").text
   end
 
+  def start_test(locale)
+    click_on I18n.t("games.reaction_time.ui.start", locale: locale)
+  end
+
   def response_area
     find("[data-games--reaction-time-target='circle']")
   end
@@ -46,7 +50,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
 
   test "the response area starts the test and accepts mouse clicks" do
     start_game(:en, practice: 1, trials: 1, foreperiod: 300, first_foreperiod: 300)
-    response_area.click
+    start_test(:en)
     assert_text "Practice 1 / 1", wait: 5
     assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
     response_area.click
@@ -59,7 +63,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
 
   test "practice trials are excluded and false starts are stored separately" do
     start_game(:ru)
-    response_area.click
+    start_test(:ru)
     4.times do |index|
       assert_text "Тренировка #{index + 1} / 4", wait: 5
       assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
@@ -92,7 +96,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
 
   test "only the latest measured attempt result is displayed" do
     start_game(:en, practice: 1, trials: 3, foreperiod: 300, first_foreperiod: 300)
-    response_area.click
+    start_test(:en)
     assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
     find("body").send_keys(:space)
     assert_text "Ready", wait: 3
@@ -111,7 +115,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
   test "the exact server fragment is shown and no local figure stands in for it" do
     start_game(:en, practice: 1, trials: 3, foreperiod: 300, first_foreperiod: 300)
     ResultFetchStub.install(page, html: "<p data-stub-result>SERVER</p>")
-    response_area.click
+    start_test(:en)
     play_through(4)
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 10
     assert_no_selector "[data-metric]"
