@@ -19,3 +19,6 @@ en:
         wrong: "Trial %{n}: wrong answer"
         miss: "Trial %{n}: no answer"
       back: "Back to the game"
+    result:
+      repeat: "Take the test again"
+      back_to_games: "← Back to games"
