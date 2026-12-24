@@ -1,0 +1,24 @@
+zh:
+  games:
+    reaction_time:
+      title: "简单反应时测试"
+      description: "圆圈变成绿色时，立即按空格键或点击圆圈。"
+      ui:
+        title: "简单反应时测试"
+        press_start: "点击开始"
+        response: "圆圈变成绿色时点击"
+        start: "开始"
+        get_ready: "请准备……"
+        measured_ready: "准备"
+        practice_trial: "练习 %{current} / %{total}"
+        practice_valid: "准备就绪"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} 毫秒"
+        trial_missed: "漏答"
+        trial_false_start: "抢先反应"
+        saving: "正在保存……"
+        finished: "测试完成！"
+        save_failed: "无法确认结果已保存。请先检查测试记录，再开始新的测试。"
+        secondary_label: "错误"
+        misses_label: "漏答"
+        false_starts_label: "抢先反应"
