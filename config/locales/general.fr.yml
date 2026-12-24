@@ -279,14 +279,6 @@ fr:
       phase_line: "%{phase} : %{summary}"
       back: "Tous les tests"
       point_title: "%{date} : %{value}"
-  languages:
-    en: "English"
-    es: "Español"
-    pt: "Português"
-    ru: "Русский"
-    fr: "Français"
-    ar: "العربية"
-    ja: "日本語"
   layout:
     nav:
       games: "Tests"
