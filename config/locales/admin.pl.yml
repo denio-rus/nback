@@ -45,7 +45,7 @@ pl:
   activerecord:
     attributes:
       article:
-        slug: "Adres"
+        slug: "Slug"
         kind: "Typ"
         publish: "Opublikowany"
         translations: "Tłumaczenia"
