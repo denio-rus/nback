@@ -11,12 +11,12 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   end
 
   test "root picks the first supported language in the header" do
-    root_with "it,fr-FR;q=0.8,pt-BR;q=0.5,ru;q=0.4"
+    root_with "ro,fr-FR;q=0.8,pt-BR;q=0.5,ru;q=0.4"
     assert_redirected_to "/fr/games"
   end
 
   test "root falls back to the default language for unknown languages" do
-    root_with "it-IT,nl;q=0.8"
+    root_with "ro-RO,nl;q=0.8"
     assert_redirected_to "/en/games"
   end
 
@@ -65,7 +65,7 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   end
 
   test "html lang and direction attributes follow the language" do
-    { ru: "ltr", en: "ltr", pt: "ltr", fr: "ltr", de: "ltr", ar: "rtl" }.each do |locale, direction|
+    { ru: "ltr", en: "ltr", pt: "ltr", fr: "ltr", de: "ltr", it: "ltr", ar: "rtl" }.each do |locale, direction|
       get "/#{locale}/games"
       assert_select "html[lang=?][dir=?]", locale.to_s, direction
     end
