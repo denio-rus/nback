@@ -32,4 +32,13 @@ class I18nPluralizationTest < ActiveSupport::TestCase
     assert_equal "1 passage", plural(1, :fr)
     assert_equal "2 passages", plural(2, :fr)
   end
+
+  test "arabic uses all six plural categories" do
+    assert_equal "0 محاولة لعب", plural(0, :ar)
+    assert_equal "1 محاولة لعب", plural(1, :ar)
+    assert_equal "2 محاولتا لعب", plural(2, :ar)
+    assert_equal "3 محاولات لعب", plural(3, :ar)
+    assert_equal "11 محاولة لعب", plural(11, :ar)
+    assert_equal "100 محاولة لعب", plural(100, :ar)
+  end
 end

@@ -1,0 +1,430 @@
+ar:
+  admin:
+    forbidden: "تم رفض الوصول"
+    feedback_messages:
+      index:
+        title: "الملاحظات"
+        note: "الأحدث أولاً، حتى %{limit} رسالة. الرسائل مجهولة المصدر."
+        empty: "لا توجد رسائل بعد."
+        destroy: "حذف"
+        confirm: "هل تريد حذف هذه الرسالة؟"
+      destroyed: "تم حذف الرسالة."
+    articles:
+      created: "تم حفظ المقال."
+      updated: "تم تحديث المقال."
+      destroyed: "تم حذف المقال."
+      back: "العودة إلى القائمة"
+      kinds:
+        article: "مقال"
+        news: "خبر"
+      statuses:
+        draft: "مسودة"
+        scheduled: "مجدول"
+        published: "منشور"
+      index:
+        title: "المقالات والأخبار"
+        new: "مقال جديد"
+        edit: "تعديل"
+        destroy: "حذف"
+        confirm: "هل تريد حذف هذا المقال وجميع ترجماته؟"
+        empty: "لا توجد مقالات بعد."
+      new:
+        title: "مقال جديد"
+      edit:
+        title: "تعديل المقال"
+      form:
+        submit: "حفظ"
+        slug_hint: "استخدم الأحرف اللاتينية الصغيرة والأرقام والشرطات. سيصبح هذا النص جزءاً من رابط الصفحة."
+        markdown_hint: "يُكتب النص بتنسيق Markdown: ## عنوان، **غامق**، *مائل*، [نص](https://example.com)، - عنصر قائمة. لن يظهر HTML الخام."
+        optional_language: "اختياري. إذا تُرك هذا الحقل فارغاً، فسيظهر النص الإنجليزي للزوار."
+        errors:
+          one: "تعذّر حفظ المقال بسبب خطأ واحد:"
+          other: "تعذّر حفظ المقال بسبب %{count} أخطاء:"
+  articles:
+    read_more: "اقرأ المزيد"
+    fallback_notice: "هذا النص غير متاح بلغتك بعد. يتم عرض النسخة الإنجليزية."
+    index:
+      title:
+        article: "المقالات"
+        news: "الأخبار"
+      empty: "لا يوجد محتوى هنا بعد."
+    show:
+      back:
+        article: "جميع المقالات"
+        news: "جميع الأخبار"
+  game_sessions:
+    new:
+      title: "قبل البدء"
+    show:
+      check_in: "ملاحظتك قبل الاختبار"
+      check_in_sleep: "النوم: %{hours} ساعة"
+      check_in_day_phase: "وقت اليوم: %{phase}"
+      check_in_flags: "ملاحظات: %{flags}"
+      blocks: "حسب المجموعات"
+      block: "المجموعة %{label}: الوسيط %{median} مللي ثانية، الأخطاء %{errors}"
+      block_no_median: "المجموعة %{label}: لا توجد إجابات صحيحة مسجلة زمنياً، الأخطاء %{errors}"
+      block_empty: "المجموعة %{label}: لا توجد محاولات"
+      part: "الجزء %{label}: الوسيط %{median} مللي ثانية، الأخطاء %{errors}"
+      part_no_median: "الجزء %{label}: لا توجد إجابات صحيحة مسجلة زمنياً، الأخطاء %{errors}"
+      part_empty: "الجزء %{label}: لا توجد محاولات"
+      strip: "جميع المحاولات بالترتيب"
+      strip_legend: "الدائرة: إجابة صحيحة. المربع: إجابة خاطئة. الشرطة: لا توجد إجابة."
+      outcome:
+        correct: "المحاولة %{n}: إجابة صحيحة"
+        wrong: "المحاولة %{n}: إجابة خاطئة"
+        miss: "المحاولة %{n}: لم تتم الإجابة"
+      back: "العودة إلى الاختبار"
+    result:
+      repeat: "إعادة الاختبار"
+      back_to_games: "← العودة إلى قائمة الاختبارات"
+  check_ins:
+    form:
+      title: "كيف تشعر الآن؟"
+      why: "جميع الحقول اختيارية. تساعدك الملاحظة على فهم الرسوم البيانية الخاصة بك، ويمكنك تخطيها بضغطة واحدة."
+      sleep_hours: "عدد ساعات النوم في الليلة الماضية"
+      day_phase: "وقت اليوم"
+      flags: "هل ينطبق أي مما يلي؟"
+      start: "البدء مع إضافة ملاحظة"
+      skip: "تخطّي"
+      errors:
+        sleep_hours: "يجب أن يكون عدد ساعات النوم رقماً بين 0 و24."
+        day_phase: "اختر أحد أوقات اليوم المدرجة."
+        flags: "تعذّر حفظ العلامات. يُرجى المحاولة مرة أخرى."
+        user: "تعذّر حفظ الملاحظة. يُرجى المحاولة مرة أخرى."
+    day_phases:
+      morning: "الصباح"
+      day: "النهار"
+      evening: "المساء"
+      night: "الليل"
+    flags:
+      alcohol: "تناول الكحول"
+      meds: "تناول أدوية"
+      illness: "مرض"
+      hungry: "الشعور بالجوع"
+      rested: "الشعور بالراحة"
+  email_confirmations:
+    show:
+      confirmed: "تم تأكيد عنوان بريدك الإلكتروني."
+      invalid: "رابط التأكيد غير صالح أو انتهت صلاحيته. يُرجى التسجيل مرة أخرى."
+  feedback:
+    thanks: "شكراً لك، تم استلام رسالتك."
+    rate_limited: "أرسلت رسائل كثيرة جداً. يُرجى المحاولة لاحقاً."
+    kinds:
+      bug: "هناك شيء لا يعمل"
+      idea: "فكرة"
+      other: "شيء آخر"
+  feedback_messages:
+    new:
+      title: "الملاحظات"
+      privacy: "يُرجى عدم كتابة بيانات شخصية. الرسالة مجهولة المصدر، ولا نحتفظ بمعلومات عن مرسلها."
+      kind: "ما موضوع رسالتك؟"
+      body: "رسالتك"
+      submit: "إرسال"
+  games:
+    index:
+      start: "ابدأ"
+      details: "التفاصيل"
+    show:
+      play: "ابدأ الاختبار"
+    categories:
+      perception: "الإدراك"
+      executive: "الوظائف التنفيذية"
+      memory: "الذاكرة"
+      metacognition: "ما وراء المعرفة"
+      vigilance: "اليقظة والانتباه"
+    adaptive_reaction_test:
+      title: "اختبار الاستجابة التكيفية"
+      description: "استجب بأسرع ما يمكن بينما تتغير قاعدة استخدام الأزرار بين أجزاء الاختبار."
+      ui:
+        title: "اختبار الاستجابة التكيفية"
+        press_start: "اضغط على «ابدأ»"
+        start: "ابدأ"
+        get_ready: "استعد..."
+        saving: "جارٍ حفظ النتائج..."
+        finished: "انتهى الاختبار!"
+        save_failed: "تعذّر تأكيد النتيجة. يُرجى إعادة تحميل الصفحة قبل المحاولة مرة أخرى."
+        part_intro: "الجزء %{part} من %{total}. اقرأ القاعدة ثم اضغط على «ابدأ»."
+        part: "الجزء %{part} من %{total}"
+        rule: "القاعدة: الأحمر يعني %{red}، والأخضر يعني %{green}"
+        begin_part: "ابدأ"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "أخطاء"
+        results_title: "النتائج حسب المرحلة"
+        phase_header: "المرحلة"
+        phase: "المرحلة %{phase}"
+        median_rt: "وسيط زمن الاستجابة للإجابات الصحيحة"
+        correct_responses: "الإجابات الصحيحة"
+        errors: "الأخطاء"
+        interpretation: "تستخدم المرحلة الثانية تعييناً معكوساً، بينما تستخدم المرحلتان الأولى والثالثة التعيين نفسه. قد تعكس الاختلافات عكس القاعدة أو التدريب أو ترتيب المراحل أو التعب؛ ولا تمثل قياساً مستقلاً للقدرة على تبديل القواعد أو المرونة المعرفية."
+    nback:
+      title: "N-Back"
+      description: "استجب فقط عندما يطابق الرقم الحالي الرقم الذي ظهر قبل خطوتين. تتضمن المهمة 50 منبهاً، منها 12 هدفاً."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "اضغط على «تطابق» فقط إذا كان الرقم الحالي هو نفسه الرقم الذي ظهر قبل منبهين. لا يمكن أن يكون المنبهان الأولان هدفين."
+        press_start: "اضغط على «ابدأ»"
+        start: "ابدأ"
+        match: "تطابق"
+        started: "بدأ الاختبار..."
+        hits: "إجابات صحيحة"
+        misses: "إجابات فائتة"
+        false_alarms: "إنذارات كاذبة"
+        saving: "جارٍ حفظ النتائج..."
+        finished: "انتهى الاختبار! تظهر أدناه النتيجة التي حسبها الخادم."
+        submission_failed: "تعذّر تأكيد النتيجة. يُرجى إعادة تحميل الصفحة قبل المحاولة مرة أخرى."
+        results: "الأداء"
+        hit_rate: "معدل اكتشاف الأهداف"
+        false_alarm_rate: "معدل الإنذارات الكاذبة"
+        denominator_note: "حُسبت المعدلات باستخدام %{targets} محاولة مستهدفة و%{non_targets} محاولة غير مستهدفة."
+        secondary_label: "معدل الإنذارات الكاذبة"
+    reaction_time:
+      title: "زمن الاستجابة البسيط"
+      description: "اضغط على مفتاح المسافة أو انقر على الدائرة فور تحولها إلى اللون الأخضر."
+      ui:
+        title: "زمن الاستجابة البسيط"
+        press_start: "انقر للبدء"
+        response: "انقر عندما تتحول الدائرة إلى اللون الأخضر"
+        start: "ابدأ"
+        get_ready: "استعد..."
+        measured_ready: "استعد"
+        practice_trial: "تدريب %{current} / %{total}"
+        practice_valid: "جاهز"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} مللي ثانية"
+        trial_missed: "لم تتم الاستجابة"
+        trial_false_start: "استجابة مبكرة"
+        saving: "جارٍ الحفظ..."
+        finished: "انتهى الاختبار!"
+        save_failed: "تعذّر تأكيد حفظ النتيجة. يُرجى مراجعة السجل قبل بدء اختبار آخر."
+        secondary_label: "أخطاء"
+        misses_label: "إجابات فائتة"
+        false_starts_label: "استجابات مبكرة"
+    stroop_test:
+      title: "اختبار ستروب"
+      description: "اضغط على الزر الذي يطابق لون الحبر، بصرف النظر عن الكلمة المكتوبة."
+      ui:
+        title: "اختبار ستروب"
+        press_start: "اضغط على «ابدأ»"
+        start: "ابدأ"
+        started: "بدأ الاختبار..."
+        correct: "صحيح"
+        errors: "أخطاء"
+        saving: "جارٍ حفظ النتائج..."
+        finished: "انتهى الاختبار! تظهر أدناه النتيجة التي حسبها الخادم."
+        save_failed: "تعذّر تأكيد النتيجة. يُرجى إعادة تحميل الصفحة قبل المحاولة مرة أخرى."
+        colors:
+          red: "أحمر"
+          green: "أخضر"
+          blue: "أزرق"
+          yellow: "أصفر"
+        stimulus_words:
+          red: "أحمر"
+          green: "أخضر"
+          blue: "أزرق"
+          yellow: "أصفر"
+        secondary_label: "أخطاء"
+        condition_results: "النتائج حسب الحالة"
+        conditions:
+          congruent: "متطابقة"
+          incongruent: "غير متطابقة"
+          neutral: "محايدة"
+        median_rt: "وسيط زمن الاستجابة الصحيحة"
+        accuracy: "الدقة"
+        correct_responses: "إجابات صحيحة"
+        incorrect_responses: "إجابات غير صحيحة"
+        errors_count: "إجمالي الأخطاء"
+        omissions: "إجابات متروكة"
+        contrasts: "الفروق في زمن الاستجابة"
+        stroop_interference_ms: "التداخل (غير متطابق − محايد)"
+        stroop_facilitation_ms: "التسهيل (محايد − متطابق)"
+        stroop_effect_ms: "تأثير ستروب (غير متطابق − متطابق)"
+        contrast_threshold: "لا تُعرض الفروق إلا إذا احتوت كل حالة على 10 إجابات صحيحة على الأقل."
+  insights:
+    no_metric: "لا توجد نتيجة"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}؛ %{second_label}: %{second})"
+    units:
+      ms: "مللي ثانية"
+      "%": "%"
+    axis_units:
+      ms: "مللي ثانية"
+      "%": "%"
+      count: "العدد"
+    same_device_note: "قارن نتائج الاختبارات على الجهاز نفسه"
+    summary:
+      count:
+        zero: "%{count} محاولة لعب"
+        one: "%{count} محاولة لعب"
+        two: "%{count} محاولتا لعب"
+        few: "%{count} محاولات لعب"
+        many: "%{count} محاولة لعب"
+        other: "%{count} محاولة لعب"
+      full: "%{count_text}، الوسيط %{median}، النطاق من %{min} إلى %{max}"
+    index:
+      title: "اتجاهاتي"
+      intro: "هذه الرسوم البيانية خاصة بك وحدك. اختر اختباراً لمشاهدة تغير نتائجك بمرور الوقت."
+      no_plays: "لم تُجرَ أي اختبارات بعد"
+      open: "فتح"
+    show:
+      title: "اتجاهاتي: %{game}"
+      no_points: "لا توجد نتائج بعد. أجرِ هذا الاختبار وسيظهر الرسم البياني هنا."
+      all: "جميع المحاولات"
+      all_hint: "تمثل كل نقطة محاولة واحدة. افتح النقطة للاطلاع على تفاصيلها. المحور الرأسي: النتيجة، %{unit}."
+      date_axis: "التاريخ"
+      sleep: "ساعات النوم والنتيجة"
+      sleep_axis: "ساعات النوم"
+      flags: "حسب الملاحظة قبل الاختبار"
+      flags_hint: "تُؤخذ في الاعتبار المحاولات التي تتضمن ملاحظة فقط. الدائرة: مع العلامة. المعين: من دونها."
+      flag_with: "مع «%{flag}»: %{summary}"
+      flag_without: "من دون «%{flag}»: %{summary}"
+      phases: "حسب وقت اليوم"
+      phase_line: "%{phase}: %{summary}"
+      back: "جميع الاختبارات"
+      point_title: "%{date}: %{value}"
+  languages:
+    en: "English"
+    es: "Español"
+    pt: "Português"
+    ru: "Русский"
+    fr: "Français"
+    ar: "العربية"
+  layout:
+    nav:
+      games: "الاختبارات"
+      profile: "الملف الشخصي"
+      sign_out: "تسجيل الخروج"
+      sign_in: "تسجيل الدخول"
+      sign_up: "إنشاء حساب"
+      admin_users: "المستخدمون"
+      admin_feedback: "الملاحظات"
+      admin_articles: "محرر المقالات"
+      about: "حول الموقع"
+      news: "الأخبار"
+      articles: "المقالات"
+      insights: "اتجاهاتي"
+    mobile_menu:
+      open: "فتح قائمة التنقل"
+      close: "إغلاق قائمة التنقل"
+      preferences: "التفضيلات"
+      account: "الحساب"
+      change_language: "تغيير اللغة"
+  mailers:
+    passwords:
+      reset:
+        subject: "إعادة تعيين كلمة المرور"
+        intro: "يمكنك إعادة تعيين كلمة المرور عبر"
+        link_text: "صفحة إعادة تعيين كلمة المرور هذه"
+        expires: "ستنتهي صلاحية هذا الرابط خلال %{time}."
+    registrations:
+      confirm:
+        subject: "تأكيد عنوان بريدك الإلكتروني"
+        intro: "لإكمال التسجيل، افتح"
+        link_text: "صفحة التأكيد هذه"
+        expires: "ستنتهي صلاحية هذا الرابط خلال %{time}."
+  pages:
+    about:
+      title: "حول MindAtPlay"
+      sections:
+        project:
+          title: "ما هذا الموقع؟"
+          body: "MindAtPlay (mind_at_play) موقع صغير لملاحظة الذات. يمكنك إجراء اختبارات قصيرة، وإذا رغبت، تدوين شعورك قبل البدء. تعرض الرسوم البيانية كيف تتغير نتائجك الشخصية بمرور الوقت."
+        not_medical:
+          title: "ما الذي لا تعنيه النتائج؟"
+          body: "النتائج ليست طبية ولا علمية. لا يستخلص الموقع استنتاجات ولا يمنح تقييمات؛ بل يعرض فقط ما قمت به."
+        same_device:
+          title: "قارن النتائج على الجهاز نفسه"
+          body: "يعتمد زمن الاستجابة على الشاشة والفأرة ولوحة المفاتيح والمتصفح. قارن نتائج الاختبارات التي أجريتها على الجهاز نفسه."
+        data:
+          title: "ما البيانات التي يتم تخزينها؟"
+          body: "لا تجمع الاختبارات أي بيانات عن جهازك. عند تسجيل الدخول، يحتفظ الخادم بالبيانات التقنية للجلسة (عنوان IP والمتصفح). تُحذف هذه البيانات مع حسابك."
+        email:
+          title: "بريدك الإلكتروني"
+          body: "يُخزَّن بريدك الإلكتروني على هيئة قيمة مُجزّأة فقط. ويُستخدم لتأكيد التسجيل وإعادة تعيين كلمة المرور."
+        deletion:
+          title: "حذف حسابك"
+          body: "يمكنك حذف حسابك في أي وقت، وسيؤدي ذلك إلى محو جميع بياناتك."
+  passwords:
+    new:
+      title: "هل نسيت كلمة المرور؟"
+      email_placeholder: "أدخل عنوان بريدك الإلكتروني"
+      submit: "إرسال تعليمات إعادة التعيين"
+    edit:
+      title: "تحديث كلمة المرور"
+      password_placeholder: "أدخل كلمة مرور جديدة"
+      confirmation_placeholder: "أعد إدخال كلمة المرور الجديدة"
+      submit: "حفظ"
+    create:
+      sent: "تم إرسال تعليمات إعادة تعيين كلمة المرور (إذا كان هناك حساب بهذا البريد الإلكتروني)."
+    update:
+      success: "تمت إعادة تعيين كلمة المرور."
+      mismatch: "كلمتا المرور غير متطابقتين."
+    invalid_token: "رابط إعادة تعيين كلمة المرور غير صالح أو انتهت صلاحيته."
+    rate_limited: "يُرجى المحاولة لاحقاً."
+  registrations:
+    new:
+      title: "إنشاء حساب"
+    form:
+      nickname: "اسم مستعار"
+      nickname_hint: "للحفاظ على الخصوصية، ننصح باستخدام اسم وهمي."
+      email: "البريد الإلكتروني"
+      email_hint: "يُستخدم مرة واحدة لتأكيد عنوانك، وبعد ذلك لإعادة تعيين كلمة المرور فقط. نحن لا نحتفظ بعنوانك."
+      email_confirmation: "أعد إدخال البريد الإلكتروني"
+      password: "كلمة المرور"
+      password_confirmation: "أعد إدخال كلمة المرور"
+      submit: "إنشاء حساب"
+      errors_header:
+        one: "تعذّر الحفظ بسبب خطأ واحد:"
+        other: "تعذّر الحفظ بسبب %{count} أخطاء:"
+    check_mail:
+      title: "تحقق من بريدك"
+      body: "أرسلنا رابطاً إلى العنوان الذي أدخلته. افتحه لإكمال التسجيل."
+      hint: "الرابط صالح لمدة 24 ساعة. إذا لم يصلك، فأعد التسجيل باستخدام العنوان نفسه."
+    rate_limited: "يُرجى المحاولة لاحقاً."
+  sessions:
+    new:
+      title: "تسجيل الدخول"
+      nickname_placeholder: "أدخل اسمك المستعار"
+      password_placeholder: "أدخل كلمة المرور"
+      submit: "تسجيل الدخول"
+      forgot_password: "هل نسيت كلمة المرور؟"
+    create:
+      invalid: "جرّب اسماً مستعاراً أو كلمة مرور أخرى."
+      unconfirmed: "يُرجى تأكيد عنوان بريدك الإلكتروني أولاً عبر الرابط الموجود في الرسالة التي أرسلناها."
+    rate_limited: "يُرجى المحاولة لاحقاً."
+  themes:
+    label: "سمة الألوان"
+    light: "فاتحة"
+    dark: "داكنة"
+    switch_to_light: "التبديل إلى السمة الفاتحة"
+    switch_to_dark: "التبديل إلى السمة الداكنة"
+  users:
+    show:
+      title: "الملف الشخصي"
+      nickname: "الاسم المستعار"
+      destroy: "حذف الحساب"
+      destroy_hint: "سيؤدي ذلك إلى حذف حسابك وجميع نتائج اختباراتك وملاحظاتك. لا يمكن التراجع عن هذا الإجراء."
+      password_placeholder: "كلمة المرور"
+      confirm_destroy: "هل تريد حذف الحساب وجميع نتائجه؟"
+    destroy:
+      success: "تم حذف الحساب."
+      wrong_password: "كلمة المرور غير صحيحة. لم يتم حذف أي شيء."
+  activerecord:
+    attributes:
+      article:
+        slug: "معرّف الرابط"
+        kind: "النوع"
+        publish: "منشور"
+        translations: "النصوص"
+      article/translations:
+        title: "العنوان"
+        body: "النص"
+        locale: "اللغة"
+      article_translation:
+        title: "العنوان"
+        body: "النص"
+        locale: "اللغة"
+      feedback_message:
+        body: "الرسالة"
+        kind: "النوع"
