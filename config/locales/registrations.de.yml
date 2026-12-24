@@ -1,0 +1,21 @@
+de:
+  registrations:
+    new:
+      title: "Registrieren"
+    form:
+      nickname: "Pseudonym"
+      nickname_hint: "Aus Datenschutzgründen empfehlen wir, einen erfundenen Namen zu verwenden."
+      email: "E-Mail"
+      email_hint: "Wird einmalig zur Bestätigung deiner Adresse und später nur zum Zurücksetzen des Passworts verwendet. Wir speichern sie nicht."
+      email_confirmation: "E-Mail wiederholen"
+      password: "Passwort"
+      password_confirmation: "Passwort wiederholen"
+      submit: "Registrieren"
+      errors_header:
+        one: "%{count} Fehler hat das Speichern verhindert:"
+        other: "%{count} Fehler haben das Speichern verhindert:"
+    check_mail:
+      title: "Posteingang prüfen"
+      body: "Wir haben einen Link an die angegebene Adresse gesendet. Öffne ihn, um die Registrierung abzuschließen."
+      hint: "Der Link ist 24 Stunden gültig. Falls er nicht ankommt, registriere dich erneut mit derselben Adresse."
+    rate_limited: "Bitte versuche es später erneut."

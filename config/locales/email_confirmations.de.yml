@@ -1,0 +1,5 @@
+de:
+  email_confirmations:
+    show:
+      confirmed: "Deine E-Mail-Adresse wurde bestätigt."
+      invalid: "Dieser Bestätigungslink ist ungültig oder abgelaufen. Bitte registriere dich erneut."

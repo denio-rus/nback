@@ -48,4 +48,10 @@ class I18nPluralizationTest < ActiveSupport::TestCase
     assert_equal "11 محاولة لعب", plural(11, :ar)
     assert_equal "100 محاولة لعب", plural(100, :ar)
   end
+
+  test "german uses one and other forms" do
+    assert_equal "1 Durchlauf", plural(1, :de)
+    assert_equal "2 Durchläufe", plural(2, :de)
+    assert_equal "0 Durchläufe", plural(0, :de)
+  end
 end

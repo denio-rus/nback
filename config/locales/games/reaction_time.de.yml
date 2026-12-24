@@ -1,0 +1,24 @@
+de:
+  games:
+    reaction_time:
+      title: "Einfache Reaktionszeit"
+      description: "Drücke die Leertaste oder klicke auf den Kreis, sobald er grün wird."
+      ui:
+        title: "Einfache Reaktionszeit"
+        press_start: "Zum Starten klicken"
+        response: "Klicke, wenn der Kreis grün wird"
+        start: "Start"
+        get_ready: "Mach dich bereit ..."
+        measured_ready: "Bereit"
+        practice_trial: "Übung %{current} / %{total}"
+        practice_valid: "Bereit"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} ms"
+        trial_missed: "Verpasst"
+        trial_false_start: "Frühstart"
+        saving: "Wird gespeichert ..."
+        finished: "Test abgeschlossen!"
+        save_failed: "Es konnte nicht bestätigt werden, dass das Ergebnis gespeichert wurde. Bitte prüfe deinen Verlauf, bevor du einen weiteren Test startest."
+        secondary_label: "Fehler"
+        misses_label: "Verpasst"
+        false_starts_label: "Frühstarts"

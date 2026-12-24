@@ -1,0 +1,29 @@
+de:
+  game_sessions:
+    new:
+      title: "Bevor du beginnst"
+  check_ins:
+    form:
+      title: "Wie geht es dir gerade?"
+      why: "Alles hier ist freiwillig. Eine Notiz macht deine eigenen Diagramme aussagekräftiger. Du kannst sie mit einer Schaltfläche überspringen."
+      sleep_hours: "Schlafstunden letzte Nacht"
+      day_phase: "Tageszeit"
+      flags: "Trifft etwas davon zu?"
+      start: "Mit einer Notiz beginnen"
+      skip: "Überspringen"
+      errors:
+        sleep_hours: "Die Schlafdauer muss eine Zahl zwischen 0 und 24 sein."
+        day_phase: "Wähle eine der angegebenen Tageszeiten."
+        flags: "Die Angaben konnten nicht gespeichert werden. Bitte versuche es erneut."
+        user: "Die Notiz konnte nicht gespeichert werden. Bitte versuche es erneut."
+    day_phases:
+      morning: "Morgen"
+      day: "Tag"
+      evening: "Abend"
+      night: "Nacht"
+    flags:
+      alcohol: "Alkohol"
+      meds: "Medikamente"
+      illness: "Krankheit"
+      hungry: "Hungrig"
+      rested: "Ausgeruht"

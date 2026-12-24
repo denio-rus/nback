@@ -1,0 +1,23 @@
+de:
+  games:
+    nback:
+      title: "N-Back"
+      description: "Reagiere nur, wenn die aktuelle Ziffer mit der Ziffer von vor zwei Schritten übereinstimmt. Die Aufgabe umfasst 50 Reize, darunter 12 Zielreize."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "Drücke nur dann auf „Treffer“, wenn die aktuelle Ziffer mit der Ziffer vor zwei Reizen übereinstimmt. Die ersten beiden Reize können keine Ziele sein."
+        press_start: "Drücke auf „Start“"
+        start: "Start"
+        match: "Treffer"
+        started: "Der Test hat begonnen ..."
+        hits: "Treffer"
+        misses: "Verpasste Treffer"
+        false_alarms: "Falsche Alarme"
+        saving: "Ergebnisse werden gespeichert ..."
+        finished: "Test beendet! Das vom Server berechnete Ergebnis wird unten angezeigt."
+        submission_failed: "Das Ergebnis konnte nicht bestätigt werden. Bitte lade die Seite neu, bevor du es erneut versuchst."
+        results: "Leistung"
+        hit_rate: "Trefferquote"
+        false_alarm_rate: "Falschalarmrate"
+        denominator_note: "Die Quoten werden anhand von %{targets} Zielreizen und %{non_targets} Nicht-Zielreizen berechnet."
+        secondary_label: "Falschalarmrate"

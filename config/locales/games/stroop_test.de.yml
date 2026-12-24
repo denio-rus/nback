@@ -1,0 +1,42 @@
+de:
+  games:
+    stroop_test:
+      title: "Stroop-Test"
+      description: "Drücke die Schaltfläche mit der passenden Schriftfarbe, unabhängig vom Wort."
+      ui:
+        title: "Stroop-Test"
+        press_start: "Drücke auf „Start“"
+        start: "Start"
+        started: "Der Test hat begonnen ..."
+        correct: "Richtig"
+        errors: "Fehler"
+        saving: "Ergebnisse werden gespeichert ..."
+        finished: "Test beendet! Das vom Server berechnete Ergebnis wird unten angezeigt."
+        save_failed: "Das Ergebnis konnte nicht bestätigt werden. Bitte lade die Seite neu, bevor du es erneut versuchst."
+        colors:
+          red: "Rot"
+          green: "Grün"
+          blue: "Blau"
+          yellow: "Gelb"
+        stimulus_words:
+          red: "rot"
+          green: "grün"
+          blue: "blau"
+          yellow: "gelb"
+        secondary_label: "Fehler"
+        condition_results: "Ergebnisse nach Bedingung"
+        conditions:
+          congruent: "Kongruent"
+          incongruent: "Inkongruent"
+          neutral: "Neutral"
+        median_rt: "Median der korrekten Reaktionszeit"
+        accuracy: "Genauigkeit"
+        correct_responses: "Richtig"
+        incorrect_responses: "Falsch"
+        errors_count: "Fehler insgesamt"
+        omissions: "Auslassungen"
+        contrasts: "Reaktionszeit-Kontraste"
+        stroop_interference_ms: "Interferenz (inkongruent − neutral)"
+        stroop_facilitation_ms: "Erleichterung (neutral − kongruent)"
+        stroop_effect_ms: "Stroop-Effekt (inkongruent − kongruent)"
+        contrast_threshold: "Kontraste werden nur angezeigt, wenn jede Bedingung mindestens 10 richtige Antworten hat."

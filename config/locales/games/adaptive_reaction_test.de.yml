@@ -1,0 +1,28 @@
+de:
+  games:
+    adaptive_reaction_test:
+      title: "Adaptiver Reaktionstest"
+      description: "Reagiere so schnell wie möglich, während sich die Tastenregel zwischen den Abschnitten ändert."
+      ui:
+        title: "Adaptiver Reaktionstest"
+        press_start: "Drücke auf „Start“"
+        start: "Start"
+        get_ready: "Mach dich bereit ..."
+        saving: "Ergebnisse werden gespeichert ..."
+        finished: "Test abgeschlossen!"
+        save_failed: "Das Ergebnis konnte nicht bestätigt werden. Bitte lade die Seite neu, bevor du es erneut versuchst."
+        part_intro: "Teil %{part} von %{total}. Lies die Regel und drücke dann auf „Beginnen“."
+        part: "Teil %{part} von %{total}"
+        rule: "Regel: Rot ist %{red}, Grün ist %{green}"
+        begin_part: "Beginnen"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "Fehler"
+        results_title: "Ergebnisse nach Phase"
+        phase_header: "Phase"
+        phase: "Phase %{phase}"
+        median_rt: "Median der korrekten Reaktionszeit"
+        correct_responses: "Richtige Antworten"
+        errors: "Fehler"
+        interpretation: "In Phase 2 ist die Zuordnung umgekehrt; in Phase 1 und 3 gilt dieselbe Zuordnung. Unterschiede können durch Regelumkehr, Übung, Reihenfolge oder Ermüdung entstehen. Sie messen nicht isoliert die Aufgabenumschaltung oder kognitive Flexibilität."
