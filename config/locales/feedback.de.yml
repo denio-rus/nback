@@ -1,0 +1,20 @@
+de:
+  feedback:
+    thanks: "Danke, deine Nachricht ist eingegangen."
+    rate_limited: "Zu viele Nachrichten. Bitte versuche es später erneut."
+    kinds:
+      bug: "Etwas funktioniert nicht"
+      idea: "Eine Idee"
+      other: "Etwas anderes"
+  feedback_messages:
+    new:
+      title: "Feedback"
+      privacy: "Bitte gib keine personenbezogenen Daten an. Die Nachricht ist anonym: Wir speichern nicht, wer sie gesendet hat."
+      kind: "Worum geht es?"
+      body: "Deine Nachricht"
+      submit: "Senden"
+  activerecord:
+    attributes:
+      feedback_message:
+        body: "Nachricht"
+        kind: "Typ"
