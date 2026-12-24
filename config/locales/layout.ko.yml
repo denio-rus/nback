@@ -1,0 +1,20 @@
+ko:
+  layout:
+    nav:
+      games: "테스트"
+      profile: "프로필"
+      sign_out: "로그아웃"
+      sign_in: "로그인"
+      sign_up: "가입"
+      admin_users: "사용자"
+      admin_feedback: "피드백"
+      admin_articles: "아티클 편집기"
+      about: "소개"
+      news: "뉴스"
+      articles: "아티클"
+    mobile_menu:
+      open: "탐색 메뉴 열기"
+      close: "탐색 메뉴 닫기"
+      preferences: "환경설정"
+      account: "계정"
+      change_language: "언어 변경"
