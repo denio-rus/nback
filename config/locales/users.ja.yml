@@ -1,0 +1,12 @@
+ja:
+  users:
+    show:
+      title: "プロフィール"
+      nickname: "ニックネーム"
+      destroy: "アカウントを削除"
+      destroy_hint: "アカウント、すべてのテスト結果、事前メモが削除されます。この操作は取り消せません。"
+      password_placeholder: "パスワード"
+      confirm_destroy: "アカウントとすべての結果を削除しますか？"
+    destroy:
+      success: "アカウントを削除しました。"
+      wrong_password: "パスワードが正しくありません。何も削除されていません。"
