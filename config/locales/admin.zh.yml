@@ -1,0 +1,57 @@
+zh:
+  admin:
+    forbidden: "访问被拒绝"
+    feedback_messages:
+      index:
+        title: "反馈"
+        note: "按最新时间排序，最多显示 %{limit} 条。留言均为匿名。"
+        empty: "暂无留言。"
+        destroy: "删除"
+        confirm: "确定删除这条留言吗？"
+      destroyed: "留言已删除。"
+    articles:
+      created: "文章已保存。"
+      updated: "文章已更新。"
+      destroyed: "文章已删除。"
+      back: "返回列表"
+      kinds:
+        article: "文章"
+        news: "新闻"
+      statuses:
+        draft: "草稿"
+        scheduled: "已安排发布"
+        published: "已发布"
+      index:
+        title: "文章与新闻"
+        new: "新建文章"
+        edit: "编辑"
+        destroy: "删除"
+        confirm: "确定删除这篇文章及其所有译文吗？"
+        empty: "暂无文章。"
+      new:
+        title: "新建文章"
+      edit:
+        title: "编辑文章"
+      form:
+        submit: "保存"
+        slug_hint: "使用小写拉丁字母、数字和连字符。它将成为页面地址。"
+        markdown_hint: "文本使用 Markdown 格式：## 标题、**粗体**、*斜体*、[链接](https://example.com)、- 列表项。不显示原始 HTML。"
+        optional_language: "可选。如果此语言留空，访客将看到英文内容。"
+        errors:
+          one: "有 1 个错误，文章无法保存："
+          other: "有 %{count} 个错误，文章无法保存："
+  activerecord:
+    attributes:
+      article:
+        slug: "固定链接"
+        kind: "类型"
+        publish: "已发布"
+        translations: "文本"
+      article/translations:
+        title: "标题"
+        body: "正文"
+        locale: "语言"
+      article_translation:
+        title: "标题"
+        body: "正文"
+        locale: "语言"
