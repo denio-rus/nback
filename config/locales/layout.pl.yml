@@ -1,0 +1,20 @@
+pl:
+  layout:
+    nav:
+      games: "Testy"
+      profile: "Profil"
+      sign_out: "Wyloguj się"
+      sign_in: "Zaloguj się"
+      sign_up: "Zarejestruj się"
+      admin_users: "Użytkownicy"
+      admin_feedback: "Opinie"
+      admin_articles: "Edytor artykułów"
+      about: "O projekcie"
+      news: "Aktualności"
+      articles: "Artykuły"
+    mobile_menu:
+      open: "Otwórz menu nawigacyjne"
+      close: "Zamknij menu nawigacyjne"
+      preferences: "Preferencje"
+      account: "Konto"
+      change_language: "Zmień język"

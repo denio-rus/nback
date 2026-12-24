@@ -1,0 +1,20 @@
+pl:
+  feedback:
+    thanks: "Dziękujemy, Twoja wiadomość została wysłana."
+    rate_limited: "Wysłano zbyt wiele wiadomości. Spróbuj ponownie później."
+    kinds:
+      bug: "Coś nie działa"
+      idea: "Pomysł"
+      other: "Inne"
+  feedback_messages:
+    new:
+      title: "Opinie"
+      privacy: "Nie podawaj danych osobowych. Wiadomość jest anonimowa — nie zapisujemy informacji o nadawcy."
+      kind: "Temat"
+      body: "Twoja wiadomość"
+      submit: "Wyślij"
+  activerecord:
+    attributes:
+      feedback_message:
+        body: "Wiadomość"
+        kind: "Typ"

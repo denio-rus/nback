@@ -25,6 +25,21 @@
       }
     }
   },
+  pl: {
+    i18n: {
+      plural: {
+        keys: %i[one few many other],
+        rule: lambda do |count|
+          n = count.to_i.abs
+          if count != n then :other
+          elsif n == 1 then :one
+          elsif (2..4).cover?(n % 10) && !(12..14).cover?(n % 100) then :few
+          else :many
+          end
+        end
+      }
+    }
+  },
   fr: {
     i18n: {
       plural: {

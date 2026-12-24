@@ -1,0 +1,7 @@
+pl:
+  themes:
+    label: "Motyw kolorystyczny"
+    light: "Jasny"
+    dark: "Ciemny"
+    switch_to_light: "Przełącz na jasny motyw"
+    switch_to_dark: "Przełącz na ciemny motyw"

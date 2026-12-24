@@ -1,0 +1,5 @@
+pl:
+  email_confirmations:
+    show:
+      confirmed: "Twój adres e-mail został potwierdzony."
+      invalid: "Ten link potwierdzający jest nieprawidłowy lub wygasł. Zarejestruj się ponownie."

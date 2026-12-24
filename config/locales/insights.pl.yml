@@ -1,0 +1,51 @@
+pl:
+  layout:
+    nav:
+      insights: "Moje trendy"
+  games:
+    categories:
+      perception: "Percepcja"
+      executive: "Funkcje wykonawcze"
+      memory: "Pamięć"
+      metacognition: "Metapoznanie"
+      vigilance: "Czujność"
+  insights:
+    no_metric: "Brak wyników"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}; %{second_label}: %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "liczba"
+    same_device_note: "Porównuj testy wykonane na tym samym urządzeniu"
+    summary:
+      count:
+        one: "%{count} wykonanie"
+        few: "%{count} wykonania"
+        many: "%{count} wykonań"
+        other: "%{count} wykonania"
+      full: "%{count_text}, mediana %{median}, zakres od %{min} do %{max}"
+    index:
+      title: "Moje trendy"
+      intro: "Tylko Ty widzisz te wykresy. Wybierz test, aby zobaczyć swoje wyniki w czasie."
+      no_plays: "Nie wykonano jeszcze żadnych testów"
+      open: "Otwórz"
+    show:
+      title: "Moje trendy: %{game}"
+      no_points: "Nie wykonano jeszcze tego testu. Wykonaj go, a wykres pojawi się tutaj."
+      all: "Wszystkie wykonania"
+      all_hint: "Jeden punkt odpowiada jednemu wykonaniu. Otwórz punkt, aby zobaczyć szczegóły. Oś pionowa: wynik, %{unit}."
+      date_axis: "Data"
+      sleep: "Liczba godzin snu a wynik"
+      sleep_axis: "Godziny snu"
+      flags: "Według notatki przed testem"
+      flags_hint: "Uwzględniono tylko wykonania z notatką. Koło: dany czynnik występował. Romb: nie występował."
+      flag_with: "Z czynnikiem „%{flag}”: %{summary}"
+      flag_without: "Bez czynnika „%{flag}”: %{summary}"
+      phases: "Według pory dnia"
+      phase_line: "%{phase}: %{summary}"
+      back: "Wszystkie testy"
+      point_title: "%{date}: %{value}"

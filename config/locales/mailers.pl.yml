@@ -1,0 +1,14 @@
+pl:
+  mailers:
+    passwords:
+      reset:
+        subject: "Zresetuj hasło"
+        intro: "Możesz zresetować hasło na stronie"
+        link_text: "strona resetowania hasła"
+        expires: "Ten link wygaśnie za %{time}."
+    registrations:
+      confirm:
+        subject: "Potwierdź swój adres e-mail"
+        intro: "Aby dokończyć rejestrację, otwórz"
+        link_text: "strona potwierdzenia"
+        expires: "Ten link wygaśnie za %{time}."

@@ -1,0 +1,28 @@
+pl:
+  games:
+    adaptive_reaction_test:
+      title: "Adaptacyjny test czasu reakcji"
+      description: "Odpowiadaj jak najszybciej, gdy reguła przypisana do przycisków zmienia się między częściami testu."
+      ui:
+        title: "Adaptacyjny test czasu reakcji"
+        press_start: "Naciśnij „Start”"
+        start: "Start"
+        get_ready: "Przygotuj się..."
+        saving: "Zapisywanie wyników..."
+        finished: "Test zakończony!"
+        save_failed: "Nie udało się potwierdzić wyniku. Odśwież stronę przed ponowną próbą."
+        part_intro: "Część %{part} z %{total}. Przeczytaj regułę, a następnie naciśnij Rozpocznij."
+        part: "Część %{part} z %{total}"
+        rule: "Zasada: czerwony oznacza %{red}, zielony oznacza %{green}"
+        begin_part: "Rozpocznij"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "błędy"
+        results_title: "Wyniki według faz"
+        phase_header: "Faza"
+        phase: "Faza %{phase}"
+        median_rt: "Mediana czasu poprawnej reakcji"
+        correct_responses: "Poprawne odpowiedzi"
+        errors: "Błędy"
+        interpretation: "W fazie 2 przyporządkowanie jest odwrócone; fazy 1 i 3 używają tej samej reguły. Różnice mogą wynikać z odwrócenia reguły, treningu, kolejności lub zmęczenia; nie są odrębną miarą przełączania zadań ani elastyczności poznawczej."

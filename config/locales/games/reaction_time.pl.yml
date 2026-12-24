@@ -1,0 +1,24 @@
+pl:
+  games:
+    reaction_time:
+      title: "Prosty czas reakcji"
+      description: "Naciśnij spację lub kliknij okrąg, gdy tylko zmieni kolor na zielony."
+      ui:
+        title: "Prosty czas reakcji"
+        press_start: "Kliknij, aby rozpocząć"
+        response: "Kliknij, gdy okrąg zmieni kolor na zielony"
+        start: "Start"
+        get_ready: "Przygotuj się..."
+        measured_ready: "Gotowość"
+        practice_trial: "Próba treningowa %{current} / %{total}"
+        practice_valid: "Gotowy(-a)"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} ms"
+        trial_missed: "Pominięto"
+        trial_false_start: "Przedwczesna reakcja"
+        saving: "Zapisywanie..."
+        finished: "Test zakończony!"
+        save_failed: "Nie udało się potwierdzić zapisania wyniku. Sprawdź historię przed rozpoczęciem kolejnego testu."
+        secondary_label: "błędy"
+        misses_label: "pominięcia"
+        false_starts_label: "przedwczesne reakcje"

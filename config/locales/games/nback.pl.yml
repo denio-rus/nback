@@ -1,0 +1,23 @@
+pl:
+  games:
+    nback:
+      title: "N-Back"
+      description: "Odpowiadaj tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa kroki wcześniej. Test obejmuje 50 bodźców, w tym 12 celów."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "Naciśnij przycisk „Pasuje” tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa bodźce wcześniej. Dwa pierwsze bodźce nie mogą być celami."
+        press_start: "Naciśnij „Start”"
+        start: "Start"
+        match: "Pasuje"
+        started: "Test się rozpoczął..."
+        hits: "Trafienia"
+        misses: "Pominięcia"
+        false_alarms: "Fałszywe alarmy"
+        saving: "Zapisywanie wyników..."
+        finished: "Koniec testu! Poniżej znajduje się wynik obliczony przez serwer."
+        submission_failed: "Nie udało się potwierdzić wyniku. Odśwież stronę przed ponowną próbą."
+        results: "Wyniki"
+        hit_rate: "Odsetek trafień"
+        false_alarm_rate: "Odsetek fałszywych alarmów"
+        denominator_note: "Wskaźniki są obliczane na podstawie %{targets} prób z celem i %{non_targets} prób bez celu."
+        secondary_label: "odsetek fałszywych alarmów"

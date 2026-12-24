@@ -1,0 +1,42 @@
+pl:
+  games:
+    stroop_test:
+      title: "Test Stroopa"
+      description: "Naciśnij przycisk odpowiadający kolorowi tuszu, niezależnie od treści słowa."
+      ui:
+        title: "Test Stroopa"
+        press_start: "Naciśnij „Start”"
+        start: "Start"
+        started: "Test się rozpoczął..."
+        correct: "Poprawne"
+        errors: "Błędy"
+        saving: "Zapisywanie wyników..."
+        finished: "Koniec testu! Poniżej znajduje się wynik obliczony przez serwer."
+        save_failed: "Nie udało się potwierdzić wyniku. Odśwież stronę przed ponowną próbą."
+        colors:
+          red: "Czerwony"
+          green: "Zielony"
+          blue: "Niebieski"
+          yellow: "Żółty"
+        stimulus_words:
+          red: "czerwony"
+          green: "zielony"
+          blue: "niebieski"
+          yellow: "żółty"
+        secondary_label: "błędy"
+        condition_results: "Wyniki według warunku"
+        conditions:
+          congruent: "Zgodny"
+          incongruent: "Niezgodny"
+          neutral: "Neutralny"
+        median_rt: "Mediana czasu poprawnej reakcji"
+        accuracy: "Dokładność"
+        correct_responses: "Poprawne"
+        incorrect_responses: "Niepoprawne"
+        errors_count: "Łączna liczba błędów"
+        omissions: "Brak odpowiedzi"
+        contrasts: "Różnice czasów reakcji"
+        stroop_interference_ms: "Interferencja (niezgodny − neutralny)"
+        stroop_facilitation_ms: "Ułatwienie (neutralny − zgodny)"
+        stroop_effect_ms: "Efekt Stroopa (niezgodny − zgodny)"
+        contrast_threshold: "Różnice są pokazywane tylko wtedy, gdy w każdym warunku jest co najmniej 10 poprawnych odpowiedzi."

@@ -1,0 +1,24 @@
+pl:
+  game_sessions:
+    show:
+      check_in: "Twoja notatka przed testem"
+      check_in_sleep: "Sen: %{hours} godz."
+      check_in_day_phase: "Pora dnia: %{phase}"
+      check_in_flags: "Czynniki: %{flags}"
+      blocks: "Podział na bloki"
+      block: "Blok %{label}: mediana %{median} ms, błędy: %{errors}"
+      block_no_median: "Blok %{label}: brak poprawnych odpowiedzi z pomiarem czasu, błędy: %{errors}"
+      block_empty: "Blok %{label}: brak prób"
+      part: "Część %{label}: mediana %{median} ms, błędy: %{errors}"
+      part_no_median: "Część %{label}: brak poprawnych odpowiedzi z pomiarem czasu, błędy: %{errors}"
+      part_empty: "Część %{label}: brak prób"
+      strip: "Wszystkie próby w kolejności"
+      strip_legend: "Koło: poprawna odpowiedź. Kwadrat: błędna odpowiedź. Kreska: brak odpowiedzi."
+      outcome:
+        correct: "Próba %{n}: poprawna odpowiedź"
+        wrong: "Próba %{n}: błędna odpowiedź"
+        miss: "Próba %{n}: brak odpowiedzi"
+      back: "Wróć do testu"
+    result:
+      repeat: "Powtórz test"
+      back_to_games: "← Wróć do testów"
