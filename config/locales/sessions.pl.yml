@@ -1,0 +1,12 @@
+pl:
+  sessions:
+    new:
+      title: "Logowanie"
+      nickname_placeholder: "Wpisz swój pseudonim"
+      password_placeholder: "Wpisz hasło"
+      submit: "Zaloguj się"
+      forgot_password: "Nie pamiętasz hasła?"
+    create:
+      invalid: "Spróbuj użyć innego pseudonimu lub hasła."
+      unconfirmed: "Najpierw potwierdź swój adres e-mail, klikając link w wysłanej przez nas wiadomości."
+    rate_limited: "Spróbuj ponownie później."
