@@ -1,0 +1,24 @@
+ja:
+  games:
+    reaction_time:
+      title: "単純反応時間"
+      description: "円が緑色に変わったら、スペースキーを押すか円をクリックしてください。"
+      ui:
+        title: "単純反応時間"
+        press_start: "クリックして開始"
+        response: "円が緑色になったらクリック"
+        start: "開始"
+        get_ready: "準備してください..."
+        measured_ready: "準備してください"
+        practice_trial: "練習 %{current} / %{total}"
+        practice_valid: "準備完了"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} ms"
+        trial_missed: "無反応"
+        trial_false_start: "早押し"
+        saving: "保存しています..."
+        finished: "テストが終了しました！"
+        save_failed: "結果が保存されたことを確認できませんでした。次のテストを始める前に履歴を確認してください。"
+        secondary_label: "エラー"
+        misses_label: "無反応"
+        false_starts_label: "早押し"
