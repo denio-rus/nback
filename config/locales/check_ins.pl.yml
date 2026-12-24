@@ -1,0 +1,29 @@
+pl:
+  game_sessions:
+    new:
+      title: "Zanim zaczniesz"
+  check_ins:
+    form:
+      title: "Jak się teraz czujesz?"
+      why: "Wszystkie pola są opcjonalne. Notatka może pomóc lepiej zrozumieć Twoje osobiste wykresy, ale możesz ją pominąć jednym kliknięciem."
+      sleep_hours: "Liczba godzin snu ostatniej nocy"
+      day_phase: "Pora dnia"
+      flags: "Czy dotyczy Cię któryś z tych czynników?"
+      start: "Rozpocznij z notatką"
+      skip: "Pomiń"
+      errors:
+        sleep_hours: "Liczba godzin snu musi być liczbą od 0 do 24."
+        day_phase: "Wybierz jedną z podanych pór dnia."
+        flags: "Nie udało się zapisać wyborów. Spróbuj ponownie."
+        user: "Nie udało się zapisać notatki. Spróbuj ponownie."
+    day_phases:
+      morning: "Rano"
+      day: "Dzień"
+      evening: "Wieczór"
+      night: "Noc"
+    flags:
+      alcohol: "Alkohol"
+      meds: "Leki"
+      illness: "Złe samopoczucie"
+      hungry: "Głód"
+      rested: "Wypoczęty(-a)"
