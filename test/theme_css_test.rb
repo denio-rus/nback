@@ -11,7 +11,7 @@ class ThemeCssTest < ActiveSupport::TestCase
 
   def palette_block(palette, dark: false)
     selector = dark ? %Q(html[data-theme="dark"][data-palette="#{palette}"]) : %Q(html[data-palette="#{palette}"])
-    CSS[ /#{Regexp.escape(selector)}\s*\{(.*?)\}/m, 1 ]
+    CSS[/#{Regexp.escape(selector)}\s*\{(.*?)\}/m, 1]
   end
 
   def theme_theme_block = CSS[/@theme inline\s*\{(.*?)\n\}/m, 1]
