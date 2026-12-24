@@ -1,0 +1,21 @@
+zh:
+  registrations:
+    new:
+      title: "注册"
+    form:
+      nickname: "昵称"
+      nickname_hint: "为保护隐私，建议使用虚构的名字。"
+      email: "邮箱"
+      email_hint: "邮箱仅用于确认地址，之后只用于重置密码。我们不会保存邮箱原文。"
+      email_confirmation: "再次输入邮箱"
+      password: "密码"
+      password_confirmation: "再次输入密码"
+      submit: "注册"
+      errors_header:
+        one: "有 1 个错误，无法保存："
+        other: "有 %{count} 个错误，无法保存："
+    check_mail:
+      title: "请查收邮件"
+      body: "我们已向你提供的地址发送链接。请点击链接完成注册。"
+      hint: "链接有效期为 24 小时。如果没有收到邮件，请使用相同地址重新注册。"
+    rate_limited: "请稍后再试。"
