@@ -1,0 +1,13 @@
+ja:
+  articles:
+    read_more: "続きを読む"
+    fallback_notice: "この文章はまだお使いの言語に翻訳されていません。英語版を表示しています。"
+    index:
+      title:
+        article: "記事"
+        news: "ニュース"
+      empty: "コンテンツはまだありません。"
+    show:
+      back:
+        article: "すべての記事"
+        news: "すべてのニュース"
