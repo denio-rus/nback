@@ -1,0 +1,23 @@
+zh:
+  games:
+    nback:
+      title: "N-Back 测试"
+      description: "仅当当前数字与前两步显示的数字相同时作出反应。测试包含 50 个刺激，其中有 12 个目标。"
+      ui:
+        title: "N-Back（N=%{n}）"
+        instructions: "仅当当前数字与前两个刺激中显示的数字相同时，点击“匹配”。前两个刺激不会是目标。"
+        press_start: "点击“开始”"
+        start: "开始"
+        match: "匹配"
+        started: "测试已开始……"
+        hits: "命中"
+        misses: "漏报"
+        false_alarms: "误报"
+        saving: "正在保存结果……"
+        finished: "测试结束！下方显示由服务器计算的结果。"
+        submission_failed: "无法确认结果。请重新加载页面后再试。"
+        results: "表现"
+        hit_rate: "命中率"
+        false_alarm_rate: "误报率"
+        denominator_note: "比率分别以 %{targets} 次目标试次和 %{non_targets} 次非目标试次为分母。"
+        secondary_label: "误报率"
