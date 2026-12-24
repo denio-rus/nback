@@ -3,9 +3,9 @@
 /*
  * Color roles. Games and pages use only these utilities (bg-surface, text-ink,
  * bg-accent, text-stimulus-red, ...), never palette colors, so adding a theme
- * means adding one [data-theme="..."] block below and nothing else.
+ * means adding one palette entry and paired light/dark accent blocks below.
  *
- * A theme must define every role; test/theme_css_test.rb checks this.
+ * Every palette must define light and dark accents; theme roles remain independent.
  */
 @theme inline {
   --color-surface: var(--surface);
@@ -67,4 +67,179 @@
 body {
   background-color: var(--surface);
   color: var(--ink);
+}
+
+
+/* ocean-pastel */
+html[data-palette="ocean-pastel"] {
+  --accent: oklch(0.50 0.14 225);
+  --accent-secondary: oklch(0.52 0.14 190);
+}
+
+html[data-theme="dark"][data-palette="ocean-pastel"] {
+  --accent: oklch(0.72 0.14 225);
+  --accent-secondary: oklch(0.72 0.14 190);
+}
+
+
+/* ocean-vivid */
+html[data-palette="ocean-vivid"] {
+  --accent: oklch(0.50 0.22 225);
+  --accent-secondary: oklch(0.52 0.22 190);
+}
+
+html[data-theme="dark"][data-palette="ocean-vivid"] {
+  --accent: oklch(0.72 0.22 225);
+  --accent-secondary: oklch(0.72 0.22 190);
+}
+
+
+/* forest-pastel */
+html[data-palette="forest-pastel"] {
+  --accent: oklch(0.50 0.13 150);
+  --accent-secondary: oklch(0.52 0.13 105);
+}
+
+html[data-theme="dark"][data-palette="forest-pastel"] {
+  --accent: oklch(0.72 0.13 150);
+  --accent-secondary: oklch(0.72 0.13 105);
+}
+
+
+/* forest-vivid */
+html[data-palette="forest-vivid"] {
+  --accent: oklch(0.50 0.21 150);
+  --accent-secondary: oklch(0.52 0.21 105);
+}
+
+html[data-theme="dark"][data-palette="forest-vivid"] {
+  --accent: oklch(0.72 0.21 150);
+  --accent-secondary: oklch(0.72 0.21 105);
+}
+
+
+/* lavender-pastel */
+html[data-palette="lavender-pastel"] {
+  --accent: oklch(0.50 0.14 285);
+  --accent-secondary: oklch(0.52 0.14 320);
+}
+
+html[data-theme="dark"][data-palette="lavender-pastel"] {
+  --accent: oklch(0.72 0.14 285);
+  --accent-secondary: oklch(0.72 0.14 320);
+}
+
+
+/* lavender-vivid */
+html[data-palette="lavender-vivid"] {
+  --accent: oklch(0.50 0.22 285);
+  --accent-secondary: oklch(0.52 0.22 320);
+}
+
+html[data-theme="dark"][data-palette="lavender-vivid"] {
+  --accent: oklch(0.72 0.22 285);
+  --accent-secondary: oklch(0.72 0.22 320);
+}
+
+
+/* peach-pastel */
+html[data-palette="peach-pastel"] {
+  --accent: oklch(0.50 0.14 42);
+  --accent-secondary: oklch(0.52 0.14 18);
+}
+
+html[data-theme="dark"][data-palette="peach-pastel"] {
+  --accent: oklch(0.72 0.14 42);
+  --accent-secondary: oklch(0.72 0.14 18);
+}
+
+
+/* peach-vivid */
+html[data-palette="peach-vivid"] {
+  --accent: oklch(0.50 0.22 42);
+  --accent-secondary: oklch(0.52 0.22 18);
+}
+
+html[data-theme="dark"][data-palette="peach-vivid"] {
+  --accent: oklch(0.72 0.22 42);
+  --accent-secondary: oklch(0.72 0.22 18);
+}
+
+
+/* pink-pastel */
+html[data-palette="pink-pastel"] {
+  --accent: oklch(0.50 0.14 350);
+  --accent-secondary: oklch(0.52 0.14 325);
+}
+
+html[data-theme="dark"][data-palette="pink-pastel"] {
+  --accent: oklch(0.72 0.14 350);
+  --accent-secondary: oklch(0.72 0.14 325);
+}
+
+
+/* pink-vivid */
+html[data-palette="pink-vivid"] {
+  --accent: oklch(0.50 0.23 350);
+  --accent-secondary: oklch(0.52 0.23 325);
+}
+
+html[data-theme="dark"][data-palette="pink-vivid"] {
+  --accent: oklch(0.72 0.23 350);
+  --accent-secondary: oklch(0.72 0.23 325);
+}
+
+
+.palette-swatch {
+  background: linear-gradient(135deg, var(--palette-swatch-start), var(--palette-swatch-end));
+}
+
+.palette-swatch[data-palette-swatch="ocean-pastel"] {
+  --palette-swatch-start: #8fc5e8;
+  --palette-swatch-end: #8ed8ca;
+}
+
+.palette-swatch[data-palette-swatch="ocean-vivid"] {
+  --palette-swatch-start: #176bd1;
+  --palette-swatch-end: #00a98f;
+}
+
+.palette-swatch[data-palette-swatch="forest-pastel"] {
+  --palette-swatch-start: #9bc9ad;
+  --palette-swatch-end: #c3cf8f;
+}
+
+.palette-swatch[data-palette-swatch="forest-vivid"] {
+  --palette-swatch-start: #13834d;
+  --palette-swatch-end: #78a817;
+}
+
+.palette-swatch[data-palette-swatch="lavender-pastel"] {
+  --palette-swatch-start: #b7a3e6;
+  --palette-swatch-end: #dfa5d1;
+}
+
+.palette-swatch[data-palette-swatch="lavender-vivid"] {
+  --palette-swatch-start: #7540c5;
+  --palette-swatch-end: #cb3b9e;
+}
+
+.palette-swatch[data-palette-swatch="peach-pastel"] {
+  --palette-swatch-start: #f1bd91;
+  --palette-swatch-end: #eea18e;
+}
+
+.palette-swatch[data-palette-swatch="peach-vivid"] {
+  --palette-swatch-start: #d9852c;
+  --palette-swatch-end: #e66d50;
+}
+
+.palette-swatch[data-palette-swatch="pink-pastel"] {
+  --palette-swatch-start: #e9a6bf;
+  --palette-swatch-end: #dba9dc;
+}
+
+.palette-swatch[data-palette-swatch="pink-vivid"] {
+  --palette-swatch-start: #d52e70;
+  --palette-swatch-end: #b832b8;
 }

@@ -24,4 +24,18 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     assert_no_selector "nav details[open]", visible: true
     assert_equal summary.native, page.driver.browser.switch_to.active_element
   end
+
+  test "selected palette is applied and persists across page navigation" do
+    page.driver.browser.manage.window.resize_to(1440, 900)
+    visit games_path(locale: :en)
+
+    find("nav details > summary", visible: true).click
+    find("nav [data-palette-value='pink-vivid']", visible: true).click
+
+    assert_selector "html[data-palette='pink-vivid']"
+    assert_equal "pink-vivid", page.evaluate_script("localStorage.getItem('palette')")
+
+    visit about_path(locale: :en)
+    assert_selector "html[data-palette='pink-vivid']"
+  end
 end

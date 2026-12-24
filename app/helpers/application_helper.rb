@@ -1,5 +1,10 @@
 module ApplicationHelper
-  # Color themes. A new theme is one [data-theme="..."] block in
-  # app/assets/tailwind/application.css, one entry here and one themes.<key> text.
   THEMES = %w[light dark].freeze
+  PALETTES = [
+    "ocean-pastel", "ocean-vivid",
+    "forest-pastel", "forest-vivid",
+    "lavender-pastel", "lavender-vivid",
+    "peach-pastel", "peach-vivid",
+    "pink-pastel", "pink-vivid"
+  ].freeze
 end

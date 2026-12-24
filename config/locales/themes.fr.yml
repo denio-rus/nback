@@ -1,0 +1,19 @@
+fr:
+  themes:
+    label: "Thème de couleur"
+    light: "Clair"
+    dark: "Sombre"
+    switch_to_light: "Passer au thème clair"
+    switch_to_dark: "Passer au thème sombre"
+  palettes:
+    label: "Palette de couleurs"
+    ocean-pastel: "Océan · Pastel"
+    ocean-vivid: "Océan · Vif"
+    forest-pastel: "Forêt · Pastel"
+    forest-vivid: "Forêt · Vif"
+    lavender-pastel: "Lavande · Pastel"
+    lavender-vivid: "Lavande · Vif"
+    peach-pastel: "Pêche · Pastel"
+    peach-vivid: "Pêche · Vif"
+    pink-pastel: "Rose · Pastel"
+    pink-vivid: "Rose · Vif"
