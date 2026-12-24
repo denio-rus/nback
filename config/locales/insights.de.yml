@@ -1,0 +1,49 @@
+de:
+  layout:
+    nav:
+      insights: "Meine Entwicklungen"
+  games:
+    categories:
+      perception: "Wahrnehmung"
+      executive: "Exekutive Funktionen"
+      memory: "Gedächtnis"
+      metacognition: "Metakognition"
+      vigilance: "Aufmerksamkeit"
+  insights:
+    no_metric: "Kein Ergebnis"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}; %{second_label}: %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "Anzahl"
+    same_device_note: "Vergleiche Durchläufe auf demselben Gerät"
+    summary:
+      count:
+        one: "%{count} Durchlauf"
+        other: "%{count} Durchläufe"
+      full: "%{count_text}, Median %{median}, Bereich %{min} bis %{max}"
+    index:
+      title: "Meine Entwicklungen"
+      intro: "Nur du kannst diese Diagramme sehen. Wähle einen Test, um deine Ergebnisse im Zeitverlauf zu sehen."
+      no_plays: "Noch keine Durchläufe"
+      open: "Öffnen"
+    show:
+      title: "Meine Entwicklungen: %{game}"
+      no_points: "Noch keine Durchläufe. Absolviere diesen Test, dann erscheint hier das Diagramm."
+      all: "Alle Durchläufe"
+      all_hint: "Ein Punkt entspricht einem Durchlauf. Öffne einen Punkt, um seine Details zu sehen. Vertikale Achse: Ergebnis, %{unit}."
+      date_axis: "Datum"
+      sleep: "Schlafdauer und Ergebnis"
+      sleep_axis: "Schlafstunden"
+      flags: "Nach Notiz vor dem Test"
+      flags_hint: "Berücksichtigt werden nur Durchläufe mit einer Notiz. Kreis: mit Angabe. Raute: ohne Angabe."
+      flag_with: "Mit „%{flag}“: %{summary}"
+      flag_without: "Ohne „%{flag}“: %{summary}"
+      phases: "Nach Tageszeit"
+      phase_line: "%{phase}: %{summary}"
+      back: "Alle Tests"
+      point_title: "%{date}: %{value}"
