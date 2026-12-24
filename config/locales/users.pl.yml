@@ -1,0 +1,12 @@
+pl:
+  users:
+    show:
+      title: "Profil"
+      nickname: "Pseudonim"
+      destroy: "Usuń konto"
+      destroy_hint: "Ta operacja usunie Twoje konto, wszystkie wyniki testów i notatki wstępne. Nie można jej cofnąć."
+      password_placeholder: "Twoje hasło"
+      confirm_destroy: "Usunąć konto i wszystkie jego wyniki?"
+    destroy:
+      success: "Konto zostało usunięte."
+      wrong_password: "Nieprawidłowe hasło. Nic nie zostało usunięte."
