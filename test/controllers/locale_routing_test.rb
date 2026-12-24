@@ -12,13 +12,13 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   end
 
   test "root picks the first supported language in the header" do
-    root_with "de,fr;q=0.8,pt-BR;q=0.5,ru;q=0.4"
+    root_with "de,fr-FR;q=0.8,pt-BR;q=0.5,ru;q=0.4"
 
-    assert_redirected_to "/pt/games"
+    assert_redirected_to "/fr/games"
   end
 
   test "root falls back to the default language for unknown languages" do
-    root_with "de-DE,fr;q=0.8"
+    root_with "de-DE,it;q=0.8"
 
     assert_redirected_to "/en/games"
   end
@@ -84,6 +84,9 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
 
     get "/pt/games"
     assert_select "html[lang=?]", "pt"
+
+    get "/fr/games"
+    assert_select "html[lang=?]", "fr"
   end
 
   test "language switcher shows the current language name and accessible choices" do
@@ -108,6 +111,11 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
 
     assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Alterar idioma", text: "Português", count: 2
     assert_select "nav a[href=?][lang='pt'][aria-current='true']", "/pt/games", text: "Português"
+
+    get "/fr/games"
+
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Changer de langue", text: "Français", count: 2
+    assert_select "nav a[href=?][lang='fr'][aria-current='true']", "/fr/games", text: "Français"
   end
 
   test "language switcher keeps the current page" do
