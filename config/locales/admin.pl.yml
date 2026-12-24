@@ -1,0 +1,59 @@
+pl:
+  admin:
+    forbidden: "Odmowa dostępu"
+    feedback_messages:
+      index:
+        title: "Opinie"
+        note: "Od najnowszych, maksymalnie %{limit} wiadomości. Wiadomości są anonimowe."
+        empty: "Nie ma jeszcze żadnych wiadomości."
+        destroy: "Usuń"
+        confirm: "Usunąć tę wiadomość?"
+      destroyed: "Wiadomość została usunięta."
+    articles:
+      created: "Artykuł został zapisany."
+      updated: "Artykuł został zaktualizowany."
+      destroyed: "Artykuł został usunięty."
+      back: "Wróć do listy"
+      kinds:
+        article: "Artykuł"
+        news: "Aktualności"
+      statuses:
+        draft: "Szkic"
+        scheduled: "Zaplanowany"
+        published: "Opublikowany"
+      index:
+        title: "Artykuły i aktualności"
+        new: "Nowy artykuł"
+        edit: "Edytuj"
+        destroy: "Usuń"
+        confirm: "Usunąć ten artykuł i wszystkie jego tłumaczenia?"
+        empty: "Nie ma jeszcze żadnych artykułów."
+      new:
+        title: "Nowy artykuł"
+      edit:
+        title: "Edytuj artykuł"
+      form:
+        submit: "Zapisz"
+        slug_hint: "Małe litery alfabetu łacińskiego, cyfry i myślniki. Ta wartość stanie się adresem strony."
+        markdown_hint: "Treść jest zapisywana w Markdown: ## nagłówek, **pogrubienie**, *kursywa*, [tekst](https://example.com), - element listy. Surowy HTML nie jest wyświetlany."
+        optional_language: "Opcjonalne. Jeśli to pole pozostanie puste, odwiedzający zobaczą tekst w języku angielskim."
+        errors:
+          one: "1 błąd uniemożliwił zapisanie artykułu:"
+          few: "%{count} błędy uniemożliwiły zapisanie artykułu:"
+          many: "%{count} błędów uniemożliwiło zapisanie artykułu:"
+          other: "%{count} błędu uniemożliwiło zapisanie artykułu:"
+  activerecord:
+    attributes:
+      article:
+        slug: "Adres"
+        kind: "Typ"
+        publish: "Opublikowany"
+        translations: "Tłumaczenia"
+      article/translations:
+        title: "Tytuł"
+        body: "Treść"
+        locale: "Język"
+      article_translation:
+        title: "Tytuł"
+        body: "Treść"
+        locale: "Język"
