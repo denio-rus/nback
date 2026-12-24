@@ -1,0 +1,24 @@
+de:
+  game_sessions:
+    show:
+      check_in: "Deine Notiz vor dem Test"
+      check_in_sleep: "Schlaf: %{hours} Std."
+      check_in_day_phase: "Tageszeit: %{phase}"
+      check_in_flags: "Angaben: %{flags}"
+      blocks: "Nach Blöcken"
+      block: "Block %{label}: Median %{median} ms, Fehler %{errors}"
+      block_no_median: "Block %{label}: keine korrekten Antworten mit Zeitmessung, Fehler %{errors}"
+      block_empty: "Block %{label}: keine Versuche"
+      part: "Teil %{label}: Median %{median} ms, Fehler %{errors}"
+      part_no_median: "Teil %{label}: keine korrekten Antworten mit Zeitmessung, Fehler %{errors}"
+      part_empty: "Teil %{label}: keine Versuche"
+      strip: "Alle Versuche in Reihenfolge"
+      strip_legend: "Kreis: richtige Antwort. Quadrat: falsche Antwort. Strich: keine Antwort."
+      outcome:
+        correct: "Versuch %{n}: richtige Antwort"
+        wrong: "Versuch %{n}: falsche Antwort"
+        miss: "Versuch %{n}: keine Antwort"
+      back: "Zurück zum Test"
+    result:
+      repeat: "Test wiederholen"
+      back_to_games: "← Zurück zu den Tests"
