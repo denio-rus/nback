@@ -7,6 +7,7 @@ id:
     switch_to_dark: "Beralih ke tema gelap"
   palettes:
     label: "Palet warna"
+    appearance: "Tampilan"
     ocean-pastel: "Laut · Pastel"
     ocean-vivid: "Laut · Cerah"
     forest-pastel: "Hutan · Pastel"
