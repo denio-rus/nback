@@ -1,0 +1,7 @@
+ko:
+  games:
+    index:
+      start: "시작"
+      details: "자세히"
+    show:
+      play: "실행"
