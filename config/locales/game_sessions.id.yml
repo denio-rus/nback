@@ -1,0 +1,24 @@
+id:
+  game_sessions:
+    show:
+      check_in: "Catatan sebelum tes"
+      check_in_sleep: "Tidur: %{hours} jam"
+      check_in_day_phase: "Waktu: %{phase}"
+      check_in_flags: "Kondisi: %{flags}"
+      blocks: "Per bagian"
+      block: "Bagian %{label}: median %{median} ms, kesalahan: %{errors}"
+      block_no_median: "Bagian %{label}: tidak ada respons benar yang memiliki waktu, kesalahan: %{errors}"
+      block_empty: "Bagian %{label}: tidak ada percobaan"
+      part: "Bagian %{label}: median %{median} ms, kesalahan: %{errors}"
+      part_no_median: "Bagian %{label}: tidak ada respons benar yang memiliki waktu, kesalahan: %{errors}"
+      part_empty: "Bagian %{label}: tidak ada percobaan"
+      strip: "Semua percobaan secara berurutan"
+      strip_legend: "Lingkaran: jawaban benar. Persegi: jawaban salah. Garis: tidak ada respons."
+      outcome:
+        correct: "Percobaan %{n}: jawaban benar"
+        wrong: "Percobaan %{n}: jawaban salah"
+        miss: "Percobaan %{n}: tidak ada respons"
+      back: "Kembali ke tes"
+    result:
+      repeat: "Ulangi tes"
+      back_to_games: "← Kembali ke daftar tes"
