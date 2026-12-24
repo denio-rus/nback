@@ -43,13 +43,13 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(390, 844)
     visit games_path(locale: :en)
 
-    appearance = find("nav details[data-mobile-appearance] > summary", visible: true)
-    assert_no_selector "nav details[data-mobile-appearance] [data-palette-value]", visible: true
+    appearance = find("nav details[data-controller="preferences-menu"] > summary", visible: true)
+    assert_no_selector "nav details[data-controller="preferences-menu"] [data-palette-value]", visible: true
 
-    appearance.click
-    assert_selector "nav details[data-mobile-appearance] [data-palette-value=\"pink-vivid\"]", visible: true
+    palette_menu.click
+    assert_selector "nav details[data-controller="preferences-menu"] [data-palette-value=\"pink-vivid\"]", visible: true
 
-    find("nav details[data-mobile-appearance] [data-palette-value=\"pink-vivid\"]", visible: true).click
+    find("nav details[data-controller="preferences-menu"] [data-palette-value=\"pink-vivid\"]", visible: true).click
     assert_selector "html[data-palette=\"pink-vivid\"]"
   end
 end
