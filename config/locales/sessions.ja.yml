@@ -1,0 +1,12 @@
+ja:
+  sessions:
+    new:
+      title: "ログイン"
+      nickname_placeholder: "ニックネームを入力"
+      password_placeholder: "パスワードを入力"
+      submit: "ログイン"
+      forgot_password: "パスワードをお忘れですか？"
+    create:
+      invalid: "ニックネームまたはパスワードを確認してください。"
+      unconfirmed: "まず、メールで送信したリンクを開いてメールアドレスを確認してください。"
+    rate_limited: "しばらくしてからもう一度お試しください。"
