@@ -1,0 +1,20 @@
+it:
+  feedback:
+    thanks: "Grazie, il tuo messaggio è stato ricevuto."
+    rate_limited: "Hai inviato troppi messaggi. Riprova più tardi."
+    kinds:
+      bug: "Qualcosa non funziona"
+      idea: "Un'idea"
+      other: "Altro"
+  feedback_messages:
+    new:
+      title: "Feedback"
+      privacy: "Non inserire dati personali. Il messaggio è anonimo: non registriamo chi lo ha inviato."
+      kind: "Argomento"
+      body: "Il tuo messaggio"
+      submit: "Invia"
+  activerecord:
+    attributes:
+      feedback_message:
+        body: "Messaggio"
+        kind: "Tipo"
