@@ -99,7 +99,7 @@ class I18nTest < ActiveSupport::TestCase
 
   test "Indonesian uses one plural form for every count" do
     I18n.with_locale(:id) do
-      [0, 1, 2, 5, 21].each do |count|
+      [ 0, 1, 2, 5, 21 ].each do |count|
         assert_equal "#{count} sesi", I18n.t("insights.summary.count", count: count)
       end
     end
