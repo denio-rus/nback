@@ -1,13 +1,19 @@
-<%# Runs before the first paint so the page does not flash the wrong theme. The
-    stored value is only used when it is one of the known themes. %>
+<%# Apply browser-local appearance preferences before the first paint. %>
 <%= javascript_tag nonce: true do %>
   (function () {
     var themes = <%= raw ApplicationHelper::THEMES.to_json %>;
-    var saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var theme = themes.indexOf(saved) >= 0
-      ? saved
+    var palettes = <%= raw ApplicationHelper::PALETTES.to_json %>;
+    var savedTheme = null;
+    var savedPalette = null;
+    try {
+      savedTheme = localStorage.getItem("theme");
+      savedPalette = localStorage.getItem("palette");
+    } catch (e) {}
+    var theme = themes.indexOf(savedTheme) >= 0
+      ? savedTheme
       : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var palette = palettes.indexOf(savedPalette) >= 0 ? savedPalette : "ocean-pastel";
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.palette = palette;
   })();
 <% end %>
