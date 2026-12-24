@@ -1,0 +1,57 @@
+ja:
+  admin:
+    forbidden: "アクセスが拒否されました"
+    feedback_messages:
+      index:
+        title: "フィードバック"
+        note: "新しい順に最大 %{limit} 件を表示します。メッセージは匿名です。"
+        empty: "メッセージはまだありません。"
+        destroy: "削除"
+        confirm: "このメッセージを削除しますか？"
+      destroyed: "メッセージを削除しました。"
+    articles:
+      created: "記事を保存しました。"
+      updated: "記事を更新しました。"
+      destroyed: "記事を削除しました。"
+      back: "一覧に戻る"
+      kinds:
+        article: "記事"
+        news: "ニュース"
+      statuses:
+        draft: "下書き"
+        scheduled: "公開予約"
+        published: "公開済み"
+      index:
+        title: "記事とニュース"
+        new: "新しい記事"
+        edit: "編集"
+        destroy: "削除"
+        confirm: "この記事とすべての翻訳を削除しますか？"
+        empty: "記事はまだありません。"
+      new:
+        title: "新しい記事"
+      edit:
+        title: "記事を編集"
+      form:
+        submit: "保存"
+        slug_hint: "小文字のラテン文字、数字、ハイフンを使用します。ページのURLになります。"
+        markdown_hint: "本文はMarkdownで記述します：## 見出し、**太字**、*斜体*、[リンク](https://example.com)、- リスト項目。生のHTMLは表示されません。"
+        optional_language: "任意です。空欄の場合、訪問者には英語の文章が表示されます。"
+        errors:
+          one: "記事を保存できませんでした。エラーが1件あります："
+          other: "記事を保存できませんでした。エラーが%{count}件あります："
+  activerecord:
+    attributes:
+      article:
+        slug: "スラッグ"
+        kind: "種類"
+        publish: "公開"
+        translations: "翻訳"
+      article/translations:
+        title: "タイトル"
+        body: "本文"
+        locale: "言語"
+      article_translation:
+        title: "タイトル"
+        body: "本文"
+        locale: "言語"
