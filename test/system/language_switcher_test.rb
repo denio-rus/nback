@@ -20,7 +20,7 @@ class LanguageSwitcherTest < ApplicationSystemTestCase
     find("button[data-mobile-nav-target='toggle']", visible: true).click
     assert_selector "#mobile-navigation:not(.hidden)", visible: true
 
-    find("main").click
+    page.execute_script("document.querySelector('main').dispatchEvent(new MouseEvent('click', { bubbles: true }))")
     assert_no_selector "#mobile-navigation:not(.hidden)", visible: true
   end
 
