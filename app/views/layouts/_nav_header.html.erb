@@ -24,7 +24,7 @@
           <% end %>
         </div>
 
-        <details class="relative border-l border-accent-ink/20 pl-5">
+        <details class="relative border-l border-accent-ink/20 pl-5" data-controller="preferences-menu" data-action="click@window->preferences-menu#closeOnOutside keydown@window->preferences-menu#closeOnEscape">
           <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg transition hover:bg-accent-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink [&::-webkit-details-marker]:hidden"
                    aria-label="<%= t("layout.mobile_menu.preferences") %>"
                    title="<%= t("layout.mobile_menu.preferences") %>">
