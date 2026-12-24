@@ -1,0 +1,14 @@
+de:
+  mailers:
+    passwords:
+      reset:
+        subject: "Passwort zurücksetzen"
+        intro: "Du kannst dein Passwort hier zurücksetzen:"
+        link_text: "auf dieser Seite zum Zurücksetzen des Passworts"
+        expires: "Dieser Link läuft in %{time} ab."
+    registrations:
+      confirm:
+        subject: "E-Mail-Adresse bestätigen"
+        intro: "Um die Registrierung abzuschließen, öffne"
+        link_text: "diese Bestätigungsseite"
+        expires: "Dieser Link läuft in %{time} ab."
