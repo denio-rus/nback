@@ -406,3 +406,21 @@ fr:
     destroy:
       success: "Le compte a été supprimé."
       wrong_password: "Le mot de passe est incorrect. Rien n’a été supprimé."
+  activerecord:
+    attributes:
+      article:
+        slug: "Identifiant d’URL"
+        kind: "Type"
+        publish: "Publié"
+        translations: "Textes"
+      article/translations:
+        title: "Titre"
+        body: "Texte"
+        locale: "Langue"
+      article_translation:
+        title: "Titre"
+        body: "Texte"
+        locale: "Langue"
+      feedback_message:
+        body: "Message"
+        kind: "Type"
