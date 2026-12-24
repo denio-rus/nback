@@ -1,0 +1,14 @@
+id:
+  mailers:
+    passwords:
+      reset:
+        subject: "Atur ulang kata sandi"
+        intro: "Anda dapat mengatur ulang kata sandi di"
+        link_text: "halaman pengaturan ulang kata sandi"
+        expires: "Tautan ini akan kedaluwarsa dalam %{time}."
+    registrations:
+      confirm:
+        subject: "Konfirmasi alamat email Anda"
+        intro: "Untuk menyelesaikan pendaftaran, buka"
+        link_text: "halaman konfirmasi"
+        expires: "Tautan ini akan kedaluwarsa dalam %{time}."
