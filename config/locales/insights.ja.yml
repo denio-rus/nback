@@ -1,0 +1,48 @@
+ja:
+  layout:
+    nav:
+      insights: "自分の推移"
+  games:
+    categories:
+      perception: "知覚"
+      executive: "実行機能"
+      memory: "記憶"
+      metacognition: "メタ認知"
+      vigilance: "注意・警戒"
+  insights:
+    no_metric: "結果なし"
+    primary_with_secondary: "%{primary}（%{label}：%{secondary}）"
+    primary_with_two_secondaries: "%{primary}（%{first_label}：%{first}；%{second_label}：%{second}）"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "回数"
+    same_device_note: "同じ端末で行ったテストを比較してください"
+    summary:
+      count:
+        other: "%{count}回"
+      full: "%{count_text}、中央値 %{median}、範囲 %{min}〜%{max}"
+    index:
+      title: "自分の推移"
+      intro: "このグラフは自分だけが見ることができます。テストを選ぶと、結果の変化を確認できます。"
+      no_plays: "テスト履歴はまだありません"
+      open: "開く"
+    show:
+      title: "自分の推移：%{game}"
+      no_points: "テスト履歴はまだありません。このテストを行うと、ここにグラフが表示されます。"
+      all: "すべてのテスト結果"
+      all_hint: "1つの点は1回のテストを表します。点を開くと詳細を確認できます。縦軸：結果（%{unit}）。"
+      date_axis: "日付"
+      sleep: "睡眠時間と結果"
+      sleep_axis: "睡眠時間"
+      flags: "テスト前のメモ別"
+      flags_hint: "メモがあるテストのみが対象です。円：該当あり。ひし形：該当なし。"
+      flag_with: "「%{flag}」あり：%{summary}"
+      flag_without: "「%{flag}」なし：%{summary}"
+      phases: "時間帯別"
+      phase_line: "%{phase}：%{summary}"
+      back: "すべてのテスト"
+      point_title: "%{date}：%{value}"
