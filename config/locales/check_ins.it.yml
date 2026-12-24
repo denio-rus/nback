@@ -1,0 +1,29 @@
+it:
+  game_sessions:
+    new:
+      title: "Prima di iniziare"
+  check_ins:
+    form:
+      title: "Come ti senti in questo momento?"
+      why: "Tutto è facoltativo. Una nota rende più significativi i tuoi grafici personali, ma puoi saltarla con un solo pulsante."
+      sleep_hours: "Ore di sonno della notte scorsa"
+      day_phase: "Momento della giornata"
+      flags: "Una di queste condizioni"
+      start: "Inizia con una nota"
+      skip: "Salta"
+      errors:
+        sleep_hours: "Le ore di sonno devono essere un numero da 0 a 24."
+        day_phase: "Scegli uno dei momenti della giornata elencati."
+        flags: "Non è stato possibile salvare le selezioni. Riprova."
+        user: "Non è stato possibile salvare la nota. Riprova."
+    day_phases:
+      morning: "Mattina"
+      day: "Giorno"
+      evening: "Sera"
+      night: "Notte"
+    flags:
+      alcohol: "Alcol"
+      meds: "Farmaci"
+      illness: "Malessere"
+      hungry: "Fame"
+      rested: "Riposo sufficiente"
