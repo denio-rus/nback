@@ -1,0 +1,24 @@
+id:
+  games:
+    reaction_time:
+      title: "Waktu reaksi sederhana"
+      description: "Tekan spasi atau klik lingkaran segera setelah warnanya berubah menjadi hijau."
+      ui:
+        title: "Waktu reaksi sederhana"
+        press_start: "Klik untuk memulai"
+        response: "Klik saat lingkaran berubah menjadi hijau"
+        start: "Mulai"
+        get_ready: "Bersiaplah..."
+        measured_ready: "Bersiap"
+        practice_trial: "Latihan %{current} / %{total}"
+        practice_valid: "Siap"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} ms"
+        trial_missed: "Terlewat"
+        trial_false_start: "Respons terlalu awal"
+        saving: "Menyimpan..."
+        finished: "Tes selesai!"
+        save_failed: "Penyimpanan hasil belum dapat dikonfirmasi. Periksa riwayat sebelum memulai tes lain."
+        secondary_label: "kesalahan"
+        misses_label: "terlewat"
+        false_starts_label: "respons terlalu awal"
