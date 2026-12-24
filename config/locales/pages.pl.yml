@@ -1,0 +1,23 @@
+pl:
+  pages:
+    about:
+      title: "O MindAtPlay"
+      sections:
+        project:
+          title: "Czym jest ten projekt"
+          body: "MindAtPlay (mind_at_play) to niewielka strona do samoobserwacji. Możesz wykonywać krótkie testy i, jeśli chcesz, zapisywać, jak się czujesz przed ich rozpoczęciem. Wykresy pokazują, jak Twoje wyniki zmieniają się w czasie."
+        not_medical:
+          title: "Czym nie są wyniki"
+          body: "Wyniki nie mają charakteru medycznego ani naukowego. Strona nie wyciąga wniosków ani nie wystawia ocen. Pokazuje tylko to, co zostało wykonane."
+        same_device:
+          title: "Porównuj wyniki na tym samym urządzeniu"
+          body: "Czas reakcji zależy od ekranu, myszy, klawiatury i przeglądarki. Porównuj wykonania przeprowadzone na tym samym urządzeniu."
+        data:
+          title: "Jakie dane są przechowywane"
+          body: "Testy nie zbierają danych z Twojego urządzenia. Po zalogowaniu serwer przechowuje techniczne dane sesji (adres IP i przeglądarkę). Są one usuwane razem z kontem."
+        email:
+          title: "Twój adres e-mail"
+          body: "Twój adres e-mail jest przechowywany wyłącznie w postaci skrótu kryptograficznego. Służy do potwierdzenia rejestracji i resetowania hasła."
+        deletion:
+          title: "Usuwanie konta"
+          body: "Możesz usunąć konto w dowolnym momencie. Wszystkie Twoje dane zostaną usunięte."
