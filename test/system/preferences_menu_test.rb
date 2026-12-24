@@ -40,7 +40,7 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     assert_selector "html[data-palette='pink-vivid']"
   end
 
-  test "mobile palette choices are collapsed behind a theme control" do
+  test "mobile palette choices are behind a theme control" do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit games_path(locale: :en)
 
