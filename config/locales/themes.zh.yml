@@ -6,7 +6,9 @@ zh:
     switch_to_light: "切换到浅色主题"
     switch_to_dark: "切换到深色主题"
   palettes:
+    menu_label: "主题"
     label: "颜色调色板"
+    appearance: "外观"
     ocean-pastel: "海洋 · 柔和"
     ocean-vivid: "海洋 · 鲜艳"
     forest-pastel: "森林 · 柔和"

@@ -6,7 +6,9 @@ ar:
     switch_to_light: "التبديل إلى السمة الفاتحة"
     switch_to_dark: "التبديل إلى السمة الداكنة"
   palettes:
+    menu_label: "السمة"
     label: "لوحة الألوان"
+    appearance: "المظهر"
     ocean-pastel: "المحيط · باستيل"
     ocean-vivid: "المحيط · زاهٍ"
     forest-pastel: "الغابة · باستيل"

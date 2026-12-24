@@ -6,7 +6,9 @@ pt:
     switch_to_light: "Mudar para o tema claro"
     switch_to_dark: "Mudar para o tema escuro"
   palettes:
+    menu_label: "Tema"
     label: "Paleta de cores"
+    appearance: "Aparência"
     ocean-pastel: "Oceano · Pastel"
     ocean-vivid: "Oceano · Vibrante"
     forest-pastel: "Floresta · Pastel"

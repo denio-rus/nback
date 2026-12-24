@@ -6,7 +6,9 @@ pl:
     switch_to_light: "Przełącz na jasny motyw"
     switch_to_dark: "Przełącz na ciemny motyw"
   palettes:
+    menu_label: "Motyw"
     label: "Paleta kolorów"
+    appearance: "Wygląd"
     ocean-pastel: "Ocean · Pastelowy"
     ocean-vivid: "Ocean · Intensywny"
     forest-pastel: "Las · Pastelowy"
