@@ -1,0 +1,7 @@
+it:
+  games:
+    index:
+      start: "Inizia"
+      details: "Dettagli"
+    show:
+      play: "Esegui"
