@@ -1,0 +1,12 @@
+it:
+  sessions:
+    new:
+      title: "Accedi"
+      nickname_placeholder: "Inserisci il tuo pseudonimo"
+      password_placeholder: "Inserisci la password"
+      submit: "Accedi"
+      forgot_password: "Password dimenticata?"
+    create:
+      invalid: "Prova con un altro pseudonimo o un'altra password."
+      unconfirmed: "Conferma prima il tuo indirizzo email: segui il link nel messaggio che ti abbiamo inviato."
+    rate_limited: "Riprova più tardi."
