@@ -1,0 +1,13 @@
+ko:
+  articles:
+    read_more: "더 읽기"
+    fallback_notice: "아직 이 언어로 된 텍스트가 없습니다. 영어 버전을 표시합니다."
+    index:
+      title:
+        article: "아티클"
+        news: "뉴스"
+      empty: "아직 콘텐츠가 없습니다."
+    show:
+      back:
+        article: "전체 아티클"
+        news: "전체 뉴스"

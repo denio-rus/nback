@@ -1,0 +1,14 @@
+ko:
+  mailers:
+    passwords:
+      reset:
+        subject: "비밀번호 재설정"
+        intro: "다음 페이지에서 비밀번호를 재설정할 수 있습니다:"
+        link_text: "비밀번호 재설정 페이지"
+        expires: "이 링크는 %{time} 후 만료됩니다."
+    registrations:
+      confirm:
+        subject: "이메일 주소 확인"
+        intro: "가입을 완료하려면 다음 링크를 여세요:"
+        link_text: "이메일 확인 페이지"
+        expires: "이 링크는 %{time} 후 만료됩니다."

@@ -1,0 +1,20 @@
+ko:
+  feedback:
+    thanks: "의견을 보내 주셔서 감사합니다."
+    rate_limited: "메시지를 너무 많이 보냈습니다. 잠시 후 다시 시도해 주세요."
+    kinds:
+      bug: "작동하지 않는 기능"
+      idea: "아이디어"
+      other: "기타"
+  feedback_messages:
+    new:
+      title: "피드백"
+      privacy: "개인정보를 입력하지 마세요. 메시지는 익명이며 발신자가 누구인지 저장하지 않습니다."
+      kind: "내용"
+      body: "메시지"
+      submit: "보내기"
+  activerecord:
+    attributes:
+      feedback_message:
+        body: "메시지"
+        kind: "종류"
