@@ -7,6 +7,7 @@ de:
     switch_to_dark: "Zum dunklen Design wechseln"
   palettes:
     label: "Farbpalette"
+    appearance: "Darstellung"
     ocean-pastel: "Ozean · Pastell"
     ocean-vivid: "Ozean · Kräftig"
     forest-pastel: "Wald · Pastell"
