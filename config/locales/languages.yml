@@ -1,0 +1,11 @@
+# Language names are written in their respective languages.
+# English is the single source because all locales fall back to English.
+en:
+  languages:
+    en: "English"
+    es: "Español"
+    pt: "Português"
+    ru: "Русский"
+    fr: "Français"
+    ar: "العربية"
+    ja: "日本語"
