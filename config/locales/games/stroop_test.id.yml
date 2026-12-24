@@ -1,0 +1,42 @@
+id:
+  games:
+    stroop_test:
+      title: "Tes Stroop"
+      description: "Tekan tombol yang sesuai dengan warna tinta, terlepas dari kata yang tertulis."
+      ui:
+        title: "Tes Stroop"
+        press_start: "Tekan Mulai"
+        start: "Mulai"
+        started: "Tes dimulai..."
+        correct: "Benar"
+        errors: "Kesalahan"
+        saving: "Menyimpan hasil..."
+        finished: "Tes selesai! Hasil yang dihitung oleh server ditampilkan di bawah."
+        save_failed: "Hasil belum dapat dikonfirmasi. Muat ulang halaman sebelum mencoba lagi."
+        colors:
+          red: "Merah"
+          green: "Hijau"
+          blue: "Biru"
+          yellow: "Kuning"
+        stimulus_words:
+          red: "merah"
+          green: "hijau"
+          blue: "biru"
+          yellow: "kuning"
+        secondary_label: "kesalahan"
+        condition_results: "Hasil berdasarkan kondisi"
+        conditions:
+          congruent: "Kongruen"
+          incongruent: "Tidak kongruen"
+          neutral: "Netral"
+        median_rt: "Median waktu respons yang benar"
+        accuracy: "Akurasi"
+        correct_responses: "Benar"
+        incorrect_responses: "Salah"
+        errors_count: "Jumlah kesalahan"
+        omissions: "Tidak ada respons"
+        contrasts: "Perbedaan waktu reaksi"
+        stroop_interference_ms: "Interferensi (tidak kongruen − netral)"
+        stroop_facilitation_ms: "Fasilitasi (netral − kongruen)"
+        stroop_effect_ms: "Efek Stroop (tidak kongruen − kongruen)"
+        contrast_threshold: "Perbedaan hanya ditampilkan jika setiap kondisi memiliki setidaknya 10 respons benar."
