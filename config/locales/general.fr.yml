@@ -285,6 +285,7 @@ fr:
     pt: "Português"
     ru: "Русский"
     fr: "Français"
+    ar: "العربية"
   layout:
     nav:
       games: "Tests"
