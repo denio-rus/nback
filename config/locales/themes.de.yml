@@ -6,7 +6,7 @@ de:
     switch_to_light: "Zum hellen Design wechseln"
     switch_to_dark: "Zum dunklen Design wechseln"
   palettes:
-    menu_label: "undefined"
+    menu_label: "Thema"
     label: "Farbpalette"
     appearance: "Darstellung"
     appearance: "Darstellung"
