@@ -22,3 +22,21 @@
 .animate-pop {
   animation: nbackPop 0.65s ease-out forwards;
 }
+
+/* Arabic text fields should follow the page's right-to-left writing direction. */
+html[dir="rtl"] input:not([type="email"]):not([type="password"]):not([type="url"]):not([type="tel"]):not([type="number"]),
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Keep values that are conventionally entered left-to-right. */
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="password"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="number"] {
+  direction: ltr;
+  text-align: left;
+}
