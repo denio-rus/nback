@@ -1,0 +1,7 @@
+ja:
+  games:
+    index:
+      start: "開始"
+      details: "詳細"
+    show:
+      play: "テストを開始"
