@@ -7,6 +7,7 @@ pl:
     switch_to_dark: "Przełącz na ciemny motyw"
   palettes:
     label: "Paleta kolorów"
+    appearance: "Wygląd"
     ocean-pastel: "Ocean · Pastelowy"
     ocean-vivid: "Ocean · Intensywny"
     forest-pastel: "Las · Pastelowy"
