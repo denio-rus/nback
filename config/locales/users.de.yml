@@ -1,0 +1,12 @@
+de:
+  users:
+    show:
+      title: "Profil"
+      nickname: "Pseudonym"
+      destroy: "Konto löschen"
+      destroy_hint: "Dadurch werden dein Konto, alle deine Testergebnisse und Notizen gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden."
+      password_placeholder: "Dein Passwort"
+      confirm_destroy: "Konto und alle Ergebnisse löschen?"
+    destroy:
+      success: "Das Konto wurde gelöscht."
+      wrong_password: "Das Passwort ist falsch. Es wurde nichts gelöscht."
