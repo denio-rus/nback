@@ -1,0 +1,7 @@
+zh:
+  themes:
+    label: "颜色主题"
+    light: "浅色"
+    dark: "深色"
+    switch_to_light: "切换到浅色主题"
+    switch_to_dark: "切换到深色主题"
