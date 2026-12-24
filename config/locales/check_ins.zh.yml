@@ -1,0 +1,29 @@
+zh:
+  game_sessions:
+    new:
+      title: "开始前"
+  check_ins:
+    form:
+      title: "你现在感觉如何？"
+      why: "所有项目均为选填。记录一下有助于理解个人图表，也可以一键跳过。"
+      sleep_hours: "昨晚睡眠时长（小时）"
+      day_phase: "一天中的时段"
+      flags: "以下情况"
+      start: "记录并开始"
+      skip: "跳过"
+      errors:
+        sleep_hours: "睡眠时长必须是 0 到 24 之间的数字。"
+        day_phase: "请选择一个列出的时段。"
+        flags: "无法保存标记，请重试。"
+        user: "无法保存记录，请重试。"
+    day_phases:
+      morning: "早上"
+      day: "白天"
+      evening: "晚上"
+      night: "夜间"
+    flags:
+      alcohol: "饮酒"
+      meds: "服药"
+      illness: "身体不适"
+      hungry: "饥饿"
+      rested: "休息良好"
