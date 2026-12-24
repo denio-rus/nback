@@ -13,6 +13,17 @@ class LanguageSwitcherTest < ApplicationSystemTestCase
     assert_no_selector "[data-language-menu-target='menu']:not(.hidden)", visible: true
   end
 
+  test "mobile navigation closes when clicking outside" do
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit games_path(locale: :en)
+
+    find("button[data-mobile-nav-target='toggle']", visible: true).click
+    assert_selector "#mobile-navigation:not(.hidden)", visible: true
+
+    find("main").click
+    assert_no_selector "#mobile-navigation:not(.hidden)", visible: true
+  end
+
   test "language menu opens inside the mobile navigation" do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit games_path(locale: :en)
