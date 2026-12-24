@@ -1,0 +1,23 @@
+pl:
+  registrations:
+    new:
+      title: "Rejestracja"
+    form:
+      nickname: "Pseudonim"
+      nickname_hint: "Dla ochrony prywatności zalecamy użycie wymyślonej nazwy."
+      email: "E-mail"
+      email_hint: "Adres służy jednorazowo do potwierdzenia, a później tylko do resetowania hasła. Nie przechowujemy go."
+      email_confirmation: "Powtórz adres e-mail"
+      password: "Hasło"
+      password_confirmation: "Powtórz hasło"
+      submit: "Zarejestruj się"
+      errors_header:
+        one: "%{count} błąd uniemożliwił zapisanie danych:"
+        few: "%{count} błędy uniemożliwiły zapisanie danych:"
+        many: "%{count} błędów uniemożliwiło zapisanie danych:"
+        other: "%{count} błędu uniemożliwiło zapisanie danych:"
+    check_mail:
+      title: "Sprawdź pocztę"
+      body: "Wysłaliśmy link na podany adres. Otwórz go, aby dokończyć rejestrację."
+      hint: "Link jest ważny przez 24 godziny. Jeśli nie dotrze, zarejestruj się ponownie, używając tego samego adresu."
+    rate_limited: "Spróbuj ponownie później."
