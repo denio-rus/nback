@@ -7,6 +7,7 @@ ru:
     switch_to_dark: "Включить тёмную тему"
   palettes:
     label: "Цветовая палитра"
+    appearance: "Оформление"
     ocean-pastel: "Океан · Пастельная"
     ocean-vivid: "Океан · Яркая"
     forest-pastel: "Лес · Пастельная"
