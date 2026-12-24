@@ -1,0 +1,23 @@
+it:
+  games:
+    nback:
+      title: "N-Back"
+      description: "Rispondi solo quando la cifra attuale corrisponde a quella mostrata due passaggi prima. Il test contiene 50 stimoli, inclusi 12 obiettivi."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "Premi Corrisponde solo quando la cifra attuale è uguale a quella mostrata due stimoli prima. I primi due stimoli non possono essere obiettivi."
+        press_start: "Premi «Inizia»"
+        start: "Inizia"
+        match: "Corrisponde"
+        started: "Il test è iniziato..."
+        hits: "Risposte corrette"
+        misses: "Risposte mancate"
+        false_alarms: "Falsi allarmi"
+        saving: "Salvataggio dei risultati..."
+        finished: "Test terminato! Qui sotto sono mostrati i risultati calcolati dal server."
+        submission_failed: "Non è stato possibile confermare il risultato. Ricarica la pagina prima di riprovare."
+        results: "Prestazione"
+        hit_rate: "Percentuale di risposte corrette"
+        false_alarm_rate: "Percentuale di falsi allarmi"
+        denominator_note: "Le percentuali sono calcolate su %{targets} prove con obiettivo e %{non_targets} prove senza obiettivo."
+        secondary_label: "percentuale di falsi allarmi"
