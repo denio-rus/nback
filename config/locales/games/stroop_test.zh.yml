@@ -1,0 +1,42 @@
+zh:
+  games:
+    stroop_test:
+      title: "Stroop 测试"
+      description: "无论文字内容是什么，请选择与文字墨水颜色相同的按钮。"
+      ui:
+        title: "Stroop 测试"
+        press_start: "点击“开始”"
+        start: "开始"
+        started: "测试已开始……"
+        correct: "正确"
+        errors: "错误"
+        saving: "正在保存结果……"
+        finished: "测试结束！下方显示由服务器计算的结果。"
+        save_failed: "无法确认结果。请重新加载页面后再试。"
+        colors:
+          red: "红色"
+          green: "绿色"
+          blue: "蓝色"
+          yellow: "黄色"
+        stimulus_words:
+          red: "红"
+          green: "绿"
+          blue: "蓝"
+          yellow: "黄"
+        secondary_label: "错误"
+        condition_results: "各条件结果"
+        conditions:
+          congruent: "一致"
+          incongruent: "不一致"
+          neutral: "中性"
+        median_rt: "正确反应时间中位数"
+        accuracy: "准确率"
+        correct_responses: "正确"
+        incorrect_responses: "错误"
+        errors_count: "错误总数"
+        omissions: "遗漏"
+        contrasts: "反应时差异"
+        stroop_interference_ms: "干扰效应（不一致 − 中性）"
+        stroop_facilitation_ms: "促进效应（中性 − 一致）"
+        stroop_effect_ms: "Stroop 效应（不一致 − 一致）"
+        contrast_threshold: "仅当每种条件下至少有 10 次正确反应时，才显示差异值。"
