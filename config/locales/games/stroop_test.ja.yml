@@ -1,0 +1,42 @@
+ja:
+  games:
+    stroop_test:
+      title: "ストループテスト"
+      description: "書かれた単語ではなく、インクの色に対応するボタンを押してください。"
+      ui:
+        title: "ストループテスト"
+        press_start: "「開始」を押してください"
+        start: "開始"
+        started: "テストを開始しました..."
+        correct: "正解"
+        errors: "エラー"
+        saving: "結果を保存しています..."
+        finished: "テスト終了！サーバーが計算した結果を以下に表示します。"
+        save_failed: "結果を確認できませんでした。もう一度試す前にページを再読み込みしてください。"
+        colors:
+          red: "赤"
+          green: "緑"
+          blue: "青"
+          yellow: "黄"
+        stimulus_words:
+          red: "赤"
+          green: "緑"
+          blue: "青"
+          yellow: "黄"
+        secondary_label: "エラー"
+        condition_results: "条件別の結果"
+        conditions:
+          congruent: "一致"
+          incongruent: "不一致"
+          neutral: "中立"
+        median_rt: "正解時の反応時間の中央値"
+        accuracy: "正答率"
+        correct_responses: "正解"
+        incorrect_responses: "不正解"
+        errors_count: "エラー合計"
+        omissions: "無回答"
+        contrasts: "反応時間の差"
+        stroop_interference_ms: "干渉（不一致 − 中立）"
+        stroop_facilitation_ms: "促進（中立 − 一致）"
+        stroop_effect_ms: "ストループ効果（不一致 − 一致）"
+        contrast_threshold: "各条件で正解が10回以上ある場合にのみ差を表示します。"
