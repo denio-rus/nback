@@ -1,0 +1,13 @@
+id:
+  articles:
+    read_more: "Baca selengkapnya"
+    fallback_notice: "Teks ini belum tersedia dalam bahasa Anda. Versi bahasa Inggris ditampilkan."
+    index:
+      title:
+        article: "Artikel"
+        news: "Berita"
+      empty: "Belum ada konten."
+    show:
+      back:
+        article: "Semua artikel"
+        news: "Semua berita"
