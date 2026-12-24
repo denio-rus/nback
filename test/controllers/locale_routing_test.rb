@@ -113,6 +113,6 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
 
     assert_select "#mobile-navigation p", text: "Preferences"
     assert_select "#mobile-navigation p", text: "Account"
-    assert_select "#mobile-navigation a", text: "Games"
+    assert_select "#mobile-navigation a", text: "Tests"
   end
 end
