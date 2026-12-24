@@ -1,0 +1,7 @@
+de:
+  games:
+    index:
+      start: "Starten"
+      details: "Details"
+    show:
+      play: "Test starten"
