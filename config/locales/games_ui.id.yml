@@ -1,0 +1,7 @@
+id:
+  games:
+    index:
+      start: "Mulai"
+      details: "Detail"
+    show:
+      play: "Jalankan tes"
