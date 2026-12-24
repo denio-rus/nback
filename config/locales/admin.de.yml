@@ -1,0 +1,57 @@
+de:
+  admin:
+    forbidden: "Zugriff verweigert"
+    feedback_messages:
+      index:
+        title: "Feedback"
+        note: "Neueste zuerst, bis zu %{limit} Nachrichten. Die Nachrichten sind anonym."
+        empty: "Noch keine Nachrichten."
+        destroy: "Löschen"
+        confirm: "Diese Nachricht löschen?"
+      destroyed: "Nachricht gelöscht."
+    articles:
+      created: "Artikel gespeichert."
+      updated: "Artikel aktualisiert."
+      destroyed: "Artikel gelöscht."
+      back: "Zurück zur Liste"
+      kinds:
+        article: "Artikel"
+        news: "Nachrichten"
+      statuses:
+        draft: "Entwurf"
+        scheduled: "Geplant"
+        published: "Veröffentlicht"
+      index:
+        title: "Artikel und Nachrichten"
+        new: "Neuer Artikel"
+        edit: "Bearbeiten"
+        destroy: "Löschen"
+        confirm: "Diesen Artikel einschließlich aller Übersetzungen löschen?"
+        empty: "Noch keine Artikel."
+      new:
+        title: "Neuer Artikel"
+      edit:
+        title: "Artikel bearbeiten"
+      form:
+        submit: "Speichern"
+        slug_hint: "Kleinbuchstaben des lateinischen Alphabets, Ziffern und Bindestriche. Daraus wird die Seitenadresse."
+        markdown_hint: "Der Text wird in Markdown geschrieben: ## Überschrift, **fett**, *kursiv*, [Text](https://example.com), - Listeneintrag. Rohes HTML wird nicht angezeigt."
+        optional_language: "Optional. Wenn dieses Sprachfeld leer bleibt, sehen Besucher den englischen Text."
+        errors:
+          one: "1 Fehler hat das Speichern des Artikels verhindert:"
+          other: "%{count} Fehler haben das Speichern des Artikels verhindert:"
+  activerecord:
+    attributes:
+      article:
+        slug: "Slug"
+        kind: "Typ"
+        publish: "Veröffentlicht"
+        translations: "Texte"
+      article/translations:
+        title: "Titel"
+        body: "Text"
+        locale: "Sprache"
+      article_translation:
+        title: "Titel"
+        body: "Text"
+        locale: "Sprache"
