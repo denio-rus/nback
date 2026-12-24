@@ -1,0 +1,12 @@
+de:
+  sessions:
+    new:
+      title: "Anmelden"
+      nickname_placeholder: "Pseudonym eingeben"
+      password_placeholder: "Passwort eingeben"
+      submit: "Anmelden"
+      forgot_password: "Passwort vergessen?"
+    create:
+      invalid: "Versuche es mit einem anderen Pseudonym oder Passwort."
+      unconfirmed: "Bitte bestätige zuerst deine E-Mail-Adresse: Öffne dazu den Link in der Nachricht, die wir dir gesendet haben."
+    rate_limited: "Bitte versuche es später erneut."
