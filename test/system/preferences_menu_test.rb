@@ -50,8 +50,11 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(390, 844)
     visit games_path(locale: :en)
 
-    palette_menu = find("nav details[data-palette-menu] > summary", visible: true)
-    assert_no_selector "nav details[data-palette-menu] [data-palette-value]", visible: true
+    find("button[data-mobile-nav-target='toggle']", visible: true).click
+    assert_selector "#mobile-navigation:not(.hidden)", visible: true
+
+    palette_menu = find("#mobile-navigation details[data-palette-menu] > summary", visible: true)
+    assert_no_selector "#mobile-navigation details[data-palette-menu] [data-palette-value]", visible: true
 
     palette_menu.click
     assert_selector "nav details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true
