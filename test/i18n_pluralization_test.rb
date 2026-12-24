@@ -33,6 +33,12 @@ class I18nPluralizationTest < ActiveSupport::TestCase
     assert_equal "2 passages", plural(2, :fr)
   end
 
+  test "italian uses one and other forms" do
+    assert_equal "1 esecuzione", plural(1, :it)
+    assert_equal "2 esecuzioni", plural(2, :it)
+    assert_equal "0 esecuzioni", plural(0, :it)
+  end
+
   test "japanese uses the single plural form" do
     assert_equal "0回", plural(0, :ja)
     assert_equal "1回", plural(1, :ja)
