@@ -6,7 +6,7 @@ ja:
     switch_to_light: "ライトテーマに切り替え"
     switch_to_dark: "ダークテーマに切り替え"
   palettes:
-    menu_label: "undefined"
+    menu_label: "テーマ"
     label: "カラーパレット"
     appearance: "外観"
     ocean-pastel: "オーシャン · パステル"
