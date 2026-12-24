@@ -1,0 +1,7 @@
+pl:
+  games:
+    index:
+      start: "Rozpocznij"
+      details: "Szczegóły"
+    show:
+      play: "Wykonaj test"
