@@ -7,6 +7,7 @@ it:
     switch_to_dark: "Passa al tema scuro"
   palettes:
     label: "Palette di colori"
+    appearance: "Aspetto"
     ocean-pastel: "Oceano · Pastello"
     ocean-vivid: "Oceano · Vivace"
     forest-pastel: "Foresta · Pastello"
