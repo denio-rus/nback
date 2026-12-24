@@ -1,0 +1,23 @@
+id:
+  games:
+    nback:
+      title: "N-Back"
+      description: "Respons hanya ketika angka saat ini sama dengan angka yang ditampilkan dua langkah sebelumnya. Tes terdiri dari 50 stimulus, termasuk 12 target."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "Tekan Cocok hanya jika angka saat ini sama dengan angka yang ditampilkan dua stimulus sebelumnya. Dua stimulus pertama tidak mungkin menjadi target."
+        press_start: "Tekan Mulai"
+        start: "Mulai"
+        match: "Cocok"
+        started: "Tes dimulai..."
+        hits: "Jawaban tepat"
+        misses: "Target terlewat"
+        false_alarms: "Alarm palsu"
+        saving: "Menyimpan hasil..."
+        finished: "Tes selesai! Hasil yang dihitung oleh server ditampilkan di bawah."
+        submission_failed: "Hasil belum dapat dikonfirmasi. Muat ulang halaman sebelum mencoba lagi."
+        results: "Hasil"
+        hit_rate: "Persentase jawaban tepat"
+        false_alarm_rate: "Persentase alarm palsu"
+        denominator_note: "Persentase dihitung dari %{targets} percobaan dengan target dan %{non_targets} percobaan tanpa target."
+        secondary_label: "persentase alarm palsu"
