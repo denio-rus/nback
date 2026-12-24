@@ -1,0 +1,21 @@
+it:
+  registrations:
+    new:
+      title: "Registrati"
+    form:
+      nickname: "Pseudonimo"
+      nickname_hint: "Per proteggere la privacy, consigliamo di usare un nome inventato."
+      email: "Email"
+      email_hint: "Viene usata una volta per confermare l'indirizzo e in seguito solo per reimpostare la password. Non la conserviamo."
+      email_confirmation: "Ripeti l'email"
+      password: "Password"
+      password_confirmation: "Ripeti la password"
+      submit: "Registrati"
+      errors_header:
+        one: "%{count} errore ha impedito il salvataggio:"
+        other: "%{count} errori hanno impedito il salvataggio:"
+    check_mail:
+      title: "Controlla la tua posta"
+      body: "Abbiamo inviato un link all'indirizzo che hai indicato. Aprilo per completare la registrazione."
+      hint: "Il link è valido per 24 ore. Se non arriva, registrati di nuovo con lo stesso indirizzo."
+    rate_limited: "Riprova più tardi."
