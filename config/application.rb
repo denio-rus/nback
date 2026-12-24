@@ -2,8 +2,7 @@ require_relative "boot"
 
 require "rails/all"
 
-# Require the gems listed in Gemfile, including any gems
-# you've limited to :test, :development, or :production.
+# Require the gems listed in Gemfile, including any gems you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
 module MindAtPlay
@@ -18,7 +17,7 @@ module MindAtPlay
 
     # Languages: English is the default and the fallback. Locale files are
     # grouped in folders (config/locales/games/*.yml).
-    config.i18n.available_locales = %i[en es pt ru fr ar ja zh ko de]
+    config.i18n.available_locales = %i[en es pt ru fr ar ja zh ko de it]
     config.i18n.default_locale = :en
     config.i18n.fallbacks = [ :en ]
     config.i18n.load_path += Dir[Rails.root.join("config/locales/**/*.yml")]

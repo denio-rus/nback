@@ -1,0 +1,24 @@
+it:
+  games:
+    reaction_time:
+      title: "Tempo di reazione semplice"
+      description: "Premi la barra spaziatrice o fai clic sul cerchio appena diventa verde."
+      ui:
+        title: "Tempo di reazione semplice"
+        press_start: "Fai clic per iniziare"
+        response: "Fai clic quando il cerchio diventa verde"
+        start: "Inizia"
+        get_ready: "Preparati..."
+        measured_ready: "Preparati"
+        practice_trial: "Esercitazione %{current} / %{total}"
+        practice_valid: "Pronto"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} ms"
+        trial_missed: "Mancata"
+        trial_false_start: "Partenza anticipata"
+        saving: "Salvataggio..."
+        finished: "Test completato!"
+        save_failed: "Non è stato possibile confermare il salvataggio del risultato. Controlla la cronologia prima di iniziare un altro test."
+        secondary_label: "errori"
+        misses_label: "risposte mancate"
+        false_starts_label: "partenze anticipate"

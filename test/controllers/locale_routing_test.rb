@@ -11,12 +11,12 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   end
 
   test "root picks the first supported language in the header" do
-    root_with "it,fr-FR;q=0.8,pt-BR;q=0.5,ru;q=0.4"
+    root_with "ro,fr-FR;q=0.8,pt-BR;q=0.5,ru;q=0.4"
     assert_redirected_to "/fr/games"
   end
 
   test "root falls back to the default language for unknown languages" do
-    root_with "it-IT,nl;q=0.8"
+    root_with "ro-RO,nl;q=0.8"
     assert_redirected_to "/en/games"
   end
 
@@ -65,7 +65,7 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
   end
 
   test "html lang and direction attributes follow the language" do
-    { ru: "ltr", en: "ltr", pt: "ltr", fr: "ltr", de: "ltr", ar: "rtl" }.each do |locale, direction|
+    { ru: "ltr", en: "ltr", pt: "ltr", fr: "ltr", de: "ltr", it: "ltr", ar: "rtl" }.each do |locale, direction|
       get "/#{locale}/games"
       assert_select "html[lang=?][dir=?]", locale.to_s, direction
     end
@@ -97,6 +97,10 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     get "/ar/games"
     assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "تغيير اللغة", text: "العربية", count: 2
     assert_select "nav a[href=?][lang='ar'][aria-current='true']", "/ar/games", text: "العربية"
+
+    get "/it/games"
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Cambia lingua", text: "Italiano", count: 2
+    assert_select "nav a[href=?][lang='it'][aria-current='true']", "/it/games", text: "Italiano"
   end
 
   test "language switcher keeps the current page" do
@@ -104,6 +108,9 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
 
     get "/pt/session/new"
+    assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
+
+    get "/it/session/new"
     assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
   end
 

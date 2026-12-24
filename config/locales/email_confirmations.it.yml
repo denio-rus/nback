@@ -1,0 +1,5 @@
+it:
+  email_confirmations:
+    show:
+      confirmed: "Il tuo indirizzo email è stato confermato."
+      invalid: "Questo link di conferma non è valido o è scaduto. Registrati di nuovo."

@@ -1,0 +1,14 @@
+it:
+  mailers:
+    passwords:
+      reset:
+        subject: "Reimposta la password"
+        intro: "Puoi reimpostare la password su"
+        link_text: "questa pagina per reimpostare la password"
+        expires: "Questo link scadrà tra %{time}."
+    registrations:
+      confirm:
+        subject: "Conferma il tuo indirizzo email"
+        intro: "Per completare la registrazione, apri"
+        link_text: "questa pagina di conferma"
+        expires: "Questo link scadrà tra %{time}."

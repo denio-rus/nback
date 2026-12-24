@@ -1,0 +1,42 @@
+it:
+  games:
+    stroop_test:
+      title: "Test di Stroop"
+      description: "Premi il pulsante che corrisponde al colore dell'inchiostro, indipendentemente dalla parola."
+      ui:
+        title: "Test di Stroop"
+        press_start: "Premi «Inizia»"
+        start: "Inizia"
+        started: "Il test è iniziato..."
+        correct: "Corrette"
+        errors: "Errori"
+        saving: "Salvataggio dei risultati..."
+        finished: "Test terminato! Qui sotto sono mostrati i risultati calcolati dal server."
+        save_failed: "Non è stato possibile confermare il risultato. Ricarica la pagina prima di riprovare."
+        colors:
+          red: "Rosso"
+          green: "Verde"
+          blue: "Blu"
+          yellow: "Giallo"
+        stimulus_words:
+          red: "rosso"
+          green: "verde"
+          blue: "blu"
+          yellow: "giallo"
+        secondary_label: "errori"
+        condition_results: "Risultati per condizione"
+        conditions:
+          congruent: "Congruente"
+          incongruent: "Incongruente"
+          neutral: "Neutra"
+        median_rt: "Tempo mediano di reazione corretto"
+        accuracy: "Precisione"
+        correct_responses: "Corrette"
+        incorrect_responses: "Errate"
+        errors_count: "Errori totali"
+        omissions: "Omissioni"
+        contrasts: "Contrasti dei tempi di reazione"
+        stroop_interference_ms: "Interferenza (incongruente − neutra)"
+        stroop_facilitation_ms: "Facilitazione (neutra − congruente)"
+        stroop_effect_ms: "Effetto Stroop (incongruente − congruente)"
+        contrast_threshold: "I contrasti vengono mostrati solo quando ogni condizione ha almeno 10 risposte corrette."

@@ -1,0 +1,57 @@
+it:
+  admin:
+    forbidden: "Accesso negato"
+    feedback_messages:
+      index:
+        title: "Feedback"
+        note: "Dal più recente, fino a %{limit} messaggi. I messaggi sono anonimi."
+        empty: "Ancora nessun messaggio."
+        destroy: "Elimina"
+        confirm: "Eliminare questo messaggio?"
+      destroyed: "Messaggio eliminato."
+    articles:
+      created: "Articolo salvato."
+      updated: "Articolo aggiornato."
+      destroyed: "Articolo eliminato."
+      back: "Torna all'elenco"
+      kinds:
+        article: "Articolo"
+        news: "Notizie"
+      statuses:
+        draft: "Bozza"
+        scheduled: "Programmato"
+        published: "Pubblicato"
+      index:
+        title: "Articoli e notizie"
+        new: "Nuovo articolo"
+        edit: "Modifica"
+        destroy: "Elimina"
+        confirm: "Eliminare questo articolo e tutte le sue traduzioni?"
+        empty: "Ancora nessun articolo."
+      new:
+        title: "Nuovo articolo"
+      edit:
+        title: "Modifica articolo"
+      form:
+        submit: "Salva"
+        slug_hint: "Lettere latine minuscole, numeri e trattini. Diventerà l'indirizzo della pagina."
+        markdown_hint: "Il testo è scritto in Markdown: ## titolo, **grassetto**, *corsivo*, [testo](https://example.com), - elemento elenco. L'HTML grezzo non viene mostrato."
+        optional_language: "Facoltativo. Se questo campo resta vuoto, i visitatori vedranno il testo in inglese."
+        errors:
+          one: "1 errore ha impedito il salvataggio dell'articolo:"
+          other: "%{count} errori hanno impedito il salvataggio dell'articolo:"
+  activerecord:
+    attributes:
+      article:
+        slug: "Slug"
+        kind: "Tipo"
+        publish: "Pubblicato"
+        translations: "Testi"
+      article/translations:
+        title: "Titolo"
+        body: "Testo"
+        locale: "Lingua"
+      article_translation:
+        title: "Titolo"
+        body: "Testo"
+        locale: "Lingua"

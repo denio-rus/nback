@@ -17,6 +17,14 @@
       }
     }
   },
+  it: {
+    i18n: {
+      plural: {
+        keys: %i[one other],
+        rule: ->(count) { count == 1 ? :one : :other }
+      }
+    }
+  },
   fr: {
     i18n: {
       plural: {

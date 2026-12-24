@@ -1,0 +1,28 @@
+it:
+  games:
+    adaptive_reaction_test:
+      title: "Test di reazione adattiva"
+      description: "Rispondi il più velocemente possibile mentre la regola dei pulsanti cambia tra le fasi."
+      ui:
+        title: "Test di reazione adattiva"
+        press_start: "Premi «Inizia»"
+        start: "Inizia"
+        get_ready: "Preparati..."
+        saving: "Salvataggio dei risultati..."
+        finished: "Test completato!"
+        save_failed: "Non è stato possibile confermare il risultato. Ricarica la pagina prima di riprovare."
+        part_intro: "Parte %{part} di %{total}. Leggi la regola, poi premi Inizia."
+        part: "Parte %{part} di %{total}"
+        rule: "Regola: rosso è %{red}, verde è %{green}"
+        begin_part: "Inizia"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "errori"
+        results_title: "Risultati per fase"
+        phase_header: "Fase"
+        phase: "Fase %{phase}"
+        median_rt: "Tempo mediano di reazione corretto"
+        correct_responses: "Risposte corrette"
+        errors: "Errori"
+        interpretation: "Nella fase 2 la corrispondenza è invertita; le fasi 1 e 3 usano la stessa corrispondenza. Le differenze possono riflettere inversione della regola, pratica, ordine o stanchezza; non sono una misura isolata della capacità di cambiare regola o della flessibilità cognitiva."

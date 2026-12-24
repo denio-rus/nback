@@ -1,0 +1,49 @@
+it:
+  layout:
+    nav:
+      insights: "Le mie tendenze"
+  games:
+    categories:
+      perception: "Percezione"
+      executive: "Funzioni esecutive"
+      memory: "Memoria"
+      metacognition: "Metacognizione"
+      vigilance: "Vigilanza"
+  insights:
+    no_metric: "Nessun risultato"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}; %{second_label}: %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "numero"
+    same_device_note: "Confronta i test eseguiti sullo stesso dispositivo"
+    summary:
+      count:
+        one: "%{count} esecuzione"
+        other: "%{count} esecuzioni"
+      full: "%{count_text}, mediana %{median}, intervallo da %{min} a %{max}"
+    index:
+      title: "Le mie tendenze"
+      intro: "Solo tu puoi vedere questi grafici. Scegli un test per visualizzare i tuoi risultati nel tempo."
+      no_plays: "Non hai ancora eseguito test"
+      open: "Apri"
+    show:
+      title: "Le mie tendenze: %{game}"
+      no_points: "Non hai ancora eseguito test. Esegui questo test e il grafico apparirà qui."
+      all: "Tutte le esecuzioni"
+      all_hint: "Un punto corrisponde a un'esecuzione. Apri un punto per vederne i dettagli. Asse verticale: risultato, %{unit}."
+      date_axis: "Data"
+      sleep: "Ore di sonno e risultato"
+      sleep_axis: "Ore di sonno"
+      flags: "Per nota prima del test"
+      flags_hint: "Sono incluse solo le esecuzioni con una nota. Cerchio: con la condizione. Rombo: senza."
+      flag_with: "Con «%{flag}»: %{summary}"
+      flag_without: "Senza «%{flag}»: %{summary}"
+      phases: "Per momento della giornata"
+      phase_line: "%{phase}: %{summary}"
+      back: "Tutti i test"
+      point_title: "%{date}: %{value}"
