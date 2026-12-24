@@ -1,0 +1,12 @@
+zh:
+  sessions:
+    new:
+      title: "登录"
+      nickname_placeholder: "输入昵称"
+      password_placeholder: "输入密码"
+      submit: "登录"
+      forgot_password: "忘记密码？"
+    create:
+      invalid: "请检查昵称或密码后重试。"
+      unconfirmed: "请先确认邮箱地址：打开我们发送给你的邮件中的链接。"
+    rate_limited: "请稍后再试。"
