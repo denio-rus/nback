@@ -57,9 +57,9 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     assert_no_selector "#mobile-navigation details[data-palette-menu] [data-palette-value]", visible: true
 
     palette_menu.click
-    assert_selector "nav details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true
+    assert_selector "#mobile-navigation details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true
 
-    find("nav details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true).click
+    find("#mobile-navigation details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true).click
     assert_selector "html[data-palette=\"pink-vivid\"]"
   end
 end
