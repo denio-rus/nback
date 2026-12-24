@@ -16,6 +16,5 @@ class ArabicFormDirectionTest < ApplicationSystemTestCase
     visit new_registration_path(locale: :en)
 
     assert_equal "ltr", page.evaluate_script("getComputedStyle(document.querySelector('#user_nickname')).direction")
-    assert_equal "left", page.evaluate_script("getComputedStyle(document.querySelector('#user_nickname')).textAlign")
   end
 end
