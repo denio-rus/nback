@@ -1,7 +1,7 @@
 en:
   layout:
     nav:
-      games: "Games"
+      games: "Tests"
       profile: "Profile"
       sign_out: "Sign out"
       sign_in: "Sign in"

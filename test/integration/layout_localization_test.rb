@@ -6,18 +6,18 @@ class LayoutLocalizationTest < ActionDispatch::IntegrationTest
     @game = Game.find_by!(system_name: "nback")
   end
 
-  test "navigation is in English for /en" do
+  test "navigation uses Tests in English" do
     get "/en/games"
 
-    assert_select "nav a", text: "Games"
+    assert_select "nav a", text: "Tests"
     assert_select "nav a", text: "Sign in"
     assert_select "nav a", text: "Sign up"
   end
 
-  test "navigation is in Russian for /ru" do
+  test "navigation uses Тесты in Russian" do
     get "/ru/games"
 
-    assert_select "nav a", text: "Игры"
+    assert_select "nav a", text: "Тесты"
     assert_select "nav a", text: "Войти"
     assert_select "nav a", text: "Регистрация"
   end

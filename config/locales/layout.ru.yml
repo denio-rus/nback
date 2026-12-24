@@ -1,7 +1,7 @@
 ru:
   layout:
     nav:
-      games: "Игры"
+      games: "Тесты"
       profile: "Профиль"
       sign_out: "Выйти"
       sign_in: "Войти"
