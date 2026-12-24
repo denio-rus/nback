@@ -7,6 +7,7 @@ en:
     switch_to_dark: "Switch to dark theme"
   palettes:
     label: "Color palette"
+    appearance: "Appearance"
     ocean-pastel: "Ocean · Pastel"
     ocean-vivid: "Ocean · Vivid"
     forest-pastel: "Forest · Pastel"
