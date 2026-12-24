@@ -8,7 +8,7 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     find("nav details > summary", visible: true).click
     assert_selector "nav details[open]", visible: true
 
-    find("main").click
+    find("nav").click(x: 5, y: 8)
     assert_no_selector "nav details[open]", visible: true
   end
 
