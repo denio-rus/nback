@@ -1,0 +1,20 @@
+id:
+  feedback:
+    thanks: "Terima kasih, pesan Anda telah diterima."
+    rate_limited: "Terlalu banyak pesan yang dikirim. Silakan coba lagi nanti."
+    kinds:
+      bug: "Ada yang tidak berfungsi"
+      idea: "Ide"
+      other: "Lainnya"
+  feedback_messages:
+    new:
+      title: "Masukan"
+      privacy: "Jangan sertakan data pribadi. Pesan ini anonim — kami tidak mencatat siapa pengirimnya."
+      kind: "Topik"
+      body: "Pesan Anda"
+      submit: "Kirim"
+  activerecord:
+    attributes:
+      feedback_message:
+        body: "Pesan"
+        kind: "Jenis"
