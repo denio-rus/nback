@@ -93,7 +93,7 @@
   id: {
     i18n: {
       plural: {
-        keys: %i[other],
+        keys: %i[ other ],
         rule: ->(_count) { :other }
       }
     }
