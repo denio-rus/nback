@@ -1,0 +1,19 @@
+ar:
+  themes:
+    label: "سمة الألوان"
+    light: "فاتح"
+    dark: "داكن"
+    switch_to_light: "التبديل إلى السمة الفاتحة"
+    switch_to_dark: "التبديل إلى السمة الداكنة"
+  palettes:
+    label: "لوحة الألوان"
+    ocean-pastel: "المحيط · باستيل"
+    ocean-vivid: "المحيط · زاهٍ"
+    forest-pastel: "الغابة · باستيل"
+    forest-vivid: "الغابة · زاهٍ"
+    lavender-pastel: "الخزامى · باستيل"
+    lavender-vivid: "الخزامى · زاهٍ"
+    peach-pastel: "الخوخي · باستيل"
+    peach-vivid: "الخوخي · زاهٍ"
+    pink-pastel: "الوردي · باستيل"
+    pink-vivid: "الوردي · زاهٍ"
