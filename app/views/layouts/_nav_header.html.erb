@@ -90,7 +90,7 @@
   <div id="mobile-navigation"
        class="absolute left-0 right-0 top-full hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-accent-ink/10 bg-accent px-4 pb-5 pt-3 shadow-xl xl:hidden"
        data-mobile-nav-target="menu"
-       data-action="keydown@window->mobile-nav#closeOnEscape">
+       data-action="click@window->mobile-nav#closeOnOutside keydown@window->mobile-nav#closeOnEscape">
     <div class="mx-auto max-w-7xl space-y-1">
       <%= link_to t("layout.nav.games"), games_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
       <%= link_to t("layout.nav.news"), news_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
