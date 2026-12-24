@@ -6,6 +6,7 @@ ar:
     switch_to_light: "التبديل إلى السمة الفاتحة"
     switch_to_dark: "التبديل إلى السمة الداكنة"
   palettes:
+    menu_label: "undefined"
     label: "لوحة الألوان"
     appearance: "المظهر"
     appearance: "المظهر"
