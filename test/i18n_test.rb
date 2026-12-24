@@ -87,6 +87,16 @@ class I18nTest < ActiveSupport::TestCase
     assert_empty self.class.problems(source, target)
   end
 
+  test "Polish uses the correct plural forms" do
+    I18n.with_locale(:pl) do
+      assert_equal "1 wykonanie", I18n.t("insights.summary.count", count: 1)
+      assert_equal "2 wykonania", I18n.t("insights.summary.count", count: 2)
+      assert_equal "5 wykonań", I18n.t("insights.summary.count", count: 5)
+      assert_equal "12 wykonań", I18n.t("insights.summary.count", count: 12)
+      assert_equal "22 wykonania", I18n.t("insights.summary.count", count: 22)
+    end
+  end
+
   test "checker accepts a clean translation" do
     assert_empty self.class.problems({ "a" => "Hi %{n}" }, { "a" => "Привет %{n}" })
   end
