@@ -5,10 +5,10 @@ pl:
       description: "Odpowiadaj tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa kroki wcześniej. Test obejmuje 50 bodźców, w tym 12 celów."
       ui:
         title: "N-Back (N=%{n})"
-        instructions: "Naciśnij Dopasowanie tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa bodźce wcześniej. Dwa pierwsze bodźce nie mogą być celami."
+        instructions: "Naciśnij przycisk „Pasuje” tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa bodźce wcześniej. Dwa pierwsze bodźce nie mogą być celami."
         press_start: "Naciśnij „Start”"
         start: "Start"
-        match: "Dopasowanie"
+        match: "Pasuje"
         started: "Test się rozpoczął..."
         hits: "Trafienia"
         misses: "Pominięcia"
