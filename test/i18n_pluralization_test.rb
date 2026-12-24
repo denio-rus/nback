@@ -20,4 +20,10 @@ class I18nPluralizationTest < ActiveSupport::TestCase
     assert_equal "2 play-throughs", plural(2, :en)
     assert_equal "0 play-throughs", plural(0, :en)
   end
+
+  test "portuguese uses one and other forms" do
+    assert_equal "1 teste", plural(1, :pt)
+    assert_equal "2 testes", plural(2, :pt)
+    assert_equal "0 testes", plural(0, :pt)
+  end
 end

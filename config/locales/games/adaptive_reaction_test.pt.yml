@@ -1,0 +1,28 @@
+pt:
+  games:
+    adaptive_reaction_test:
+      title: "Teste de reação adaptativa"
+      description: "Responda o mais rápido possível enquanto a regra dos botões muda entre as etapas."
+      ui:
+        title: "Teste de reação adaptativa"
+        press_start: "Pressione “Começar”"
+        start: "Começar"
+        get_ready: "Prepare-se..."
+        saving: "Salvando resultados..."
+        finished: "Teste concluído!"
+        save_failed: "Não foi possível confirmar o resultado. Recarregue a página antes de tentar novamente."
+        part_intro: "Etapa %{part} de %{total}. Leia a regra e pressione Começar."
+        part: "Etapa %{part} de %{total}"
+        rule: "Regra: vermelho significa %{red}, verde significa %{green}"
+        begin_part: "Começar"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "erros"
+        results_title: "Resultados por fase"
+        phase_header: "Fase"
+        phase: "Fase %{phase}"
+        median_rt: "Tempo mediano de reação das respostas corretas"
+        correct_responses: "Respostas corretas"
+        errors: "Erros"
+        interpretation: "Na fase 2, o mapeamento é invertido; nas fases 1 e 3, é o mesmo. As diferenças podem refletir a inversão da regra, a prática, a ordem ou a fadiga; não são uma medida isolada de alternância ou flexibilidade cognitiva."

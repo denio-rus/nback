@@ -1,0 +1,23 @@
+pt:
+  games:
+    nback:
+      title: "N-Back"
+      description: "Responda apenas quando o número atual for igual ao mostrado duas posições antes. A tarefa tem 50 estímulos, incluindo 12 alvos."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "Pressione Combina apenas quando o número atual for igual ao mostrado dois estímulos antes. Os dois primeiros estímulos não podem ser alvos."
+        press_start: "Pressione “Começar”"
+        start: "Começar"
+        match: "Combina"
+        started: "O teste começou..."
+        hits: "Acertos"
+        misses: "Alvos não detectados"
+        false_alarms: "Falsos alarmes"
+        saving: "Salvando resultados..."
+        finished: "Teste concluído! O resultado calculado pelo servidor aparece abaixo."
+        submission_failed: "Não foi possível confirmar o resultado. Recarregue a página antes de tentar novamente."
+        results: "Desempenho"
+        hit_rate: "Taxa de acertos"
+        false_alarm_rate: "Taxa de falsos alarmes"
+        denominator_note: "As taxas usam %{targets} tentativas com alvo e %{non_targets} tentativas sem alvo como denominadores."
+        secondary_label: "taxa de falsos alarmes"

@@ -1,0 +1,24 @@
+pt:
+  games:
+    reaction_time:
+      title: "Tempo de reação simples"
+      description: "Pressione a barra de espaço ou clique no círculo assim que ele ficar verde."
+      ui:
+        title: "Tempo de reação simples"
+        press_start: "Clique para começar"
+        response: "Clique quando o círculo ficar verde"
+        start: "Começar"
+        get_ready: "Prepare-se..."
+        measured_ready: "Prepare-se"
+        practice_trial: "Treino %{current} / %{total}"
+        practice_valid: "Pronto"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} ms"
+        trial_missed: "Não respondeu"
+        trial_false_start: "Antecipação"
+        saving: "Salvando..."
+        finished: "Teste concluído!"
+        save_failed: "Não foi possível confirmar que o resultado foi salvo. Verifique seu histórico antes de iniciar outro teste."
+        secondary_label: "erros"
+        misses_label: "omissões"
+        false_starts_label: "antecipações"

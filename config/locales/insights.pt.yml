@@ -1,0 +1,49 @@
+pt:
+  layout:
+    nav:
+      insights: "Minhas tendências"
+  games:
+    categories:
+      perception: "Percepção"
+      executive: "Funções executivas"
+      memory: "Memória"
+      metacognition: "Metacognição"
+      vigilance: "Atenção sustentada"
+  insights:
+    no_metric: "Sem resultado"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}; %{second_label}: %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "quantidade"
+    same_device_note: "Compare os testes feitos no mesmo dispositivo"
+    summary:
+      count:
+        one: "%{count} teste"
+        other: "%{count} testes"
+      full: "%{count_text}, mediana %{median}, intervalo de %{min} a %{max}"
+    index:
+      title: "Minhas tendências"
+      intro: "Só você vê estes gráficos. Escolha um teste para ver seus resultados ao longo do tempo."
+      no_plays: "Ainda não há testes realizados"
+      open: "Abrir"
+    show:
+      title: "Minhas tendências: %{game}"
+      no_points: "Ainda não há testes realizados. Faça este teste e o gráfico aparecerá aqui."
+      all: "Todos os testes"
+      all_hint: "Cada ponto representa um teste. Abra um ponto para ver os detalhes. Eixo vertical: resultado, %{unit}."
+      date_axis: "Data"
+      sleep: "Horas de sono e resultado"
+      sleep_axis: "Horas de sono"
+      flags: "Por anotação antes do teste"
+      flags_hint: "Só participam os testes com uma anotação. Círculo: com a marcação. Losango: sem ela."
+      flag_with: "Com “%{flag}”: %{summary}"
+      flag_without: "Sem “%{flag}”: %{summary}"
+      phases: "Por período do dia"
+      phase_line: "%{phase}: %{summary}"
+      back: "Todos os testes"
+      point_title: "%{date}: %{value}"

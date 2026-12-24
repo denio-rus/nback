@@ -1,0 +1,14 @@
+pt:
+  mailers:
+    passwords:
+      reset:
+        subject: "Redefinir sua senha"
+        intro: "Você pode redefinir sua senha em"
+        link_text: "nesta página de redefinição de senha"
+        expires: "Este link expirará em %{time}."
+    registrations:
+      confirm:
+        subject: "Confirme seu endereço de e-mail"
+        intro: "Para concluir seu cadastro, acesse"
+        link_text: "esta página de confirmação"
+        expires: "Este link expirará em %{time}."

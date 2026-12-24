@@ -1,0 +1,7 @@
+pt:
+  themes:
+    label: "Tema de cores"
+    light: "Claro"
+    dark: "Escuro"
+    switch_to_light: "Mudar para o tema claro"
+    switch_to_dark: "Mudar para o tema escuro"

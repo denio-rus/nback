@@ -1,0 +1,29 @@
+pt:
+  game_sessions:
+    new:
+      title: "Antes de começar"
+  check_ins:
+    form:
+      title: "Como você está se sentindo agora?"
+      why: "Tudo aqui é opcional. Uma anotação torna seus gráficos mais úteis, mas você pode ignorá-la com um único botão."
+      sleep_hours: "Horas de sono na noite passada"
+      day_phase: "Período do dia"
+      flags: "Alguma destas situações"
+      start: "Começar com uma anotação"
+      skip: "Pular"
+      errors:
+        sleep_hours: "As horas de sono devem ser um número entre 0 e 24."
+        day_phase: "Escolha um dos períodos do dia listados."
+        flags: "Não foi possível salvar as marcações. Tente novamente."
+        user: "Não foi possível salvar a anotação. Tente novamente."
+    day_phases:
+      morning: "Manhã"
+      day: "Dia"
+      evening: "Noite"
+      night: "Madrugada"
+    flags:
+      alcohol: "Álcool"
+      meds: "Medicamentos"
+      illness: "Doença"
+      hungry: "Com fome"
+      rested: "Descansado"

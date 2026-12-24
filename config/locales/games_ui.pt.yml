@@ -1,0 +1,7 @@
+pt:
+  games:
+    index:
+      start: "Começar"
+      details: "Detalhes"
+    show:
+      play: "Fazer o teste"

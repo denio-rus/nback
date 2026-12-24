@@ -1,0 +1,12 @@
+pt:
+  users:
+    show:
+      title: "Perfil"
+      nickname: "Pseudônimo"
+      destroy: "Excluir conta"
+      destroy_hint: "Isso excluirá sua conta, todos os resultados dos testes e as anotações. Esta ação não pode ser desfeita."
+      password_placeholder: "Sua senha"
+      confirm_destroy: "Excluir a conta e todos os seus resultados?"
+    destroy:
+      success: "A conta foi excluída."
+      wrong_password: "A senha está incorreta. Nada foi excluído."
