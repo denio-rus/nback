@@ -51,6 +51,14 @@
       }
     }
   },
+  zh: {
+    i18n: {
+      plural: {
+        keys: %i[other],
+        rule: ->(_count) { :other }
+      }
+    }
+  },
   ko: {
     i18n: {
       plural: {

@@ -1,0 +1,24 @@
+zh:
+  game_sessions:
+    show:
+      check_in: "测试前的记录"
+      check_in_sleep: "睡眠：%{hours} 小时"
+      check_in_day_phase: "时段：%{phase}"
+      check_in_flags: "标记：%{flags}"
+      blocks: "按区块查看"
+      block: "区块 %{label}：中位数 %{median} 毫秒，错误 %{errors}"
+      block_no_median: "区块 %{label}：没有带时间记录的正确回答，错误 %{errors}"
+      block_empty: "区块 %{label}：没有试次"
+      part: "部分 %{label}：中位数 %{median} 毫秒，错误 %{errors}"
+      part_no_median: "部分 %{label}：没有带时间记录的正确回答，错误 %{errors}"
+      part_empty: "部分 %{label}：没有试次"
+      strip: "按顺序查看每次试次"
+      strip_legend: "圆形：正确。方形：错误。短横线：未作答。"
+      outcome:
+        correct: "第 %{n} 次：回答正确"
+        wrong: "第 %{n} 次：回答错误"
+        miss: "第 %{n} 次：未作答"
+      back: "返回测试"
+    result:
+      repeat: "重新进行测试"
+      back_to_games: "← 返回测试列表"

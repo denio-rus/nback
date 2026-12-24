@@ -1,0 +1,5 @@
+zh:
+  email_confirmations:
+    show:
+      confirmed: "邮箱地址已确认。"
+      invalid: "此确认链接无效或已过期。请重新注册。"

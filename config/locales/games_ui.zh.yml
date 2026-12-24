@@ -1,0 +1,7 @@
+zh:
+  games:
+    index:
+      start: "开始"
+      details: "详情"
+    show:
+      play: "开始测试"
