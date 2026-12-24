@@ -1,0 +1,20 @@
+zh:
+  feedback:
+    thanks: "感谢反馈，我们已收到你的留言。"
+    rate_limited: "提交次数过多，请稍后再试。"
+    kinds:
+      bug: "功能无法正常使用"
+      idea: "建议"
+      other: "其他"
+  feedback_messages:
+    new:
+      title: "反馈"
+      privacy: "请勿填写个人信息。留言为匿名内容：我们不会记录发送者身份。"
+      kind: "反馈类型"
+      body: "留言内容"
+      submit: "发送"
+  activerecord:
+    attributes:
+      feedback_message:
+        body: "留言"
+        kind: "类型"
