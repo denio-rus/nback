@@ -1,5 +1,4 @@
 fr:
-  hello: "Bonjour le monde"
   admin:
     forbidden: "Accès refusé"
     feedback_messages:
