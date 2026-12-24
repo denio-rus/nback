@@ -1,0 +1,23 @@
+ja:
+  games:
+    nback:
+      title: "Nバック"
+      description: "現在の数字が2つ前に表示された数字と一致するときだけ反応してください。刺激は50個で、そのうち12個がターゲットです。"
+      ui:
+        title: "Nバック（N=%{n}）"
+        instructions: "現在の数字が2つ前の数字と同じ場合にだけ「一致」を押してください。最初の2つの刺激はターゲットではありません。"
+        press_start: "「開始」を押してください"
+        start: "開始"
+        match: "一致"
+        started: "テストを開始しました..."
+        hits: "正解"
+        misses: "見逃し"
+        false_alarms: "誤反応"
+        saving: "結果を保存しています..."
+        finished: "テスト終了！サーバーが計算した結果を以下に表示します。"
+        submission_failed: "結果を確認できませんでした。もう一度試す前にページを再読み込みしてください。"
+        results: "結果"
+        hit_rate: "ターゲット検出率"
+        false_alarm_rate: "誤反応率"
+        denominator_note: "割合はターゲット試行%{targets}回、非ターゲット試行%{non_targets}回を基準に計算されます。"
+        secondary_label: "誤反応率"

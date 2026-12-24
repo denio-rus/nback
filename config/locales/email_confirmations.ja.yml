@@ -1,0 +1,5 @@
+ja:
+  email_confirmations:
+    show:
+      confirmed: "メールアドレスが確認されました。"
+      invalid: "確認リンクが無効か、有効期限が切れています。もう一度登録してください。"

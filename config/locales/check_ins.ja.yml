@@ -1,0 +1,29 @@
+ja:
+  game_sessions:
+    new:
+      title: "開始前に"
+  check_ins:
+    form:
+      title: "今の調子はいかがですか？"
+      why: "すべて任意です。このメモは自分のグラフを理解するのに役立ちます。ワンクリックでスキップすることもできます。"
+      sleep_hours: "昨夜の睡眠時間"
+      day_phase: "時間帯"
+      flags: "該当する項目"
+      start: "メモを付けて開始"
+      skip: "スキップ"
+      errors:
+        sleep_hours: "睡眠時間は0〜24の数字で入力してください。"
+        day_phase: "一覧から時間帯を選択してください。"
+        flags: "項目を保存できませんでした。もう一度お試しください。"
+        user: "メモを保存できませんでした。もう一度お試しください。"
+    day_phases:
+      morning: "朝"
+      day: "昼"
+      evening: "夕方"
+      night: "夜"
+    flags:
+      alcohol: "飲酒"
+      meds: "服薬"
+      illness: "体調不良"
+      hungry: "空腹"
+      rested: "十分に休めた"

@@ -1,0 +1,7 @@
+ja:
+  themes:
+    label: "カラーテーマ"
+    light: "ライト"
+    dark: "ダーク"
+    switch_to_light: "ライトテーマに切り替え"
+    switch_to_dark: "ダークテーマに切り替え"

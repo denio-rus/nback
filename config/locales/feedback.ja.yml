@@ -1,0 +1,20 @@
+ja:
+  feedback:
+    thanks: "メッセージを受け取りました。ありがとうございます。"
+    rate_limited: "メッセージの送信回数が多すぎます。しばらくしてからもう一度お試しください。"
+    kinds:
+      bug: "不具合"
+      idea: "アイデア"
+      other: "その他"
+  feedback_messages:
+    new:
+      title: "フィードバック"
+      privacy: "個人情報は記入しないでください。メッセージは匿名で、送信者の情報は保存されません。"
+      kind: "内容"
+      body: "メッセージ"
+      submit: "送信"
+  activerecord:
+    attributes:
+      feedback_message:
+        body: "メッセージ"
+        kind: "種類"

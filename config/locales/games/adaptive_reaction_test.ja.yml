@@ -1,0 +1,28 @@
+ja:
+  games:
+    adaptive_reaction_test:
+      title: "適応型反応テスト"
+      description: "パートごとにボタンのルールが変わります。できるだけ速く反応してください。"
+      ui:
+        title: "適応型反応テスト"
+        press_start: "「開始」を押してください"
+        start: "開始"
+        get_ready: "準備してください..."
+        saving: "結果を保存しています..."
+        finished: "テストが終了しました！"
+        save_failed: "結果を確認できませんでした。もう一度試す前にページを再読み込みしてください。"
+        part_intro: "%{total}パート中の%{part}パート目です。ルールを読んでから「開始」を押してください。"
+        part: "%{total}パート中の%{part}パート目"
+        rule: "ルール：赤は%{red}、緑は%{green}"
+        begin_part: "開始"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "エラー"
+        results_title: "フェーズ別の結果"
+        phase_header: "フェーズ"
+        phase: "フェーズ%{phase}"
+        median_rt: "正解時の反応時間の中央値"
+        correct_responses: "正解"
+        errors: "エラー"
+        interpretation: "フェーズ2では対応関係が逆になり、フェーズ1と3では同じ対応関係を使用します。違いにはルールの反転、練習、順序、疲労などが影響する可能性があります。これはルール切り替え能力や認知的柔軟性を単独で測定するものではありません。"

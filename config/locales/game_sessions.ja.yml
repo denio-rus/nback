@@ -1,0 +1,24 @@
+ja:
+  game_sessions:
+    show:
+      check_in: "テスト前のメモ"
+      check_in_sleep: "睡眠：%{hours}時間"
+      check_in_day_phase: "時間帯：%{phase}"
+      check_in_flags: "項目：%{flags}"
+      blocks: "ブロック別"
+      block: "ブロック%{label}：中央値 %{median} ms、エラー %{errors}"
+      block_no_median: "ブロック%{label}：時間を計測できた正解なし、エラー %{errors}"
+      block_empty: "ブロック%{label}：試行なし"
+      part: "パート%{label}：中央値 %{median} ms、エラー %{errors}"
+      part_no_median: "パート%{label}：時間を計測できた正解なし、エラー %{errors}"
+      part_empty: "パート%{label}：試行なし"
+      strip: "すべての試行（順番どおり）"
+      strip_legend: "円：正解。四角：不正解。横線：無回答。"
+      outcome:
+        correct: "試行%{n}：正解"
+        wrong: "試行%{n}：不正解"
+        miss: "試行%{n}：無回答"
+      back: "テストに戻る"
+    result:
+      repeat: "もう一度テストする"
+      back_to_games: "← テスト一覧に戻る"
