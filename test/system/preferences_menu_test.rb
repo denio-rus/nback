@@ -38,7 +38,6 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     visit about_path(locale: :en)
     assert_selector "html[data-palette='pink-vivid']"
   end
-end
 
   test "mobile palette choices are collapsed under appearance by default" do
     page.driver.browser.manage.window.resize_to(390, 844)
@@ -48,8 +47,9 @@ end
     assert_no_selector "nav details[data-mobile-appearance] [data-palette-value]", visible: true
 
     appearance.click
-    assert_selector "nav details[data-mobile-appearance] [data-palette-value='pink-vivid']", visible: true
+    assert_selector "nav details[data-mobile-appearance] [data-palette-value=\"pink-vivid\"]", visible: true
 
-    find("nav details[data-mobile-appearance] [data-palette-value='pink-vivid']", visible: true).click
-    assert_selector "html[data-palette='pink-vivid']"
+    find("nav details[data-mobile-appearance] [data-palette-value=\"pink-vivid\"]", visible: true).click
+    assert_selector "html[data-palette=\"pink-vivid\"]"
   end
+end
