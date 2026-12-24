@@ -290,6 +290,7 @@ ar:
     ru: "Русский"
     fr: "Français"
     ar: "العربية"
+    ja: "日本語"
   layout:
     nav:
       games: "الاختبارات"
