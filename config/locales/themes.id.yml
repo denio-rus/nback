@@ -6,7 +6,7 @@ id:
     switch_to_light: "Beralih ke tema terang"
     switch_to_dark: "Beralih ke tema gelap"
   palettes:
-    menu_label: "undefined"
+    menu_label: "Tema"
     label: "Palet warna"
     appearance: "Tampilan"
     ocean-pastel: "Laut · Pastel"
