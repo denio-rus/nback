@@ -1,0 +1,14 @@
+ja:
+  mailers:
+    passwords:
+      reset:
+        subject: "パスワードの再設定"
+        intro: "次のページでパスワードを再設定できます："
+        link_text: "パスワード再設定ページ"
+        expires: "このリンクの有効期限は%{time}です。"
+    registrations:
+      confirm:
+        subject: "メールアドレスの確認"
+        intro: "登録を完了するには、次のページを開いてください："
+        link_text: "確認ページ"
+        expires: "このリンクの有効期限は%{time}です。"
