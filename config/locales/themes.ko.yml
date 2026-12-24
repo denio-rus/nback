@@ -6,7 +6,7 @@ ko:
     switch_to_light: "라이트 테마로 전환"
     switch_to_dark: "다크 테마로 전환"
   palettes:
-    menu_label: "undefined"
+    menu_label: "테마"
     label: "색상 팔레트"
     appearance: "화면 설정"
     ocean-pastel: "오션 · 파스텔"
