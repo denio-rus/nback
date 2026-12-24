@@ -1,0 +1,42 @@
+ko:
+  games:
+    stroop_test:
+      title: "스트룹 테스트"
+      description: "단어의 의미와 관계없이 글자에 사용된 잉크 색상과 일치하는 버튼을 누르세요."
+      ui:
+        title: "스트룹 테스트"
+        press_start: "“시작”을 누르세요"
+        start: "시작"
+        started: "테스트가 시작되었습니다..."
+        correct: "정답"
+        errors: "오류"
+        saving: "결과 저장 중..."
+        finished: "테스트가 끝났습니다! 아래에 서버에서 계산한 결과가 표시됩니다."
+        save_failed: "결과를 확인할 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요."
+        colors:
+          red: "빨강"
+          green: "초록"
+          blue: "파랑"
+          yellow: "노랑"
+        stimulus_words:
+          red: "빨강"
+          green: "초록"
+          blue: "파랑"
+          yellow: "노랑"
+        secondary_label: "오류"
+        condition_results: "조건별 결과"
+        conditions:
+          congruent: "일치"
+          incongruent: "불일치"
+          neutral: "중립"
+        median_rt: "정답 반응 시간 중앙값"
+        accuracy: "정확도"
+        correct_responses: "정답"
+        incorrect_responses: "오답"
+        errors_count: "전체 오류"
+        omissions: "무응답"
+        contrasts: "반응 시간 차이"
+        stroop_interference_ms: "간섭 효과 (불일치 − 중립)"
+        stroop_facilitation_ms: "촉진 효과 (중립 − 일치)"
+        stroop_effect_ms: "스트룹 효과 (불일치 − 일치)"
+        contrast_threshold: "각 조건에서 정답이 10회 이상일 때만 차이를 표시합니다."

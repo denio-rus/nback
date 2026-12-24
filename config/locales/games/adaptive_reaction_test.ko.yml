@@ -1,0 +1,28 @@
+ko:
+  games:
+    adaptive_reaction_test:
+      title: "적응형 반응 테스트"
+      description: "단계마다 버튼 규칙이 바뀝니다. 가능한 한 빠르게 반응하세요."
+      ui:
+        title: "적응형 반응 테스트"
+        press_start: "“시작”을 누르세요"
+        start: "시작"
+        get_ready: "준비하세요..."
+        saving: "결과 저장 중..."
+        finished: "테스트가 완료되었습니다!"
+        save_failed: "결과를 확인할 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요."
+        part_intro: "%{part}/%{total}부입니다. 규칙을 읽고 시작을 누르세요."
+        part: "%{part}/%{total}부"
+        rule: "규칙: 빨간색은 %{red}, 초록색은 %{green}"
+        begin_part: "시작"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "오류"
+        results_title: "단계별 결과"
+        phase_header: "단계"
+        phase: "%{phase}단계"
+        median_rt: "정답 반응 시간 중앙값"
+        correct_responses: "정답 수"
+        errors: "오류"
+        interpretation: "2단계에서는 반대 규칙을 사용하고 1단계와 3단계에서는 같은 규칙을 사용합니다. 차이는 규칙 전환, 연습, 순서 또는 피로의 영향을 반영할 수 있으며, 전환 능력이나 인지적 유연성만을 따로 측정하지는 않습니다."

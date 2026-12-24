@@ -1,0 +1,24 @@
+ko:
+  game_sessions:
+    show:
+      check_in: "테스트 전 메모"
+      check_in_sleep: "수면: %{hours}시간"
+      check_in_day_phase: "시간대: %{phase}"
+      check_in_flags: "표시: %{flags}"
+      blocks: "블록별 결과"
+      block: "블록 %{label}: 중앙값 %{median}ms, 오류 %{errors}"
+      block_no_median: "블록 %{label}: 시간이 기록된 정답이 없습니다. 오류 %{errors}"
+      block_empty: "블록 %{label}: 시행 기록이 없습니다"
+      part: "파트 %{label}: 중앙값 %{median}ms, 오류 %{errors}"
+      part_no_median: "파트 %{label}: 시간이 기록된 정답이 없습니다. 오류 %{errors}"
+      part_empty: "파트 %{label}: 시행 기록이 없습니다"
+      strip: "모든 시행 순서대로 보기"
+      strip_legend: "원: 정답. 사각형: 오답. 대시: 무응답."
+      outcome:
+        correct: "시행 %{n}: 정답"
+        wrong: "시행 %{n}: 오답"
+        miss: "시행 %{n}: 무응답"
+      back: "테스트로 돌아가기"
+    result:
+      repeat: "테스트 다시 하기"
+      back_to_games: "← 테스트 목록으로"

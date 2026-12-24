@@ -1,4 +1,4 @@
-# Plural rules for languages whose forms differ from English (one/other).
+# Plural rules for languages whose forms differ between English and other languages.
 # Russian: 1 прохождение, 2 прохождения, 5 прохождений. Loaded by config/initializers/i18n_pluralization.rb.
 {
   en: {
@@ -44,6 +44,14 @@
     }
   },
   ja: {
+    i18n: {
+      plural: {
+        keys: %i[other],
+        rule: ->(_count) { :other }
+      }
+    }
+  },
+  ko: {
     i18n: {
       plural: {
         keys: %i[other],

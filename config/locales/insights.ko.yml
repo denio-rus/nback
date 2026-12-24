@@ -1,0 +1,48 @@
+ko:
+  layout:
+    nav:
+      insights: "나의 추이"
+  games:
+    categories:
+      perception: "지각"
+      executive: "실행 기능"
+      memory: "기억"
+      metacognition: "메타인지"
+      vigilance: "주의력"
+  insights:
+    no_metric: "결과 없음"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}; %{second_label}: %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "횟수"
+    same_device_note: "같은 기기에서 진행한 테스트끼리 비교하세요"
+    summary:
+      count:
+        other: "테스트 %{count}회"
+      full: "%{count_text}, 중앙값 %{median}, 범위 %{min}~%{max}"
+    index:
+      title: "나의 추이"
+      intro: "이 차트는 본인만 볼 수 있습니다. 테스트를 선택하면 시간에 따른 결과를 확인할 수 있습니다."
+      no_plays: "아직 테스트 기록이 없습니다"
+      open: "열기"
+    show:
+      title: "나의 추이: %{game}"
+      no_points: "아직 테스트 기록이 없습니다. 이 테스트를 진행하면 여기에 차트가 표시됩니다."
+      all: "전체 테스트 기록"
+      all_hint: "점 하나는 테스트 한 번을 나타냅니다. 점을 열어 자세한 내용을 확인하세요. 세로축: 결과, 단위 %{unit}."
+      date_axis: "날짜"
+      sleep: "수면 시간과 결과"
+      sleep_axis: "수면 시간"
+      flags: "테스트 전 메모별"
+      flags_hint: "메모를 남긴 테스트만 포함됩니다. 원: 해당 표시 있음. 마름모: 해당 표시 없음."
+      flag_with: "“%{flag}” 있음: %{summary}"
+      flag_without: "“%{flag}” 없음: %{summary}"
+      phases: "시간대별"
+      phase_line: "%{phase}: %{summary}"
+      back: "전체 테스트"
+      point_title: "%{date}: %{value}"

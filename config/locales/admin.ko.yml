@@ -1,0 +1,57 @@
+ko:
+  admin:
+    forbidden: "접근이 거부되었습니다"
+    feedback_messages:
+      index:
+        title: "피드백"
+        note: "최신순으로 최대 %{limit}개의 메시지를 표시합니다. 메시지는 익명입니다."
+        empty: "아직 메시지가 없습니다."
+        destroy: "삭제"
+        confirm: "이 메시지를 삭제하시겠습니까?"
+      destroyed: "메시지가 삭제되었습니다."
+    articles:
+      created: "글이 저장되었습니다."
+      updated: "글이 수정되었습니다."
+      destroyed: "글이 삭제되었습니다."
+      back: "목록으로 돌아가기"
+      kinds:
+        article: "아티클"
+        news: "뉴스"
+      statuses:
+        draft: "임시 저장"
+        scheduled: "게시 예약됨"
+        published: "게시됨"
+      index:
+        title: "아티클 및 뉴스"
+        new: "새 글"
+        edit: "수정"
+        destroy: "삭제"
+        confirm: "모든 번역과 함께 이 글을 삭제하시겠습니까?"
+        empty: "아직 글이 없습니다."
+      new:
+        title: "새 글"
+      edit:
+        title: "글 수정"
+      form:
+        submit: "저장"
+        slug_hint: "소문자 라틴 문자, 숫자 및 하이픈을 사용하세요. 페이지 주소로 사용됩니다."
+        markdown_hint: "텍스트는 Markdown으로 작성합니다: ## 제목, **굵게**, *기울임*, [텍스트](https://example.com), - 목록 항목. 원시 HTML은 표시되지 않습니다."
+        optional_language: "선택 사항입니다. 이 언어의 내용을 비워 두면 방문자에게 영어 텍스트가 표시됩니다."
+        errors:
+          one: "오류 1개로 인해 글을 저장하지 못했습니다:"
+          other: "오류 %{count}개로 인해 글을 저장하지 못했습니다:"
+  activerecord:
+    attributes:
+      article:
+        slug: "슬러그"
+        kind: "종류"
+        publish: "게시됨"
+        translations: "텍스트"
+      article/translations:
+        title: "제목"
+        body: "본문"
+        locale: "언어"
+      article_translation:
+        title: "제목"
+        body: "본문"
+        locale: "언어"

@@ -1,0 +1,5 @@
+ko:
+  email_confirmations:
+    show:
+      confirmed: "이메일 주소가 확인되었습니다."
+      invalid: "확인 링크가 유효하지 않거나 만료되었습니다. 다시 가입해 주세요."

@@ -1,0 +1,12 @@
+ko:
+  sessions:
+    new:
+      title: "로그인"
+      nickname_placeholder: "닉네임 입력"
+      password_placeholder: "비밀번호 입력"
+      submit: "로그인"
+      forgot_password: "비밀번호를 잊으셨나요?"
+    create:
+      invalid: "닉네임 또는 비밀번호를 다시 확인해 주세요."
+      unconfirmed: "먼저 이메일 주소를 확인해 주세요. 보내 드린 메시지의 링크를 여세요."
+    rate_limited: "잠시 후 다시 시도해 주세요."
