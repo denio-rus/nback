@@ -1,0 +1,13 @@
+zh:
+  articles:
+    read_more: "阅读更多"
+    fallback_notice: "暂时没有此语言的版本，现显示英文版本。"
+    index:
+      title:
+        article: "文章"
+        news: "新闻"
+      empty: "这里暂时没有内容。"
+    show:
+      back:
+        article: "所有文章"
+        news: "所有新闻"
