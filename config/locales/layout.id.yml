@@ -1,0 +1,20 @@
+id:
+  layout:
+    nav:
+      games: "Tes"
+      profile: "Profil"
+      sign_out: "Keluar"
+      sign_in: "Masuk"
+      sign_up: "Daftar"
+      admin_users: "Pengguna"
+      admin_feedback: "Masukan"
+      admin_articles: "Editor artikel"
+      about: "Tentang"
+      news: "Berita"
+      articles: "Artikel"
+    mobile_menu:
+      open: "Buka menu navigasi"
+      close: "Tutup menu navigasi"
+      preferences: "Preferensi"
+      account: "Akun"
+      change_language: "Ubah bahasa"
