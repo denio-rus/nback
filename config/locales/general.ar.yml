@@ -283,14 +283,6 @@ ar:
       phase_line: "%{phase}: %{summary}"
       back: "جميع الاختبارات"
       point_title: "%{date}: %{value}"
-  languages:
-    en: "English"
-    es: "Español"
-    pt: "Português"
-    ru: "Русский"
-    fr: "Français"
-    ar: "العربية"
-    ja: "日本語"
   layout:
     nav:
       games: "الاختبارات"

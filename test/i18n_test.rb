@@ -22,12 +22,17 @@ class I18nTest < ActiveSupport::TestCase
 
   # Merges every config/locales/**/*.<locale>.yml into one flat hash.
   def self.load_locale(locale)
-    Dir[LOCALE_DIR.join("**/*.#{locale}.yml")].sort.each_with_object({}) do |file, result|
+    translations = Dir[LOCALE_DIR.join("**/*.#{locale}.yml")].sort.each_with_object({}) do |file, result|
       data = YAML.safe_load_file(file)
       raise "#{file} must start with the #{locale}: key" unless data.is_a?(Hash) && data.keys == [ locale.to_s ]
 
       result.merge!(flatten(data[locale.to_s]))
     end
+
+    # Language names are shared and intentionally fall back to English.
+    shared = YAML.safe_load_file(LOCALE_DIR.join("languages.yml"))
+    translations.merge!(flatten(shared.fetch("en")))
+    translations
   end
 
   def self.placeholders(value) = value.to_s.scan(PLACEHOLDER).flatten.sort
@@ -97,6 +102,8 @@ class I18nTest < ActiveSupport::TestCase
   test "every file name uses a known language" do
     known = I18n.available_locales.map(&:to_s)
     Dir[LOCALE_DIR.join("**/*.yml")].each do |file|
+      next if File.basename(file) == "languages.yml"
+
       assert_includes known, File.basename(file, ".yml").split(".").last, "#{file} has an unknown language suffix"
     end
   end
