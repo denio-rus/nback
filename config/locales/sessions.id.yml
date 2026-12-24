@@ -1,0 +1,12 @@
+id:
+  sessions:
+    new:
+      title: "Masuk"
+      nickname_placeholder: "Masukkan nama samaran Anda"
+      password_placeholder: "Masukkan kata sandi"
+      submit: "Masuk"
+      forgot_password: "Lupa kata sandi?"
+    create:
+      invalid: "Coba gunakan nama samaran atau kata sandi yang berbeda."
+      unconfirmed: "Konfirmasi alamat email Anda terlebih dahulu dengan membuka tautan dalam pesan yang kami kirim."
+    rate_limited: "Silakan coba lagi nanti."
