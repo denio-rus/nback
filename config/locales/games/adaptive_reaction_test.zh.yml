@@ -1,0 +1,28 @@
+zh:
+  games:
+    adaptive_reaction_test:
+      title: "自适应反应测试"
+      description: "按钮规则会在不同阶段之间变化，请尽可能快速地作出反应。"
+      ui:
+        title: "自适应反应测试"
+        press_start: "点击“开始”"
+        start: "开始"
+        get_ready: "请准备……"
+        saving: "正在保存结果……"
+        finished: "测试完成！"
+        save_failed: "无法确认结果。请重新加载页面后再试。"
+        part_intro: "第 %{part}/%{total} 部分。阅读规则，然后点击“开始本部分”。"
+        part: "第 %{part}/%{total} 部分"
+        rule: "规则：红色表示 %{red}，绿色表示 %{green}"
+        begin_part: "开始本部分"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "错误"
+        results_title: "各阶段结果"
+        phase_header: "阶段"
+        phase: "阶段 %{phase}"
+        median_rt: "正确反应时间中位数"
+        correct_responses: "正确反应"
+        errors: "错误"
+        interpretation: "第 2 阶段使用反转后的对应规则；第 1 和第 3 阶段使用相同规则。差异可能与规则反转、练习、顺序或疲劳有关，不能单独视为规则切换或认知灵活性的测量。"
