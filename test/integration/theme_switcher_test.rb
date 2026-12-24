@@ -5,7 +5,7 @@ class ThemeSwitcherTest < ActionDispatch::IntegrationTest
     get "/en/games"
 
     script_at = response.body.index("localStorage")
-    stylesheet_at = response.body.index("<link rel=\\"stylesheet\\"")
+    stylesheet_at = response.body.index(%q(<link rel="stylesheet"))
     assert script_at, "inline appearance script is missing"
     assert stylesheet_at
     assert_operator script_at, :<, stylesheet_at
