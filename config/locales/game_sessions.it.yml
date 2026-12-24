@@ -1,0 +1,24 @@
+it:
+  game_sessions:
+    show:
+      check_in: "La tua nota prima del test"
+      check_in_sleep: "Sonno: %{hours} h"
+      check_in_day_phase: "Momento della giornata: %{phase}"
+      check_in_flags: "Segnalazioni: %{flags}"
+      blocks: "Per blocchi"
+      block: "Blocco %{label}: mediana %{median} ms, errori %{errors}"
+      block_no_median: "Blocco %{label}: nessuna risposta corretta con tempo, errori %{errors}"
+      block_empty: "Blocco %{label}: nessuna prova"
+      part: "Parte %{label}: mediana %{median} ms, errori %{errors}"
+      part_no_median: "Parte %{label}: nessuna risposta corretta con tempo, errori %{errors}"
+      part_empty: "Parte %{label}: nessuna prova"
+      strip: "Tutte le prove in ordine"
+      strip_legend: "Cerchio: risposta corretta. Quadrato: risposta errata. Trattino: nessuna risposta."
+      outcome:
+        correct: "Prova %{n}: risposta corretta"
+        wrong: "Prova %{n}: risposta errata"
+        miss: "Prova %{n}: nessuna risposta"
+      back: "Torna al test"
+    result:
+      repeat: "Ripeti il test"
+      back_to_games: "← Torna ai test"
