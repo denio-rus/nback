@@ -6,6 +6,7 @@ it:
     switch_to_light: "Passa al tema chiaro"
     switch_to_dark: "Passa al tema scuro"
   palettes:
+    menu_label: "undefined"
     label: "Palette di colori"
     appearance: "Aspetto"
     ocean-pastel: "Oceano · Pastello"
