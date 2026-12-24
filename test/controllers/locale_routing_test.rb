@@ -97,6 +97,10 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     get "/ar/games"
     assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "تغيير اللغة", text: "العربية", count: 2
     assert_select "nav a[href=?][lang='ar'][aria-current='true']", "/ar/games", text: "العربية"
+
+    get "/it/games"
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Cambia lingua", text: "Italiano", count: 2
+    assert_select "nav a[href=?][lang='it'][aria-current='true']", "/it/games", text: "Italiano"
   end
 
   test "language switcher keeps the current page" do
@@ -104,6 +108,9 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
     assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
 
     get "/pt/session/new"
+    assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
+
+    get "/it/session/new"
     assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
   end
 
