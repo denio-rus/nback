@@ -1,0 +1,28 @@
+id:
+  games:
+    adaptive_reaction_test:
+      title: "Tes waktu reaksi adaptif"
+      description: "Respons secepat mungkin saat aturan tombol berubah di antara bagian tes."
+      ui:
+        title: "Tes waktu reaksi adaptif"
+        press_start: "Tekan Mulai"
+        start: "Mulai"
+        get_ready: "Bersiaplah..."
+        saving: "Menyimpan hasil..."
+        finished: "Tes selesai!"
+        save_failed: "Hasil belum dapat dikonfirmasi. Muat ulang halaman sebelum mencoba lagi."
+        part_intro: "Bagian %{part} dari %{total}. Baca aturannya, lalu tekan Mulai."
+        part: "Bagian %{part} dari %{total}"
+        rule: "Aturan: merah berarti %{red}, hijau berarti %{green}"
+        begin_part: "Mulai"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "kesalahan"
+        results_title: "Hasil per fase"
+        phase_header: "Fase"
+        phase: "Fase %{phase}"
+        median_rt: "Median waktu respons yang benar"
+        correct_responses: "Respons benar"
+        errors: "Kesalahan"
+        interpretation: "Pada fase 2, pemetaan dibalik; fase 1 dan 3 menggunakan pemetaan yang sama. Perbedaan dapat mencerminkan pembalikan aturan, latihan, urutan, atau kelelahan; hasil ini bukan ukuran tersendiri untuk kemampuan beralih tugas atau fleksibilitas kognitif."

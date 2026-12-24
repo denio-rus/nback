@@ -1,0 +1,29 @@
+id:
+  game_sessions:
+    new:
+      title: "Sebelum memulai"
+  check_ins:
+    form:
+      title: "Bagaimana perasaan Anda saat ini?"
+      why: "Semua isian bersifat opsional. Catatan dapat membantu memahami grafik pribadi Anda, tetapi Anda dapat melewatinya dengan satu klik."
+      sleep_hours: "Jumlah jam tidur tadi malam"
+      day_phase: "Waktu dalam sehari"
+      flags: "Apakah salah satu kondisi berikut berlaku?"
+      start: "Mulai dengan catatan"
+      skip: "Lewati"
+      errors:
+        sleep_hours: "Jam tidur harus berupa angka antara 0 dan 24."
+        day_phase: "Pilih salah satu waktu yang tersedia."
+        flags: "Pilihan tidak dapat disimpan. Silakan coba lagi."
+        user: "Catatan tidak dapat disimpan. Silakan coba lagi."
+    day_phases:
+      morning: "Pagi"
+      day: "Siang"
+      evening: "Sore"
+      night: "Malam"
+    flags:
+      alcohol: "Alkohol"
+      meds: "Obat-obatan"
+      illness: "Sedang tidak sehat"
+      hungry: "Lapar"
+      rested: "Cukup istirahat"

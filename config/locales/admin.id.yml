@@ -1,0 +1,57 @@
+id:
+  admin:
+    forbidden: "Akses ditolak"
+    feedback_messages:
+      index:
+        title: "Masukan"
+        note: "Diurutkan dari yang terbaru, maksimal %{limit} pesan. Pesan bersifat anonim."
+        empty: "Belum ada pesan."
+        destroy: "Hapus"
+        confirm: "Hapus pesan ini?"
+      destroyed: "Pesan telah dihapus."
+    articles:
+      created: "Artikel berhasil disimpan."
+      updated: "Artikel berhasil diperbarui."
+      destroyed: "Artikel telah dihapus."
+      back: "Kembali ke daftar"
+      kinds:
+        article: "Artikel"
+        news: "Berita"
+      statuses:
+        draft: "Draf"
+        scheduled: "Terjadwal"
+        published: "Diterbitkan"
+      index:
+        title: "Artikel dan berita"
+        new: "Artikel baru"
+        edit: "Edit"
+        destroy: "Hapus"
+        confirm: "Hapus artikel ini beserta semua terjemahannya?"
+        empty: "Belum ada artikel."
+      new:
+        title: "Artikel baru"
+      edit:
+        title: "Edit artikel"
+      form:
+        submit: "Simpan"
+        slug_hint: "Huruf Latin kecil, angka, dan tanda hubung. Nilai ini akan menjadi alamat halaman."
+        markdown_hint: "Teks menggunakan Markdown: ## judul, **tebal**, *miring*, [teks](https://example.com), - item daftar. HTML mentah tidak ditampilkan."
+        optional_language: "Opsional. Jika dikosongkan, pengunjung akan melihat teks dalam bahasa Inggris."
+        errors:
+          one: "1 kesalahan menyebabkan artikel tidak dapat disimpan:"
+          other: "%{count} kesalahan menyebabkan artikel tidak dapat disimpan:"
+  activerecord:
+    attributes:
+      article:
+        slug: "Slug"
+        kind: "Jenis"
+        publish: "Diterbitkan"
+        translations: "Terjemahan"
+      article/translations:
+        title: "Judul"
+        body: "Isi"
+        locale: "Bahasa"
+      article_translation:
+        title: "Judul"
+        body: "Isi"
+        locale: "Bahasa"

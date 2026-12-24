@@ -1,0 +1,7 @@
+id:
+  themes:
+    label: "Tema warna"
+    light: "Terang"
+    dark: "Gelap"
+    switch_to_light: "Beralih ke tema terang"
+    switch_to_dark: "Beralih ke tema gelap"

@@ -1,0 +1,23 @@
+id:
+  pages:
+    about:
+      title: "Tentang MindAtPlay"
+      sections:
+        project:
+          title: "Tentang proyek ini"
+          body: "MindAtPlay (mind_at_play) adalah situs kecil untuk mengamati diri sendiri. Anda dapat menjalankan tes singkat dan, jika mau, mencatat perasaan Anda sebelum memulai. Grafik menunjukkan perubahan hasil Anda dari waktu ke waktu."
+        not_medical:
+          title: "Apa arti hasil ini"
+          body: "Hasil ini bukan hasil medis atau ilmiah. Situs ini tidak menarik kesimpulan atau memberikan penilaian. Situs hanya menampilkan apa yang telah Anda lakukan."
+        same_device:
+          title: "Bandingkan pada perangkat yang sama"
+          body: "Waktu reaksi dipengaruhi layar, tetikus, papan ketik, dan peramban. Bandingkan sesi yang dilakukan pada perangkat yang sama."
+        data:
+          title: "Data apa yang disimpan"
+          body: "Tes tidak mengumpulkan data dari perangkat Anda. Saat masuk, server menyimpan data teknis sesi (alamat IP dan peramban). Data tersebut dihapus bersama akun Anda."
+        email:
+          title: "Alamat email Anda"
+          body: "Alamat email Anda hanya disimpan dalam bentuk hash. Alamat ini digunakan untuk konfirmasi pendaftaran dan pengaturan ulang kata sandi."
+        deletion:
+          title: "Menghapus akun"
+          body: "Anda dapat menghapus akun kapan saja. Semua data Anda akan dihapus."

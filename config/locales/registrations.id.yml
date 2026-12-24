@@ -1,0 +1,21 @@
+id:
+  registrations:
+    new:
+      title: "Daftar"
+    form:
+      nickname: "Nama samaran"
+      nickname_hint: "Demi privasi, kami menyarankan penggunaan nama rekaan."
+      email: "Email"
+      email_hint: "Alamat ini digunakan sekali untuk konfirmasi, lalu hanya untuk mengatur ulang kata sandi. Kami tidak menyimpannya."
+      email_confirmation: "Masukkan kembali email"
+      password: "Kata sandi"
+      password_confirmation: "Masukkan kembali kata sandi"
+      submit: "Daftar"
+      errors_header:
+        one: "%{count} kesalahan menyebabkan data tidak dapat disimpan:"
+        other: "%{count} kesalahan menyebabkan data tidak dapat disimpan:"
+    check_mail:
+      title: "Periksa email Anda"
+      body: "Kami telah mengirim tautan ke alamat yang Anda berikan. Buka tautan tersebut untuk menyelesaikan pendaftaran."
+      hint: "Tautan berlaku selama 24 jam. Jika tidak diterima, daftar kembali menggunakan alamat yang sama."
+    rate_limited: "Silakan coba lagi nanti."

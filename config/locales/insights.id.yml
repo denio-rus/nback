@@ -1,0 +1,48 @@
+id:
+  layout:
+    nav:
+      insights: "Tren saya"
+  games:
+    categories:
+      perception: "Persepsi"
+      executive: "Fungsi eksekutif"
+      memory: "Memori"
+      metacognition: "Metakognisi"
+      vigilance: "Kewaspadaan"
+  insights:
+    no_metric: "Tidak ada hasil"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}; %{second_label}: %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "jumlah"
+    same_device_note: "Bandingkan tes yang dilakukan pada perangkat yang sama"
+    summary:
+      count:
+        other: "%{count} sesi"
+      full: "%{count_text}, median %{median}, rentang %{min} hingga %{max}"
+    index:
+      title: "Tren saya"
+      intro: "Hanya Anda yang dapat melihat grafik ini. Pilih tes untuk melihat hasil Anda dari waktu ke waktu."
+      no_plays: "Anda belum pernah menjalankan tes"
+      open: "Buka"
+    show:
+      title: "Tren saya: %{game}"
+      no_points: "Anda belum menjalankan tes ini. Jalankan tes untuk melihat grafik di sini."
+      all: "Semua sesi"
+      all_hint: "Setiap titik mewakili satu sesi. Buka titik untuk melihat detailnya. Sumbu vertikal: hasil, %{unit}."
+      date_axis: "Tanggal"
+      sleep: "Jam tidur dan hasil"
+      sleep_axis: "Jam tidur"
+      flags: "Berdasarkan catatan sebelum tes"
+      flags_hint: "Hanya sesi dengan catatan yang disertakan. Lingkaran: kondisi ada. Belah ketupat: kondisi tidak ada."
+      flag_with: "Dengan “%{flag}”: %{summary}"
+      flag_without: "Tanpa “%{flag}”: %{summary}"
+      phases: "Berdasarkan waktu"
+      phase_line: "%{phase}: %{summary}"
+      back: "Semua tes"
+      point_title: "%{date}: %{value}"

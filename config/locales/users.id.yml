@@ -1,0 +1,12 @@
+id:
+  users:
+    show:
+      title: "Profil"
+      nickname: "Nama samaran"
+      destroy: "Hapus akun"
+      destroy_hint: "Tindakan ini akan menghapus akun, semua hasil tes, dan catatan sebelum tes. Tindakan ini tidak dapat dibatalkan."
+      password_placeholder: "Kata sandi Anda"
+      confirm_destroy: "Hapus akun beserta semua hasilnya?"
+    destroy:
+      success: "Akun berhasil dihapus."
+      wrong_password: "Kata sandi salah. Tidak ada yang dihapus."

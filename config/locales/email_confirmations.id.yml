@@ -1,0 +1,5 @@
+id:
+  email_confirmations:
+    show:
+      confirmed: "Alamat email Anda telah dikonfirmasi."
+      invalid: "Tautan konfirmasi ini tidak valid atau sudah kedaluwarsa. Silakan daftar kembali."
