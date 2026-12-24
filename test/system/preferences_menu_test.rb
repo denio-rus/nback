@@ -5,11 +5,10 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(1440, 900)
     visit games_path(locale: :en)
 
-    menu = find("nav details", visible: true)
-    menu.find("summary").click
+    find("nav details > summary", visible: true).click
     assert_selector "nav details[open]", visible: true
 
-    find("nav a", text: "News", visible: true).click
+    find("main").click
     assert_no_selector "nav details[open]", visible: true
   end
 
@@ -23,6 +22,6 @@ class PreferencesMenuTest < ApplicationSystemTestCase
 
     page.driver.browser.action.send_keys(:escape).perform
     assert_no_selector "nav details[open]", visible: true
-    assert_equal summary, page.driver.browser.switch_to.active_element
+    assert_equal summary.native, page.driver.browser.switch_to.active_element
   end
 end
