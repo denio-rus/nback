@@ -1,0 +1,7 @@
+it:
+  themes:
+    label: "Tema di colore"
+    light: "Chiaro"
+    dark: "Scuro"
+    switch_to_light: "Passa al tema chiaro"
+    switch_to_dark: "Passa al tema scuro"
