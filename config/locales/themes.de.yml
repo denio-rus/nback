@@ -1,0 +1,7 @@
+de:
+  themes:
+    label: "Farbschema"
+    light: "Hell"
+    dark: "Dunkel"
+    switch_to_light: "Zum hellen Design wechseln"
+    switch_to_dark: "Zum dunklen Design wechseln"
