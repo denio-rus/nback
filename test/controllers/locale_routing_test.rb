@@ -7,63 +7,53 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
 
   test "root redirects to the language from Accept-Language" do
     root_with "ru-RU,ru;q=0.9,en;q=0.8"
-
     assert_redirected_to "/ru/games"
   end
 
   test "root picks the first supported language in the header" do
-    root_with "de,fr;q=0.8,pt-BR;q=0.5,ru;q=0.4"
-
-    assert_redirected_to "/pt/games"
+    root_with "de,fr-FR;q=0.8,pt-BR;q=0.5,ru;q=0.4"
+    assert_redirected_to "/fr/games"
   end
 
   test "root falls back to the default language for unknown languages" do
-    root_with "de-DE,fr;q=0.8"
-
+    root_with "de-DE,it;q=0.8"
     assert_redirected_to "/en/games"
   end
 
   test "root falls back to the default language without a header" do
     get "/"
-
     assert_redirected_to "/en/games"
   end
 
   test "root ignores garbage and oversized headers" do
     [ "'; DROP TABLE users;--", ";;,,", "x" * 10_000, "../../etc/passwd" ].each do |header|
       root_with header
-
       assert_redirected_to "/en/games", header.first(20)
     end
   end
 
   test "root response varies by Accept-Language" do
     get "/"
-
     assert_includes response.headers["Vary"].to_s, "Accept-Language"
   end
 
   test "a language prefix alone redirects to the games list" do
     get "/ru"
-
     assert_redirected_to "/ru/games"
   end
 
   test "an unknown language prefix returns 404" do
     get "/xx/games"
-
     assert_response :not_found
   end
 
   test "a path without a language prefix returns 404" do
     get "/games"
-
     assert_response :not_found
   end
 
   test "links keep the language of the request" do
     get "/ru/games"
-
     assert_response :success
     assert_select "nav a[href=?]", "/ru/games", minimum: 1
     assert_select "nav a[href^=?]", "/en/", count: 2 # desktop and mobile language switchers
@@ -71,58 +61,49 @@ class LocaleRoutingTest < ActionDispatch::IntegrationTest
 
   test "health check works without a prefix" do
     get "/up"
-
     assert_response :success
   end
 
   test "html lang attribute follows the language" do
-    get "/ru/games"
-    assert_select "html[lang=?]", "ru"
-
-    get "/en/games"
-    assert_select "html[lang=?]", "en"
-
-    get "/pt/games"
-    assert_select "html[lang=?]", "pt"
+    { "ru" => "ru", "en" => "en", "pt" => "pt", "fr" => "fr" }.each do |locale, lang|
+      get "/#{locale}/games"
+      assert_select "html[lang=?]", lang
+    end
   end
 
   test "language switcher shows the current language name and accessible choices" do
     get "/ru/games"
-
     assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Изменить язык", text: "Русский", count: 2
     assert_select "nav [data-language-menu-target='menu'].hidden.bg-surface-raised", count: 2
     assert_select "nav a[href=?][lang='en']", "/en/games", text: "English"
     assert_select "nav a[href=?][lang='ru'][aria-current='true']", "/ru/games", text: "Русский"
 
     get "/en/games"
-
     assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Change language", text: "English", count: 2
     assert_select "nav a[href=?][lang='ru']", "/ru/games", text: "Русский"
 
     get "/es/games"
-
     assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Cambiar idioma", text: "Español", count: 2
     assert_select "nav a[href=?][lang='es'][aria-current='true']", "/es/games", text: "Español"
 
     get "/pt/games"
-
     assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Alterar idioma", text: "Português", count: 2
     assert_select "nav a[href=?][lang='pt'][aria-current='true']", "/pt/games", text: "Português"
+
+    get "/fr/games"
+    assert_select "nav button[aria-label=?][aria-haspopup='true'][aria-expanded='false']", "Changer de langue", text: "Français", count: 2
+    assert_select "nav a[href=?][lang='fr'][aria-current='true']", "/fr/games", text: "Français"
   end
 
   test "language switcher keeps the current page" do
     get "/ru/session/new"
-
     assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
-
     get "/pt/session/new"
-
     assert_select "nav a[href=?][lang='en']", "/en/session/new", text: "English"
   end
 
   test "mobile menu groups preferences and account separately from navigation" do
     get "/en/games"
-
     assert_select "#mobile-navigation p", text: "Preferences"
     assert_select "#mobile-navigation p", text: "Account"
     assert_select "#mobile-navigation a", text: "Tests"

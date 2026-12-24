@@ -1,0 +1,408 @@
+fr:
+  hello: "Bonjour le monde"
+  admin:
+    forbidden: "Accès refusé"
+    feedback_messages:
+      index:
+        title: "Retours"
+        note: "Les plus récents d’abord, jusqu’à %{limit} messages. Les messages sont anonymes."
+        empty: "Aucun message pour le moment."
+        destroy: "Supprimer"
+        confirm: "Supprimer ce message ?"
+      destroyed: "Message supprimé."
+    articles:
+      created: "Article enregistré."
+      updated: "Article mis à jour."
+      destroyed: "Article supprimé."
+      back: "Retour à la liste"
+      kinds:
+        article: "Article"
+        news: "Actualité"
+      statuses:
+        draft: "Brouillon"
+        scheduled: "Programmé"
+        published: "Publié"
+      index:
+        title: "Articles et actualités"
+        new: "Nouvel article"
+        edit: "Modifier"
+        destroy: "Supprimer"
+        confirm: "Supprimer cet article et toutes ses traductions ?"
+        empty: "Aucun article pour le moment."
+      new:
+        title: "Nouvel article"
+      edit:
+        title: "Modification de l’article"
+      form:
+        submit: "Enregistrer"
+        slug_hint: "Lettres latines minuscules, chiffres et traits d’union. Ce texte devient l’adresse de la page."
+        markdown_hint: "Le texte est rédigé en Markdown : ## titre, **gras**, *italique*, [texte](https://example.com), - élément de liste. Le HTML brut n’est pas affiché."
+        optional_language: "Facultatif. Si ce champ reste vide, les visiteurs verront le texte anglais."
+        errors:
+          one: "Une erreur a empêché l’enregistrement de l’article :"
+          other: "%{count} erreurs ont empêché l’enregistrement de l’article :"
+  articles:
+    read_more: "Lire la suite"
+    fallback_notice: "Ce texte n’est pas encore disponible dans votre langue. La version anglaise est affichée."
+    index:
+      title:
+        article: "Articles"
+        news: "Actualités"
+      empty: "Aucun contenu pour le moment."
+    show:
+      back:
+        article: "Tous les articles"
+        news: "Toutes les actualités"
+  game_sessions:
+    new:
+      title: "Avant de commencer"
+    show:
+      check_in: "Votre note avant le test"
+      check_in_sleep: "Sommeil : %{hours} h"
+      check_in_day_phase: "Moment de la journée : %{phase}"
+      check_in_flags: "Indications : %{flags}"
+      blocks: "Par blocs"
+      block: "Bloc %{label} : médiane %{median} ms, erreurs %{errors}"
+      block_no_median: "Bloc %{label} : aucune réponse correcte chronométrée, erreurs %{errors}"
+      block_empty: "Bloc %{label} : aucun essai"
+      part: "Partie %{label} : médiane %{median} ms, erreurs %{errors}"
+      part_no_median: "Partie %{label} : aucune réponse correcte chronométrée, erreurs %{errors}"
+      part_empty: "Partie %{label} : aucun essai"
+      strip: "Tous les essais dans l’ordre"
+      strip_legend: "Cercle : bonne réponse. Carré : mauvaise réponse. Tiret : aucune réponse."
+      outcome:
+        correct: "Essai %{n} : bonne réponse"
+        wrong: "Essai %{n} : mauvaise réponse"
+        miss: "Essai %{n} : aucune réponse"
+      back: "Retour au test"
+    result:
+      repeat: "Repasser le test"
+      back_to_games: "← Retour aux tests"
+  check_ins:
+    form:
+      title: "Comment vous sentez-vous en ce moment ?"
+      why: "Tout est facultatif. Cette note donne plus de sens à vos graphiques personnels. Vous pouvez aussi l’ignorer en un clic."
+      sleep_hours: "Heures de sommeil la nuit dernière"
+      day_phase: "Moment de la journée"
+      flags: "Éléments éventuels"
+      start: "Commencer avec une note"
+      skip: "Ignorer"
+      errors:
+        sleep_hours: "Le nombre d’heures de sommeil doit être compris entre 0 et 24."
+        day_phase: "Choisissez l’un des moments de la journée proposés."
+        flags: "Les indications n’ont pas pu être enregistrées. Veuillez réessayer."
+        user: "La note n’a pas pu être enregistrée. Veuillez réessayer."
+    day_phases:
+      morning: "Matin"
+      day: "Journée"
+      evening: "Soir"
+      night: "Nuit"
+    flags:
+      alcohol: "Alcool"
+      meds: "Médicaments"
+      illness: "Maladie"
+      hungry: "Faim"
+      rested: "En forme"
+  email_confirmations:
+    show:
+      confirmed: "Votre adresse e-mail est confirmée."
+      invalid: "Ce lien de confirmation est invalide ou a expiré. Veuillez vous réinscrire."
+  feedback:
+    thanks: "Merci, votre message a bien été reçu."
+    rate_limited: "Vous avez envoyé trop de messages. Veuillez réessayer plus tard."
+    kinds:
+      bug: "Quelque chose ne fonctionne pas"
+      idea: "Une idée"
+      other: "Autre chose"
+  feedback_messages:
+    new:
+      title: "Retour"
+      privacy: "N’indiquez aucune donnée personnelle. Le message est anonyme : nous ne conservons pas l’identité de son auteur."
+      kind: "De quoi s’agit-il ?"
+      body: "Votre message"
+      submit: "Envoyer"
+  games:
+    index:
+      start: "Commencer"
+      details: "En savoir plus"
+    show:
+      play: "Lancer le test"
+    categories:
+      perception: "Perception"
+      executive: "Fonctions exécutives"
+      memory: "Mémoire"
+      metacognition: "Métacognition"
+      vigilance: "Vigilance"
+    adaptive_reaction_test:
+      title: "Test de réaction adaptatif"
+      description: "Répondez aussi vite que possible tandis que la règle associée aux boutons change d’une partie à l’autre."
+      ui:
+        title: "Test de réaction adaptatif"
+        press_start: "Appuyez sur « Commencer »"
+        start: "Commencer"
+        get_ready: "Préparez-vous…"
+        saving: "Enregistrement des résultats…"
+        finished: "Test terminé !"
+        save_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
+        part_intro: "Partie %{part} sur %{total}. Lisez la règle, puis appuyez sur Commencer."
+        part: "Partie %{part} sur %{total}"
+        rule: "Règle : rouge = %{red}, vert = %{green}"
+        begin_part: "Commencer"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "erreurs"
+        results_title: "Résultats par phase"
+        phase_header: "Phase"
+        phase: "Phase %{phase}"
+        median_rt: "Temps de réaction médian des bonnes réponses"
+        correct_responses: "Réponses correctes"
+        errors: "Erreurs"
+        interpretation: "La phase 2 utilise la correspondance inversée ; les phases 1 et 3 utilisent la même correspondance. Les différences peuvent être liées à l’inversion de la règle, à l’apprentissage, à l’ordre ou à la fatigue. Elles ne constituent pas une mesure isolée de la capacité à changer de règle ou de la flexibilité cognitive."
+    nback:
+      title: "N-Back"
+      description: "Répondez uniquement lorsque le chiffre affiché correspond à celui présenté deux étapes auparavant. La tâche comporte 50 stimuli, dont 12 cibles."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "Appuyez sur Correspondance uniquement si le chiffre actuel est identique à celui affiché deux stimuli plus tôt. Les deux premiers stimuli ne peuvent pas être des cibles."
+        press_start: "Appuyez sur « Commencer »"
+        start: "Commencer"
+        match: "Correspondance"
+        started: "Le test a commencé…"
+        hits: "Réponses correctes"
+        misses: "Omissions"
+        false_alarms: "Fausses alarmes"
+        saving: "Enregistrement des résultats…"
+        finished: "Test terminé ! Le résultat calculé par le serveur est affiché ci-dessous."
+        submission_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
+        results: "Résultats"
+        hit_rate: "Taux de détection"
+        false_alarm_rate: "Taux de fausses alarmes"
+        denominator_note: "Les taux sont calculés à partir de %{targets} essais cibles et %{non_targets} essais non cibles."
+        secondary_label: "taux de fausses alarmes"
+    reaction_time:
+      title: "Temps de réaction simple"
+      description: "Appuyez sur la barre d’espace ou cliquez sur le cercle dès qu’il devient vert."
+      ui:
+        title: "Temps de réaction simple"
+        press_start: "Cliquez pour commencer"
+        response: "Cliquez lorsque le cercle devient vert"
+        start: "Commencer"
+        get_ready: "Préparez-vous…"
+        measured_ready: "Préparez-vous"
+        practice_trial: "Entraînement %{current} / %{total}"
+        practice_valid: "Prêt"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} ms"
+        trial_missed: "Omission"
+        trial_false_start: "Faux départ"
+        saving: "Enregistrement…"
+        finished: "Test terminé !"
+        save_failed: "L’enregistrement du résultat n’a pas pu être confirmé. Veuillez vérifier votre historique avant de commencer un autre test."
+        secondary_label: "erreurs"
+        misses_label: "omissions"
+        false_starts_label: "faux départs"
+    stroop_test:
+      title: "Test de Stroop"
+      description: "Appuyez sur le bouton correspondant à la couleur de l’encre, sans tenir compte du mot."
+      ui:
+        title: "Test de Stroop"
+        press_start: "Appuyez sur « Commencer »"
+        start: "Commencer"
+        started: "Le test a commencé…"
+        correct: "Correct"
+        errors: "Erreurs"
+        saving: "Enregistrement des résultats…"
+        finished: "Test terminé ! Le résultat calculé par le serveur est affiché ci-dessous."
+        save_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
+        colors:
+          red: "Rouge"
+          green: "Vert"
+          blue: "Bleu"
+          yellow: "Jaune"
+        stimulus_words:
+          red: "rouge"
+          green: "vert"
+          blue: "bleu"
+          yellow: "jaune"
+        secondary_label: "erreurs"
+        condition_results: "Résultats par condition"
+        conditions:
+          congruent: "Congruente"
+          incongruent: "Incongruente"
+          neutral: "Neutre"
+        median_rt: "Temps de réaction médian correct"
+        accuracy: "Précision"
+        correct_responses: "Correctes"
+        incorrect_responses: "Incorrectes"
+        errors_count: "Nombre total d’erreurs"
+        omissions: "Omissions"
+        contrasts: "Contrastes des temps de réaction"
+        stroop_interference_ms: "Interférence (incongruente − neutre)"
+        stroop_facilitation_ms: "Facilitation (neutre − congruente)"
+        stroop_effect_ms: "Effet Stroop (incongruente − congruente)"
+        contrast_threshold: "Les contrastes ne sont affichés que si chaque condition comporte au moins 10 réponses correctes."
+  insights:
+    no_metric: "Aucun résultat"
+    primary_with_secondary: "%{primary} (%{label} : %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label} : %{first} ; %{second_label} : %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "nombre"
+    same_device_note: "Comparez les sessions sur le même appareil"
+    summary:
+      count:
+        one: "%{count} passage"
+        other: "%{count} passages"
+      full: "%{count_text}, médiane %{median}, intervalle de %{min} à %{max}"
+    index:
+      title: "Mes tendances"
+      intro: "Vous seul voyez ces graphiques. Choisissez un test pour voir l’évolution de vos résultats."
+      no_plays: "Aucun passage pour le moment"
+      open: "Ouvrir"
+    show:
+      title: "Mes tendances : %{game}"
+      no_points: "Aucun passage pour le moment. Effectuez ce test pour voir apparaître le graphique."
+      all: "Tous les passages"
+      all_hint: "Un point correspond à un passage. Ouvrez un point pour voir ses détails. Axe vertical : résultat, %{unit}."
+      date_axis: "Date"
+      sleep: "Durée du sommeil et résultat"
+      sleep_axis: "Heures de sommeil"
+      flags: "Selon la note avant le test"
+      flags_hint: "Seuls les passages accompagnés d’une note sont pris en compte. Cercle : avec l’indication. Losange : sans."
+      flag_with: "Avec « %{flag} » : %{summary}"
+      flag_without: "Sans « %{flag} » : %{summary}"
+      phases: "Selon le moment de la journée"
+      phase_line: "%{phase} : %{summary}"
+      back: "Tous les tests"
+      point_title: "%{date} : %{value}"
+  languages:
+    en: "English"
+    es: "Español"
+    pt: "Português"
+    ru: "Русский"
+    fr: "Français"
+  layout:
+    nav:
+      games: "Tests"
+      profile: "Profil"
+      sign_out: "Se déconnecter"
+      sign_in: "Se connecter"
+      sign_up: "S’inscrire"
+      admin_users: "Utilisateurs"
+      admin_feedback: "Retours"
+      admin_articles: "Gestion des articles"
+      about: "À propos"
+      news: "Actualités"
+      articles: "Articles"
+      insights: "Mes tendances"
+    mobile_menu:
+      open: "Ouvrir le menu de navigation"
+      close: "Fermer le menu de navigation"
+      preferences: "Préférences"
+      account: "Compte"
+      change_language: "Changer de langue"
+  mailers:
+    passwords:
+      reset:
+        subject: "Réinitialiser votre mot de passe"
+        intro: "Vous pouvez réinitialiser votre mot de passe sur"
+        link_text: "cette page de réinitialisation du mot de passe"
+        expires: "Ce lien expirera dans %{time}."
+    registrations:
+      confirm:
+        subject: "Confirmez votre adresse e-mail"
+        intro: "Pour terminer votre inscription, ouvrez"
+        link_text: "cette page de confirmation"
+        expires: "Ce lien expirera dans %{time}."
+  pages:
+    about:
+      title: "À propos de MindAtPlay"
+      sections:
+        project:
+          title: "De quoi s’agit-il ?"
+          body: "MindAtPlay (mind_at_play) est un petit site dédié à l’observation de soi. Vous effectuez de courts tests et pouvez, si vous le souhaitez, noter votre état avant de les commencer. Les graphiques montrent l’évolution de vos propres résultats au fil du temps."
+        not_medical:
+          title: "Ce que les résultats ne sont pas"
+          body: "Les résultats ne sont ni médicaux ni scientifiques. Le site ne tire aucune conclusion et n’attribue aucune note. Il montre simplement ce que vous avez fait."
+        same_device:
+          title: "Comparer sur un même appareil"
+          body: "Le temps de réaction dépend de l’écran, de la souris, du clavier et du navigateur. Comparez les passages effectués sur le même appareil."
+        data:
+          title: "Données enregistrées"
+          body: "Les tests ne collectent aucune donnée sur votre appareil. Lorsque vous vous connectez, le serveur conserve des données techniques de session (adresse IP et navigateur). Elles sont supprimées avec votre compte."
+        email:
+          title: "Votre adresse e-mail"
+          body: "Votre adresse e-mail n’est conservée que sous forme de hachage. Elle sert à confirmer votre inscription et à réinitialiser votre mot de passe."
+        deletion:
+          title: "Supprimer votre compte"
+          body: "Vous pouvez supprimer votre compte à tout moment. Toutes vos données seront alors effacées."
+  passwords:
+    new:
+      title: "Mot de passe oublié ?"
+      email_placeholder: "Saisissez votre adresse e-mail"
+      submit: "Envoyer les instructions"
+    edit:
+      title: "Modifier votre mot de passe"
+      password_placeholder: "Saisissez un nouveau mot de passe"
+      confirmation_placeholder: "Saisissez à nouveau le mot de passe"
+      submit: "Enregistrer"
+    create:
+      sent: "Les instructions de réinitialisation ont été envoyées (si un compte existe avec cette adresse e-mail)."
+    update:
+      success: "Votre mot de passe a été réinitialisé."
+      mismatch: "Les mots de passe ne correspondent pas."
+    invalid_token: "Le lien de réinitialisation du mot de passe est invalide ou a expiré."
+    rate_limited: "Veuillez réessayer plus tard."
+  registrations:
+    new:
+      title: "S’inscrire"
+    form:
+      nickname: "Pseudonyme"
+      nickname_hint: "Pour préserver votre vie privée, nous vous recommandons d’utiliser un nom fictif."
+      email: "E-mail"
+      email_hint: "Utilisé une seule fois pour confirmer votre adresse, puis uniquement pour réinitialiser votre mot de passe. Nous ne conservons pas votre adresse."
+      email_confirmation: "Confirmer l’e-mail"
+      password: "Mot de passe"
+      password_confirmation: "Confirmer le mot de passe"
+      submit: "S’inscrire"
+      errors_header:
+        one: "%{count} erreur a empêché l’enregistrement :"
+        other: "%{count} erreurs ont empêché l’enregistrement :"
+    check_mail:
+      title: "Vérifiez votre messagerie"
+      body: "Nous avons envoyé un lien à l’adresse indiquée. Suivez-le pour terminer votre inscription."
+      hint: "Le lien est valable 24 heures. Si vous ne le recevez pas, recommencez l’inscription avec la même adresse."
+    rate_limited: "Veuillez réessayer plus tard."
+  sessions:
+    new:
+      title: "Se connecter"
+      nickname_placeholder: "Saisissez votre pseudonyme"
+      password_placeholder: "Saisissez votre mot de passe"
+      submit: "Se connecter"
+      forgot_password: "Mot de passe oublié ?"
+    create:
+      invalid: "Vérifiez votre pseudonyme ou votre mot de passe."
+      unconfirmed: "Veuillez d’abord confirmer votre adresse e-mail en suivant le lien envoyé dans le message."
+    rate_limited: "Veuillez réessayer plus tard."
+  themes:
+    label: "Thème de couleur"
+    light: "Clair"
+    dark: "Sombre"
+    switch_to_light: "Passer au thème clair"
+    switch_to_dark: "Passer au thème sombre"
+  users:
+    show:
+      title: "Profil"
+      nickname: "Pseudonyme"
+      destroy: "Supprimer le compte"
+      destroy_hint: "Cette action supprime votre compte, tous vos résultats de tests et vos notes préalables. Elle est irréversible."
+      password_placeholder: "Votre mot de passe"
+      confirm_destroy: "Supprimer le compte et tous ses résultats ?"
+    destroy:
+      success: "Le compte a été supprimé."
+      wrong_password: "Le mot de passe est incorrect. Rien n’a été supprimé."

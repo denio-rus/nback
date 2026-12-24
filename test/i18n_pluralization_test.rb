@@ -26,4 +26,10 @@ class I18nPluralizationTest < ActiveSupport::TestCase
     assert_equal "2 testes", plural(2, :pt)
     assert_equal "0 testes", plural(0, :pt)
   end
+
+  test "french uses the singular form for zero and one" do
+    assert_equal "0 passage", plural(0, :fr)
+    assert_equal "1 passage", plural(1, :fr)
+    assert_equal "2 passages", plural(2, :fr)
+  end
 end
