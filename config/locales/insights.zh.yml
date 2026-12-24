@@ -1,0 +1,48 @@
+zh:
+  layout:
+    nav:
+      insights: "我的趋势"
+  games:
+    categories:
+      perception: "感知"
+      executive: "执行功能"
+      memory: "记忆"
+      metacognition: "元认知"
+      vigilance: "警觉性"
+  insights:
+    no_metric: "暂无结果"
+    primary_with_secondary: "%{primary}（%{label}：%{secondary}）"
+    primary_with_two_secondaries: "%{primary}（%{first_label}：%{first}；%{second_label}：%{second}）"
+    units:
+      ms: "毫秒"
+      "%": "%"
+    axis_units:
+      ms: "毫秒"
+      "%": "%"
+      count: "次数"
+    same_device_note: "请在同一设备上比较测试结果"
+    summary:
+      count:
+        other: "%{count} 次测试"
+      full: "%{count_text}，中位数 %{median}，范围 %{min} 至 %{max}"
+    index:
+      title: "我的趋势"
+      intro: "只有你能看到这些图表。选择一项测试，查看结果随时间的变化。"
+      no_plays: "尚无测试记录"
+      open: "打开"
+    show:
+      title: "我的趋势：%{game}"
+      no_points: "尚无测试记录。完成此测试后，图表将在这里显示。"
+      all: "所有测试记录"
+      all_hint: "一个数据点代表一次测试。打开数据点可查看详情。纵轴：结果，单位 %{unit}。"
+      date_axis: "日期"
+      sleep: "睡眠时长与测试结果"
+      sleep_axis: "睡眠时长（小时）"
+      flags: "按测试前记录分类"
+      flags_hint: "仅包含填写了记录的测试。圆形：有此标记。菱形：无此标记。"
+      flag_with: "有“%{flag}”：%{summary}"
+      flag_without: "无“%{flag}”：%{summary}"
+      phases: "按一天中的时段"
+      phase_line: "%{phase}：%{summary}"
+      back: "所有测试"
+      point_title: "%{date}：%{value}"
