@@ -40,17 +40,20 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     assert_selector "html[data-palette='pink-vivid']"
   end
 
-  test "mobile palette choices are behind a theme control" do
+  test "mobile palette choices are hidden until the palette menu opens" do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit games_path(locale: :en)
 
-    palette_menu = find("nav details[data-palette-menu] > summary", visible: true)
+    find("button[data-mobile-nav-target='toggle']", visible: true).click
+    assert_selector "#mobile-navigation:not(.hidden)", visible: true
+
+    palette_menu = find("#mobile-navigation details[data-palette-menu] > summary", visible: true)
     assert_no_selector "nav details[data-palette-menu] [data-palette-value]", visible: true
 
     palette_menu.click
-    assert_selector "nav details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true
+    assert_selector "#mobile-navigation details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true
 
-    find("nav details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true).click
+    find("#mobile-navigation details[data-palette-menu] [data-palette-value=\"pink-vivid\"]", visible: true).click
     assert_selector "html[data-palette=\"pink-vivid\"]"
   end
 end
