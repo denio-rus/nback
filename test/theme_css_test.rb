@@ -11,7 +11,7 @@ class ThemeCssTest < ActiveSupport::TestCase
 
   def palette_block(palette, dark: false)
     selector = dark ? %Q(html[data-theme="dark"][data-palette="#{palette}"]) : %Q(html[data-palette="#{palette}"])
-    CSS[/#{Regexp.escape(selector)}\s*\{(.*?)\}/m, 1]
+    CSS[ /#{Regexp.escape(selector)}\s*\{(.*?)\}/m, 1 ]
   end
 
   def theme_theme_block = CSS[/@theme inline\s*\{(.*?)\n\}/m, 1]
@@ -53,7 +53,7 @@ class ThemeCssTest < ActiveSupport::TestCase
 
   test "every palette defines accents for light and dark appearances" do
     ApplicationHelper::PALETTES.each do |palette|
-      [false, true].each do |dark|
+      [ false, true ].each do |dark|
         block = palette_block(palette, dark: dark)
         assert block, "#{palette} is missing its #{dark ? "dark" : "light"} palette"
         assert_match(/--accent:\s*oklch\(/, block)
