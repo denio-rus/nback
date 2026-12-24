@@ -1,0 +1,21 @@
+pt:
+  registrations:
+    new:
+      title: "Cadastrar-se"
+    form:
+      nickname: "Pseudônimo"
+      nickname_hint: "Para sua privacidade, recomendamos usar um nome fictício."
+      email: "E-mail"
+      email_hint: "Usado uma vez para confirmar seu endereço e depois apenas para redefinir sua senha. Não armazenamos o endereço."
+      email_confirmation: "Digite o e-mail novamente"
+      password: "Senha"
+      password_confirmation: "Digite a senha novamente"
+      submit: "Cadastrar-se"
+      errors_header:
+        one: "%{count} erro impediu o salvamento:"
+        other: "%{count} erros impediram o salvamento:"
+    check_mail:
+      title: "Verifique seu e-mail"
+      body: "Enviamos um link para o endereço informado. Acesse-o para concluir seu cadastro."
+      hint: "O link é válido por 24 horas. Se não chegar, cadastre-se novamente com o mesmo endereço."
+    rate_limited: "Tente novamente mais tarde."

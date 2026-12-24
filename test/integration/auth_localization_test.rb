@@ -8,6 +8,10 @@ class AuthLocalizationTest < ActionDispatch::IntegrationTest
     get "/ru/session/new"
     assert_select "h1", "Вход"
     assert_select "input[type=submit][value=?]", "Войти"
+
+    get "/pt/session/new"
+    assert_select "h1", "Entrar"
+    assert_select "input[type=submit][value=?]", "Entrar"
   end
 
   test "sign up page is localized and asks not to use a real name" do
@@ -19,6 +23,11 @@ class AuthLocalizationTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Регистрация"
     assert_select "body", /вымышленное имя/i
     assert_select "input[type=submit][value=?]", "Зарегистрироваться"
+
+    get "/pt/registrations/new"
+    assert_select "h1", "Cadastrar-se"
+    assert_select "body", /nome fictício/i
+    assert_select "input[type=submit][value=?]", "Cadastrar-se"
   end
 
   test "forgot password and update password pages are localized" do
@@ -27,6 +36,9 @@ class AuthLocalizationTest < ActionDispatch::IntegrationTest
 
     get edit_password_path(users(:one).password_reset_token, locale: :ru)
     assert_select "h1", "Новый пароль"
+
+    get "/pt/passwords/new"
+    assert_select "h1", "Esqueceu sua senha?"
   end
 
   test "profile page is localized" do

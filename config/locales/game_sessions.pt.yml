@@ -1,0 +1,24 @@
+pt:
+  game_sessions:
+    show:
+      check_in: "Sua anotação antes do teste"
+      check_in_sleep: "Sono: %{hours} h"
+      check_in_day_phase: "Período do dia: %{phase}"
+      check_in_flags: "Marcações: %{flags}"
+      blocks: "Por blocos"
+      block: "Bloco %{label}: mediana %{median} ms, erros %{errors}"
+      block_no_median: "Bloco %{label}: nenhuma resposta correta com tempo, erros %{errors}"
+      block_empty: "Bloco %{label}: nenhuma tentativa"
+      part: "Parte %{label}: mediana %{median} ms, erros %{errors}"
+      part_no_median: "Parte %{label}: nenhuma resposta correta com tempo, erros %{errors}"
+      part_empty: "Parte %{label}: nenhuma tentativa"
+      strip: "Todas as tentativas em ordem"
+      strip_legend: "Círculo: resposta correta. Quadrado: resposta incorreta. Traço: sem resposta."
+      outcome:
+        correct: "Tentativa %{n}: resposta correta"
+        wrong: "Tentativa %{n}: resposta incorreta"
+        miss: "Tentativa %{n}: sem resposta"
+      back: "Voltar ao teste"
+    result:
+      repeat: "Fazer o teste novamente"
+      back_to_games: "← Voltar aos testes"
