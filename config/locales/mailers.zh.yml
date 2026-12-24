@@ -1,0 +1,14 @@
+zh:
+  mailers:
+    passwords:
+      reset:
+        subject: "重置密码"
+        intro: "你可以在此重置密码："
+        link_text: "密码重置页面"
+        expires: "此链接将在 %{time} 后失效。"
+    registrations:
+      confirm:
+        subject: "确认邮箱地址"
+        intro: "要完成注册，请打开："
+        link_text: "邮箱确认页面"
+        expires: "此链接将在 %{time} 后失效。"
