@@ -123,7 +123,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     end
 
     incongruent = build_incongruent_trials
-    shuffle_without_long_condition_runs(congruent + incongruent + neutral)
+    shuffle_without_adjacent_repeats(congruent + incongruent + neutral)
   end
 
   # Distributes any remainder randomly, so each color count differs by at most one.
@@ -149,25 +149,31 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     end
   end
 
-  # Avoid long condition runs and any immediately repeated word/ink stimulus.
-  def shuffle_without_long_condition_runs(sequence)
-    1_000.times do
-      shuffled = sequence.shuffle
-      condition_run = 0
-      previous_condition = nil
-      previous_pair = nil
-      acceptable = shuffled.all? do |trial|
-        condition_run = trial["condition"] == previous_condition ? condition_run + 1 : 1
-        pair = [ trial["word"], trial["ink_color"] ]
-        valid = condition_run <= 3 && pair != previous_pair
-        previous_condition = trial["condition"]
-        previous_pair = pair
-        valid
+  # Draw from groups of identical stimuli, never choosing the previous group.
+  # When a condition has appeared three times in a row, choose another condition.
+  def shuffle_without_adjacent_repeats(sequence)
+    groups = sequence.group_by { |trial| trial.values_at("word", "ink_color") }.values
+    groups.each(&:shuffle!)
+
+    shuffled = []
+    previous_condition = nil
+    condition_run = 0
+
+    until groups.empty?
+      candidates = groups.each_index.select do |index|
+        condition = groups[index].first["condition"]
+        condition_run < 3 || condition != previous_condition
       end
-      return shuffled if acceptable
+      group_index = candidates.sample
+      trial = groups[group_index].pop
+      shuffled << trial
+      groups.delete_at(group_index) if groups[group_index].empty?
+
+      condition_run = trial["condition"] == previous_condition ? condition_run + 1 : 1
+      previous_condition = trial["condition"]
     end
 
-    raise "could not shuffle Stroop sequence without repetitive runs"
+    shuffled
   end
 
   def valid_setup?(setup)
