@@ -44,7 +44,7 @@ class LayoutLocalizationTest < ActionDispatch::IntegrationTest
 
     get "/ru/games"
 
-    assert_select "nav a[href='#{user_path(user)}']", text: user.nickname
+    assert_select "nav a[href='#{user_path(user, locale: :ru)}']", text: user.nickname
     assert_select "nav a", text: "Профиль", count: 0
     assert_select "nav button", text: "Выйти"
   end
