@@ -4,6 +4,10 @@ ja:
       title: "開始前に"
   check_ins:
     form:
+      recent_title: "最近のチェックインはまだ有効です"
+      recent_why: "このテストに使用するか、先に確認して変更できます。"
+      start_test: "テストを開始"
+      review: "Check-inを確認"
       title: "今の調子はいかがですか？"
       why: "すべて任意です。このメモは自分のグラフを理解するのに役立ちます。ワンクリックでスキップすることもできます。"
       sleep_hours: "昨夜の睡眠時間"
