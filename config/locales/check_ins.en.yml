@@ -5,6 +5,10 @@ en:
   check_ins:
     form:
       title: "How are things right now?"
+      recent_title: "Your recent check-in is still current"
+      recent_why: "You can use it for this test or review and update it first."
+      start_test: "Start test"
+      review: "Review Check-in"
       why: "Everything here is optional. A note makes your own charts more meaningful, and you can skip it with one button."
       sleep_hours: "Hours of sleep last night"
       day_phase: "Time of day"
