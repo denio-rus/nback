@@ -38,12 +38,14 @@ class LayoutLocalizationTest < ActionDispatch::IntegrationTest
     assert_select "nav a", text: "Cadastrar-se"
   end
 
-  test "signed in navigation shows profile and sign out" do
-    sign_in_as(users(:one))
+  test "signed in navigation links the nickname to the profile" do
+    user = users(:one)
+    sign_in_as(user)
 
     get "/ru/games"
 
-    assert_select "nav a", text: "Профиль"
+    assert_select "nav a[href='#{user_path(user, locale: :ru)}']", text: user.nickname
+    assert_select "nav a", text: "Профиль", count: 0
     assert_select "nav button", text: "Выйти"
   end
 
