@@ -87,7 +87,7 @@ class GameSessionsController < ApplicationController
   private
 
   def recent_check_in
-    Current.user.check_ins.where(created_at: CHECK_IN_VALIDITY.ago..).order(created_at: :desc).first
+    Current.user.check_ins.where(updated_at: CHECK_IN_VALIDITY.ago..).order(created_at: :desc).first
   end
 
   # No check-in for anonymous visitors, for "skip" and for a form left empty.
