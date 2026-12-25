@@ -91,6 +91,33 @@ class CheckInFormTest < ActionDispatch::IntegrationTest
     assert_redirected_to play_game_game_session_path(@game, GameSession.order(:id).last)
   end
 
+  test "reviewing a check-in already used by a test creates a new check-in" do
+    sign_in_as(@user)
+    check_in = @user.check_ins.create!(sleep_hours: 7, day_phase: "morning", flags: { rested: true })
+    post game_game_sessions_path(@game), params: { reuse_check_in: "1" }
+    previous_session = last_session
+
+    assert_equal check_in, previous_session.check_in
+
+    assert_difference "CheckIn.count", 1 do
+      post game_game_sessions_path(@game), params: {
+        check_in_id: check_in.id,
+        check_in: { sleep_hours: "6.5", day_phase: "evening", flags: { rested: "0", hungry: "1" } }
+      }
+    end
+
+    new_check_in = last_session.check_in
+    assert_not_equal check_in, new_check_in
+    assert_equal BigDecimal("7"), check_in.reload.sleep_hours
+    assert_equal "morning", check_in.day_phase
+    assert_equal [ "rested" ], check_in.flag_keys
+    assert_equal BigDecimal("6.5"), new_check_in.sleep_hours
+    assert_equal "evening", new_check_in.day_phase
+    assert_equal [ "hungry" ], new_check_in.flag_keys
+    assert_equal check_in, previous_session.reload.check_in
+    assert_redirected_to play_game_game_session_path(@game, last_session)
+  end
+
   test "a check-in older than one hour does not bypass the form" do
     sign_in_as(@user)
     travel_to 61.minutes.ago do
