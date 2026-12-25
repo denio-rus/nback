@@ -149,19 +149,17 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     end
   end
 
-  # Avoid long condition runs and three identical word/ink stimuli in a row.
+  # Avoid long condition runs and any immediately repeated word/ink stimulus.
   def shuffle_without_long_condition_runs(sequence)
-    100.times do
+    1_000.times do
       shuffled = sequence.shuffle
       condition_run = 0
-      pair_run = 0
       previous_condition = nil
       previous_pair = nil
       acceptable = shuffled.all? do |trial|
         condition_run = trial["condition"] == previous_condition ? condition_run + 1 : 1
         pair = [ trial["word"], trial["ink_color"] ]
-        pair_run = pair == previous_pair ? pair_run + 1 : 1
-        valid = condition_run <= 3 && pair_run <= 2
+        valid = condition_run <= 3 && pair != previous_pair
         previous_condition = trial["condition"]
         previous_pair = pair
         valid
@@ -179,6 +177,9 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     return false unless sequence.is_a?(Array) && sequence.size == TRIAL_COUNTS.values.sum
     return false unless sequence.all? { |trial| valid_stimulus?(trial) }
     return false unless sequence.map { |trial| trial["condition"] }.tally == TRIAL_COUNTS
+    return false unless sequence.each_cons(2).all? do |first, second|
+      first.values_at("word", "ink_color") != second.values_at("word", "ink_color")
+    end
 
     CONDITIONS.all? do |condition|
       condition_trials = sequence.select { |trial| trial["condition"] == condition }
