@@ -7,6 +7,7 @@ class CheckInFormTest < ActionDispatch::IntegrationTest
     Games::Registry.sync!
     @game = Game.find_by!(system_name: "reaction_time")
     @user = users(:one)
+    @user.check_ins.destroy_all
   end
 
   def start(params = {})
@@ -86,7 +87,7 @@ class CheckInFormTest < ActionDispatch::IntegrationTest
 
     assert_equal BigDecimal("6.5"), check_in.reload.sleep_hours
     assert_equal "evening", check_in.day_phase
-    assert_equal ["hungry"], check_in.flag_keys
+    assert_equal [ "hungry" ], check_in.flag_keys
     assert_equal check_in, GameSession.order(:id).last.check_in
     assert_redirected_to play_game_game_session_path(@game, GameSession.order(:id).last)
   end
@@ -128,7 +129,9 @@ class CheckInFormTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "form[action=?]", game_game_sessions_path(@game)
-    assert_equal 0, GameSession.count
+    assert_no_difference "GameSession.count" do
+      get new_game_game_session_path(@game)
+    end
   end
 
   test "anonymous does not see the form" do
