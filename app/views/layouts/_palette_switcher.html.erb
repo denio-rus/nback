@@ -1,7 +1,7 @@
 <div data-controller="palette" class="w-full min-w-56">
   <fieldset>
     <legend class="mb-2 text-sm font-semibold"><%= t("palettes.label") %></legend>
-    <div class="grid grid-cols-5 gap-2">
+    <div class="grid grid-flow-col grid-rows-2 grid-cols-5 gap-2">
       <% ApplicationHelper::PALETTES.each do |palette| %>
         <button type="button"
                 data-palette-target="option"
