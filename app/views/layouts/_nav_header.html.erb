@@ -10,13 +10,13 @@
 
       <div class="hidden items-center gap-5 xl:flex">
         <div class="flex items-center gap-5">
-          <%= link_to t("layout.nav.games"), games_path, class: "whitespace-nowrap rounded-xl bg-accent-ink px-3 py-2 font-semibold text-accent shadow-sm transition hover:bg-accent-ink/90" %>
-          <%= link_to t("layout.nav.news"), news_path, class: "whitespace-nowrap font-medium transition hover:text-accent-ink/80" %>
-          <%= link_to t("layout.nav.articles"), articles_path, class: "whitespace-nowrap font-medium transition hover:text-accent-ink/80" %>
-          <%= link_to t("layout.nav.about"), about_path, class: "whitespace-nowrap font-medium transition hover:text-accent-ink/80" %>
+          <%= link_to t("layout.nav.games"), games_path, class: "whitespace-nowrap font-semibold transition hover:text-accent-ink/80" %>
           <% if Current.user %>
             <%= link_to t("layout.nav.insights"), insights_path, class: "whitespace-nowrap font-medium transition hover:text-accent-ink/80" %>
           <% end %>
+          <%= link_to t("layout.nav.articles"), articles_path, class: "whitespace-nowrap font-medium transition hover:text-accent-ink/80" %>
+          <%= link_to t("layout.nav.news"), news_path, class: "whitespace-nowrap font-medium transition hover:text-accent-ink/80" %>
+          <%= link_to t("layout.nav.about"), about_path, class: "whitespace-nowrap font-medium transition hover:text-accent-ink/80" %>
           <% if Current.user&.has_role?(:admin) %>
             <details class="relative" data-controller="preferences-menu" data-action="click@window->preferences-menu#closeOnOutside keydown@window->preferences-menu#closeOnEscape">
               <summary class="flex cursor-pointer list-none items-center gap-1 whitespace-nowrap font-medium transition hover:text-accent-ink/80 [&::-webkit-details-marker]:hidden">
@@ -101,13 +101,13 @@
        data-mobile-nav-target="menu"
        data-action="keydown@window->mobile-nav#closeOnEscape">
     <div class="mx-auto max-w-7xl space-y-1">
-      <%= link_to t("layout.nav.games"), games_path, class: "block rounded-xl bg-accent-ink px-3 py-3 font-semibold text-accent shadow-sm transition hover:bg-accent-ink/90", data: { action: "click->mobile-nav#close" } %>
-      <%= link_to t("layout.nav.news"), news_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
-      <%= link_to t("layout.nav.articles"), articles_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
-      <%= link_to t("layout.nav.about"), about_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
+      <%= link_to t("layout.nav.games"), games_path, class: "block rounded-lg px-3 py-3 font-semibold transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
       <% if Current.user %>
         <%= link_to t("layout.nav.insights"), insights_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
       <% end %>
+      <%= link_to t("layout.nav.articles"), articles_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
+      <%= link_to t("layout.nav.news"), news_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
+      <%= link_to t("layout.nav.about"), about_path, class: "block rounded-lg px-3 py-3 font-medium transition hover:bg-accent-ink/10", data: { action: "click->mobile-nav#close" } %>
       <% if Current.user&.has_role?(:admin) %>
         <div class="my-2 border-t border-accent-ink/15"></div>
         <p class="px-3 pt-2 text-xs font-semibold uppercase tracking-wider opacity-65"><%= t("layout.nav.admin") %></p>
