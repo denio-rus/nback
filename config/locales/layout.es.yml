@@ -9,6 +9,7 @@ es:
       admin_users: "Usuarios"
       admin_feedback: "Comentarios"
       admin_articles: "Editor de artículos"
+      admin: "Administración"
       about: "Acerca de"
       news: "Noticias"
       articles: "Artículos"

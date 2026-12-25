@@ -293,6 +293,7 @@ ar:
       admin_users: "المستخدمون"
       admin_feedback: "الملاحظات"
       admin_articles: "محرر المقالات"
+      admin: "الإدارة"
       about: "حول الموقع"
       news: "الأخبار"
       articles: "المقالات"

@@ -8,6 +8,8 @@ class AdminNavigationTest < ActionDispatch::IntegrationTest
 
     get games_url
 
+    assert_select "nav details > summary", text: I18n.t("layout.nav.admin")
+    assert_select "nav p", text: I18n.t("layout.nav.admin")
     assert_select "nav a[href=?]", admin_users_path
     assert_select "nav a[href=?]", admin_feedback_messages_path
     assert_select "nav a[href=?]", admin_articles_path
