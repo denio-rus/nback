@@ -2,8 +2,22 @@
 
 <div class="max-w-md mx-auto w-full">
   <h1 class="text-2xl font-bold"><%= @game.title %></h1>
-  <h2 class="mt-4 text-lg font-semibold"><%= t("check_ins.form.title") %></h2>
-  <p class="mt-2 text-ink-muted"><%= t("check_ins.form.why") %></p>
 
-  <%= render "game_sessions/check_in_form", game: @game, check_in: @check_in %>
+  <% if @recent_check_in && !@editing_check_in %>
+    <h2 class="mt-4 text-lg font-semibold"><%= t("check_ins.form.recent_title") %></h2>
+    <p class="mt-2 text-ink-muted"><%= t("check_ins.form.recent_why") %></p>
+
+    <div class="mt-6 flex flex-col gap-3">
+      <%= button_to t("check_ins.form.start"), game_game_sessions_path(@game),
+                    params: { reuse_check_in: "1" }, method: :post,
+                    class: "rounded-md px-4 py-2.5 bg-accent hover:opacity-90 text-accent-ink font-medium cursor-pointer" %>
+      <%= link_to t("check_ins.form.review"), new_game_game_session_path(@game, edit_check_in: "1"),
+                  class: "rounded-md px-4 py-2.5 bg-surface-raised border border-line hover:bg-surface font-medium text-center" %>
+    </div>
+  <% else %>
+    <h2 class="mt-4 text-lg font-semibold"><%= t("check_ins.form.title") %></h2>
+    <p class="mt-2 text-ink-muted"><%= t("check_ins.form.why") %></p>
+
+    <%= render "game_sessions/check_in_form", game: @game, check_in: @check_in %>
+  <% end %>
 </div>

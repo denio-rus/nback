@@ -4,6 +4,10 @@ it:
       title: "Prima di iniziare"
   check_ins:
     form:
+      recent_title: "Il tuo check-in recente è ancora valido"
+      recent_why: "Puoi usarlo per questo test oppure controllarlo e modificarlo prima."
+      start_test: "Inizia il test"
+      review: "Controlla Check-in"
       title: "Come ti senti in questo momento?"
       why: "Tutto è facoltativo. Una nota rende più significativi i tuoi grafici personali, ma puoi saltarla con un solo pulsante."
       sleep_hours: "Ore di sonno della notte scorsa"

@@ -4,6 +4,10 @@ ko:
       title: "시작하기 전에"
   check_ins:
     form:
+      recent_title: "최근 체크인은 아직 유효합니다"
+      recent_why: "이 테스트에 사용하거나 먼저 확인하고 수정할 수 있습니다."
+      start_test: "테스트 시작"
+      review: "Check-in 확인"
       title: "지금 상태가 어떤가요?"
       why: "모든 항목은 선택 사항입니다. 메모를 남기면 나만의 차트를 이해하는 데 도움이 되며, 버튼 하나로 건너뛸 수도 있습니다."
       sleep_hours: "지난밤 수면 시간"

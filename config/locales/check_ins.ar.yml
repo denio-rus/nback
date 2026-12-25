@@ -1,0 +1,7 @@
+ar:
+  check_ins:
+    form:
+      recent_title: "لا يزال تسجيلك الأخير صالحًا"
+      recent_why: "يمكنك استخدامه لهذا الاختبار أو مراجعته وتعديله أولاً."
+      start_test: "بدء الاختبار"
+      review: "مراجعة Check-in"

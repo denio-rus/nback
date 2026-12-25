@@ -1,4 +1,6 @@
 class GameSessionsController < ApplicationController
+  CHECK_IN_VALIDITY = 1.hour
+
   allow_unauthenticated_access
   before_action :resume_session
   # The breakdown page is for the owner only; the other actions allow anonymous play.
@@ -8,20 +10,37 @@ class GameSessionsController < ApplicationController
 
   # The optional check-in form. Anonymous visitors have nobody to attach a
   # check-in to, so they go back to the game page, where Play starts at once.
+  # A recent check-in is reused for a series of tests instead of asking again.
   def new
     return redirect_to game_path(@game) unless Current.user
 
-    @check_in = Current.user.check_ins.new
+    @recent_check_in = recent_check_in
+    if @recent_check_in
+      @editing_check_in = params[:edit_check_in].present?
+      @check_in = @editing_check_in ? @recent_check_in : nil
+    else
+      @check_in = Current.user.check_ins.new
+    end
   end
 
   def create
-    @check_in = build_check_in
+    if params[:reuse_check_in].present?
+      return head :unprocessable_entity unless Current.user
+
+      @check_in = recent_check_in
+      return head :unprocessable_entity unless @check_in
+    else
+      @check_in = build_check_in
+    end
+
     @game_session = @game.game_sessions.new(
       setup_game: @game.game_strategy.setup_game,
       user: Current.user
     )
 
     if @check_in&.invalid?
+      @recent_check_in = @check_in
+      @editing_check_in = true
       render :new, status: :unprocessable_content
     elsif save_session_with(@check_in)
       redirect_to play_game_game_session_path(@game, @game_session)
@@ -67,15 +86,27 @@ class GameSessionsController < ApplicationController
 
   private
 
+  def recent_check_in
+    Current.user.check_ins.where(updated_at: CHECK_IN_VALIDITY.ago..).order(created_at: :desc).first
+  end
+
   # No check-in for anonymous visitors, for "skip" and for a form left empty.
   def build_check_in
     return unless Current.user
     return if params[:skip].present?
 
     attributes = check_in_params
-    return if check_in_blank?(attributes)
+    if params[:check_in_id].present?
+      check_in = Current.user.check_ins.find(params[:check_in_id])
+      return Current.user.check_ins.new(attributes) if check_in.game_sessions.exists?
 
-    Current.user.check_ins.new(attributes)
+      check_in.assign_attributes(attributes)
+      check_in
+    else
+      return if check_in_blank?(attributes)
+
+      Current.user.check_ins.new(attributes)
+    end
   end
 
   def check_in_params

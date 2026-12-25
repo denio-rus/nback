@@ -1,0 +1,7 @@
+fr:
+  check_ins:
+    form:
+      recent_title: "Votre dernier check-in est toujours valide"
+      recent_why: "Vous pouvez l’utiliser pour ce test ou le vérifier et le modifier d’abord."
+      start_test: "Commencer le test"
+      review: "Vérifier le Check-in"

@@ -7,6 +7,7 @@ class CheckInFormTest < ActionDispatch::IntegrationTest
     Games::Registry.sync!
     @game = Game.find_by!(system_name: "reaction_time")
     @user = users(:one)
+    @user.check_ins.destroy_all
   end
 
   def start(params = {})
@@ -44,6 +45,93 @@ class CheckInFormTest < ActionDispatch::IntegrationTest
     end
     assert_select "button[name=skip], input[name=skip]", count: 1
     assert_select "body", /graphs|charts/i
+  end
+
+  test "a recent check-in can be reused or reviewed before another test" do
+    sign_in_as(@user)
+    check_in = @user.check_ins.create!(sleep_hours: 7, day_phase: "morning", flags: { rested: true })
+
+    get new_game_game_session_path(@game)
+
+    assert_response :success
+    assert_select "a[href=?]", new_game_game_session_path(@game, edit_check_in: "1"),
+                  text: I18n.t("check_ins.form.review")
+    assert_no_difference "CheckIn.count" do
+      assert_difference "GameSession.count", 1 do
+        post game_game_sessions_path(@game), params: { reuse_check_in: "1" }
+      end
+    end
+
+    session = GameSession.order(:id).last
+    assert_equal check_in, session.check_in
+    assert_redirected_to play_game_game_session_path(@game, session)
+  end
+
+  test "reviewing a recent check-in updates it before starting the test" do
+    sign_in_as(@user)
+    check_in = @user.check_ins.create!(sleep_hours: 7, day_phase: "morning", flags: { rested: true })
+
+    get new_game_game_session_path(@game, edit_check_in: "1")
+    assert_response :success
+    assert_select "input[name=check_in_id][value=?]", check_in.id.to_s
+    assert_select "input[name=?][value=?]", "check_in[sleep_hours]", "7.0"
+
+    assert_no_difference "CheckIn.count" do
+      assert_difference "GameSession.count", 1 do
+        post game_game_sessions_path(@game), params: {
+          check_in_id: check_in.id,
+          check_in: { sleep_hours: "6.5", day_phase: "evening", flags: { rested: "0", hungry: "1" } }
+        }
+      end
+    end
+
+    assert_equal BigDecimal("6.5"), check_in.reload.sleep_hours
+    assert_equal "evening", check_in.day_phase
+    assert_equal [ "hungry" ], check_in.flag_keys
+    assert_equal check_in, GameSession.order(:id).last.check_in
+    assert_redirected_to play_game_game_session_path(@game, GameSession.order(:id).last)
+  end
+
+  test "reviewing a check-in already used by a test creates a new check-in" do
+    sign_in_as(@user)
+    check_in = @user.check_ins.create!(sleep_hours: 7, day_phase: "morning", flags: { rested: true })
+    post game_game_sessions_path(@game), params: { reuse_check_in: "1" }
+    previous_session = last_session
+
+    assert_equal check_in, previous_session.check_in
+
+    assert_difference "CheckIn.count", 1 do
+      post game_game_sessions_path(@game), params: {
+        check_in_id: check_in.id,
+        check_in: { sleep_hours: "6.5", day_phase: "evening", flags: { rested: "0", hungry: "1" } }
+      }
+    end
+
+    new_check_in = last_session.check_in
+    assert_not_equal check_in, new_check_in
+    assert_equal BigDecimal("7"), check_in.reload.sleep_hours
+    assert_equal "morning", check_in.day_phase
+    assert_equal [ "rested" ], check_in.flag_keys
+    assert_equal BigDecimal("6.5"), new_check_in.sleep_hours
+    assert_equal "evening", new_check_in.day_phase
+    assert_equal [ "hungry" ], new_check_in.flag_keys
+    assert_equal check_in, previous_session.reload.check_in
+    assert_redirected_to play_game_game_session_path(@game, last_session)
+  end
+
+  test "a check-in older than one hour does not bypass the form" do
+    sign_in_as(@user)
+    travel_to 61.minutes.ago do
+      @user.check_ins.create!(day_phase: "morning")
+    end
+
+    get new_game_game_session_path(@game)
+
+    assert_response :success
+    assert_select "form[action=?]", game_game_sessions_path(@game)
+    assert_no_difference "GameSession.count" do
+      get new_game_game_session_path(@game)
+    end
   end
 
   test "anonymous does not see the form" do

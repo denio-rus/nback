@@ -4,6 +4,10 @@ zh:
       title: "开始前"
   check_ins:
     form:
+      recent_title: "最近的状态记录仍然有效"
+      recent_why: "您可以将其用于本次测试，也可以先检查并修改。"
+      start_test: "开始测试"
+      review: "检查 Check-in"
       title: "你现在感觉如何？"
       why: "所有项目均为选填。记录一下有助于理解个人图表，也可以一键跳过。"
       sleep_hours: "昨晚睡眠时长（小时）"
