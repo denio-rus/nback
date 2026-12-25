@@ -14,26 +14,31 @@ class GameSessionsController < ApplicationController
   def new
     return redirect_to game_path(@game) unless Current.user
 
-    if (check_in = recent_check_in)
-      @game_session = @game.game_sessions.create!(
-        setup_game: @game.game_strategy.setup_game,
-        user: Current.user,
-        check_in: check_in
-      )
-      return redirect_to play_game_game_session_path(@game, @game_session)
+    @recent_check_in = recent_check_in
+    if @recent_check_in
+      @editing_check_in = params[:edit_check_in].present?
+      @check_in = @editing_check_in ? @recent_check_in : nil
+    else
+      @check_in = Current.user.check_ins.new
     end
-
-    @check_in = Current.user.check_ins.new
   end
 
   def create
-    @check_in = build_check_in
+    if params[:reuse_check_in].present?
+      @check_in = recent_check_in
+      return head :unprocessable_entity unless @check_in
+    else
+      @check_in = build_check_in
+    end
+
     @game_session = @game.game_sessions.new(
       setup_game: @game.game_strategy.setup_game,
       user: Current.user
     )
 
     if @check_in&.invalid?
+      @recent_check_in = @check_in
+      @editing_check_in = true
       render :new, status: :unprocessable_content
     elsif save_session_with(@check_in)
       redirect_to play_game_game_session_path(@game, @game_session)
@@ -91,7 +96,13 @@ class GameSessionsController < ApplicationController
     attributes = check_in_params
     return if check_in_blank?(attributes)
 
-    Current.user.check_ins.new(attributes)
+    if params[:check_in_id].present?
+      check_in = Current.user.check_ins.find(params[:check_in_id])
+      check_in.assign_attributes(attributes)
+      check_in
+    else
+      Current.user.check_ins.new(attributes)
+    end
   end
 
   def check_in_params
