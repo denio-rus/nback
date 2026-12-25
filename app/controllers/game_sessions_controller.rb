@@ -25,6 +25,8 @@ class GameSessionsController < ApplicationController
 
   def create
     if params[:reuse_check_in].present?
+      return head :unprocessable_entity unless Current.user
+
       @check_in = recent_check_in
       return head :unprocessable_entity unless @check_in
     else
