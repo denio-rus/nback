@@ -9,6 +9,7 @@ pl:
       admin_users: "Użytkownicy"
       admin_feedback: "Opinie"
       admin_articles: "Edytor artykułów"
+      admin: "Administracja"
       about: "O projekcie"
       news: "Aktualności"
       articles: "Artykuły"
