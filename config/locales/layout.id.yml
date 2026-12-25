@@ -9,6 +9,7 @@ id:
       admin_users: "Pengguna"
       admin_feedback: "Masukan"
       admin_articles: "Editor artikel"
+      admin: "Admin"
       about: "Tentang"
       news: "Berita"
       articles: "Artikel"
