@@ -94,13 +94,13 @@ class GameSessionsController < ApplicationController
     return if params[:skip].present?
 
     attributes = check_in_params
-    return if check_in_blank?(attributes)
-
     if params[:check_in_id].present?
       check_in = Current.user.check_ins.find(params[:check_in_id])
       check_in.assign_attributes(attributes)
       check_in
     else
+      return if check_in_blank?(attributes)
+
       Current.user.check_ins.new(attributes)
     end
   end
