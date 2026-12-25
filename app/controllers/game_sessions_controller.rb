@@ -1,4 +1,6 @@
 class GameSessionsController < ApplicationController
+  CHECK_IN_VALIDITY = 1.hour
+
   allow_unauthenticated_access
   before_action :resume_session
   # The breakdown page is for the owner only; the other actions allow anonymous play.
@@ -8,8 +10,18 @@ class GameSessionsController < ApplicationController
 
   # The optional check-in form. Anonymous visitors have nobody to attach a
   # check-in to, so they go back to the game page, where Play starts at once.
+  # A recent check-in is reused for a series of tests instead of asking again.
   def new
     return redirect_to game_path(@game) unless Current.user
+
+    if (check_in = recent_check_in)
+      @game_session = @game.game_sessions.create!(
+        setup_game: @game.game_strategy.setup_game,
+        user: Current.user,
+        check_in: check_in
+      )
+      return redirect_to play_game_game_session_path(@game, @game_session)
+    end
 
     @check_in = Current.user.check_ins.new
   end
@@ -66,6 +78,10 @@ class GameSessionsController < ApplicationController
   end
 
   private
+
+  def recent_check_in
+    Current.user.check_ins.where(created_at: CHECK_IN_VALIDITY.ago..).order(created_at: :desc).first
+  end
 
   # No check-in for anonymous visitors, for "skip" and for a form left empty.
   def build_check_in
