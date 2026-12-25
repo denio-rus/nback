@@ -44,14 +44,14 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     assert(neutral.all? { |trial| trial["word"] == "XXXX" && Games::StroopTestStrategy::COLORS.include?(trial["ink_color"]) })
   end
 
-  test "sequence avoids long condition runs and triple repeated stimuli" do
+  test "sequence avoids long condition runs and immediately repeated stimuli" do
     sequence = @setup["sequence"]
 
     sequence.each_cons(4) do |four|
       assert_operator four.map { |trial| trial["condition"] }.uniq.size, :>, 1
     end
-    sequence.each_cons(3) do |three|
-      refute_equal 1, three.map { |trial| trial.values_at("word", "ink_color") }.uniq.size
+    sequence.each_cons(2) do |first, second|
+      refute_equal first.values_at("word", "ink_color"), second.values_at("word", "ink_color")
     end
   end
 
@@ -165,6 +165,10 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     invalid_setup = @setup.deep_dup
     invalid_setup["sequence"][0]["condition"] = "invalid"
     assert_not @strategy.validate_result(invalid_setup, @payload)
+
+    repeated_setup = @setup.deep_dup
+    repeated_setup["sequence"][1] = repeated_setup["sequence"][0].deep_dup
+    assert_not @strategy.validate_result(repeated_setup, @payload)
   end
 
   test "handle_result drops unknown keys and client-calculated fields" do
