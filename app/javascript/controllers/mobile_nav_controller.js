@@ -25,6 +25,10 @@ export default class extends Controller {
     this.closeIconTarget.classList.add("hidden")
   }
 
+  closeOnOutside(event) {
+    if (this.isOpen && !this.element.contains(event.target)) this.close()
+  }
+
   closeOnEscape(event) {
     if (event.key === "Escape" && this.isOpen) {
       this.close()
