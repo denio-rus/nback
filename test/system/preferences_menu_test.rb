@@ -31,6 +31,12 @@ class PreferencesMenuTest < ApplicationSystemTestCase
 
     find("nav details > summary", visible: true).click
     find("nav details[data-palette-menu] > summary", visible: true).click
+
+    palette_choices = find("nav details[data-palette-menu] [data-controller='palette']")
+    assert_equal 10, palette_choices.all("button[data-palette-value]").size
+    assert_equal "Ocean · Pastel", palette_choices.find("button[data-palette-value='ocean-pastel']")["aria-label"]
+    assert_no_selector "nav details[data-palette-menu] button span.truncate", visible: true
+
     find("nav [data-palette-value='pink-vivid']", visible: true).click
 
     assert_selector "html[data-palette='pink-vivid']"
@@ -48,6 +54,7 @@ class PreferencesMenuTest < ApplicationSystemTestCase
     assert_selector "#mobile-navigation:not(.hidden)", visible: true
 
     palette_menu = find("#mobile-navigation details[data-palette-menu] > summary", visible: true)
+    assert_no_selector "#mobile-navigation details[data-palette-menu] [data-palette-value]", visible: true
     assert_no_selector "nav details[data-palette-menu] [data-palette-value]", visible: true
 
     palette_menu.click
