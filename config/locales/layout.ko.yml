@@ -9,6 +9,7 @@ ko:
       admin_users: "사용자"
       admin_feedback: "피드백"
       admin_articles: "아티클 편집기"
+      admin: "관리자"
       about: "소개"
       news: "뉴스"
       articles: "아티클"
