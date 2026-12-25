@@ -46,6 +46,34 @@ class CheckInFormTest < ActionDispatch::IntegrationTest
     assert_select "body", /graphs|charts/i
   end
 
+  test "a recent check-in is reused when starting another test" do
+    sign_in_as(@user)
+    check_in = @user.check_ins.create!(sleep_hours: 7, day_phase: "morning", flags: { rested: true })
+
+    assert_no_difference "CheckIn.count" do
+      assert_difference "GameSession.count", 1 do
+        get new_game_game_session_path(@game)
+      end
+    end
+
+    session = GameSession.order(:id).last
+    assert_equal check_in, session.check_in
+    assert_redirected_to play_game_game_session_path(@game, session)
+  end
+
+  test "a check-in older than one hour does not bypass the form" do
+    sign_in_as(@user)
+    travel_to 61.minutes.ago do
+      @user.check_ins.create!(day_phase: "morning")
+    end
+
+    get new_game_game_session_path(@game)
+
+    assert_response :success
+    assert_select "form[action=?]", game_game_sessions_path(@game)
+    assert_equal 0, GameSession.count
+  end
+
   test "anonymous does not see the form" do
     get new_game_game_session_path(@game)
 
