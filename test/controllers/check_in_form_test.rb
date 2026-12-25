@@ -46,19 +46,49 @@ class CheckInFormTest < ActionDispatch::IntegrationTest
     assert_select "body", /graphs|charts/i
   end
 
-  test "a recent check-in is reused when starting another test" do
+  test "a recent check-in can be reused or reviewed before another test" do
     sign_in_as(@user)
     check_in = @user.check_ins.create!(sleep_hours: 7, day_phase: "morning", flags: { rested: true })
 
+    get new_game_game_session_path(@game)
+
+    assert_response :success
+    assert_select "a[href=?]", new_game_game_session_path(@game, edit_check_in: "1"),
+                  text: I18n.t("check_ins.form.review")
     assert_no_difference "CheckIn.count" do
       assert_difference "GameSession.count", 1 do
-        get new_game_game_session_path(@game)
+        post game_game_sessions_path(@game), params: { reuse_check_in: "1" }
       end
     end
 
     session = GameSession.order(:id).last
     assert_equal check_in, session.check_in
     assert_redirected_to play_game_game_session_path(@game, session)
+  end
+
+  test "reviewing a recent check-in updates it before starting the test" do
+    sign_in_as(@user)
+    check_in = @user.check_ins.create!(sleep_hours: 7, day_phase: "morning", flags: { rested: true })
+
+    get new_game_game_session_path(@game, edit_check_in: "1")
+    assert_response :success
+    assert_select "input[name=check_in_id][value=?]", check_in.id.to_s
+    assert_select "input[name=?][value=?]", "check_in[sleep_hours]", "7.0"
+
+    assert_no_difference "CheckIn.count" do
+      assert_difference "GameSession.count", 1 do
+        post game_game_sessions_path(@game), params: {
+          check_in_id: check_in.id,
+          check_in: { sleep_hours: "6.5", day_phase: "evening", flags: { rested: "0", hungry: "1" } }
+        }
+      end
+    end
+
+    assert_equal BigDecimal("6.5"), check_in.reload.sleep_hours
+    assert_equal "evening", check_in.day_phase
+    assert_equal ["hungry"], check_in.flag_keys
+    assert_equal check_in, GameSession.order(:id).last.check_in
+    assert_redirected_to play_game_game_session_path(@game, GameSession.order(:id).last)
   end
 
   test "a check-in older than one hour does not bypass the form" do
