@@ -4,6 +4,10 @@ pl:
       title: "Zanim zaczniesz"
   check_ins:
     form:
+      recent_title: "Ostatni check-in jest nadal aktualny"
+      recent_why: "Możesz użyć go w tym teście albo najpierw sprawdzić i zmienić."
+      start_test: "Rozpocznij test"
+      review: "Sprawdź Check-in"
       title: "Jak się teraz czujesz?"
       why: "Wszystkie pola są opcjonalne. Notatka może pomóc lepiej zrozumieć Twoje osobiste wykresy, ale możesz ją pominąć jednym kliknięciem."
       sleep_hours: "Liczba godzin snu ostatniej nocy"
