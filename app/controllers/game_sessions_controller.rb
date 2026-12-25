@@ -98,6 +98,8 @@ class GameSessionsController < ApplicationController
     attributes = check_in_params
     if params[:check_in_id].present?
       check_in = Current.user.check_ins.find(params[:check_in_id])
+      return Current.user.check_ins.new(attributes) if check_in.game_sessions.exists?
+
       check_in.assign_attributes(attributes)
       check_in
     else
