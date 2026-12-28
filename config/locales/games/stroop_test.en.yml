@@ -3,9 +3,6 @@ en:
     stroop_test:
       title: "Stroop test"
       description: "Press the button that matches the ink color, regardless of the word."
-      completion:
-        registered: "Test complete. You can compare this result with previous attempts in My trends."
-        anonymous: "Test complete. Your result is below. Register to compare your results over time."
       ui:
         title: "Stroop test"
         press_start: "Press \"Start\""
