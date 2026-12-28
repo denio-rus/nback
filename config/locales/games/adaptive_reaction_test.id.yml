@@ -9,7 +9,6 @@ id:
         start: "Mulai"
         get_ready: "Bersiaplah..."
         saving: "Menyimpan hasil..."
-        finished: "Tes selesai!"
         save_failed: "Hasil belum dapat dikonfirmasi. Muat ulang halaman sebelum mencoba lagi."
         part_intro: "Bagian %{part} dari %{total}. Baca aturannya, lalu tekan Mulai."
         part: "Bagian %{part} dari %{total}"
