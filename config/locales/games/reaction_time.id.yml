@@ -17,7 +17,6 @@ id:
         trial_missed: "Terlewat"
         trial_false_start: "Respons terlalu awal"
         saving: "Menyimpan..."
-        finished: "Tes selesai!"
         save_failed: "Penyimpanan hasil belum dapat dikonfirmasi. Periksa riwayat sebelum memulai tes lain."
         secondary_label: "kesalahan"
         misses_label: "terlewat"
