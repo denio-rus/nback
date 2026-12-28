@@ -113,12 +113,16 @@ class StroopTestGameTest < ApplicationSystemTestCase
     click_on "Start"
   end
 
-  test "the server-rendered result replaces the live counters when the game ends" do
+  test "the server-rendered result uses cards without horizontal overflow on mobile" do
     start_game(:en)
+    page.driver.browser.manage.window.resize_to(390, 844)
     set_stimulus_duration(50)
     assert_selector "[data-games--stroop-test-target='liveStats']"
     play_to_the_end
 
+    assert_selector "[data-games--stroop-test-target='serverResult'] [data-condition-card]", count: 3, wait: 40
+    assert_no_selector "[data-games--stroop-test-target='serverResult'] [data-condition-results] table"
+    assert_equal 0, page.evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-condition-results]", wait: 40
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-metric]"
     assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
