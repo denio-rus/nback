@@ -121,7 +121,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-condition-results]", wait: 40
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-metric]"
-    assert_equal I18n.t("games.stroop_test.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.stroop_test.completion.anonymous", locale: :en), status_text
     assert_no_match(/\d/, status_text)
     assert_no_selector "[data-games--stroop-test-target='liveStats']"
     assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
@@ -136,7 +136,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 40
     assert_no_selector "[data-condition-results]"
-    assert_equal I18n.t("games.stroop_test.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.stroop_test.completion.anonymous", locale: :en), status_text
     assert_no_selector "[data-games--stroop-test-target='liveStats']"
   end
 
