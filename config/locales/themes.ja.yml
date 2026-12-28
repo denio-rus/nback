@@ -1,5 +1,6 @@
 ja:
   themes:
+    click_ripples: "クリック時の波紋"
     label: "カラーテーマ"
     light: "ライト"
     dark: "ダーク"
