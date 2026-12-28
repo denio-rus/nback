@@ -116,7 +116,7 @@ class NbackGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--nback-target='serverResult'] [data-nback-results]", wait: 30
     assert_selector "[data-games--nback-target='serverResult'] [data-metric]"
-    assert_equal I18n.t("games.nback.completion.anonymous", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
     assert_no_match(/\d/, status_text)
     assert_no_selector "[data-games--nback-target='liveStats']"
     assert_no_text "Hits:"
@@ -136,7 +136,7 @@ class NbackGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--nback-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 30
     assert_no_selector "[data-nback-results]"
-    assert_equal I18n.t("games.nback.completion.anonymous", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
     assert_no_selector "[data-games--nback-target='liveStats']"
   end
 
