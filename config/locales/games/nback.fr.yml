@@ -1,0 +1,22 @@
+fr:
+  games:
+    nback:
+      title: "N-Back"
+      description: "Répondez uniquement lorsque le chiffre actuel est identique à celui présenté deux positions plus tôt. Le test comporte 50 stimuli, dont 12 cibles."
+      ui:
+        title: "N-Back (N=%{n})"
+        instructions: "Appuyez sur « Correspond » uniquement si le chiffre actuel est identique à celui présenté deux stimuli plus tôt. Les deux premiers stimuli ne peuvent pas être des cibles."
+        press_start: "Appuyez sur « Démarrer »"
+        start: "Démarrer"
+        match: "Correspond"
+        started: "Le test a commencé..."
+        hits: "Détections"
+        misses: "Omissions"
+        false_alarms: "Fausses alarmes"
+        saving: "Enregistrement des résultats..."
+        submission_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
+        results: "Résultats"
+        hit_rate: "Taux de détection"
+        false_alarm_rate: "Taux de fausses alarmes"
+        denominator_note: "Les taux sont calculés sur %{targets} essais cibles et %{non_targets} essais non cibles."
+        secondary_label: "taux de fausses alarmes"
