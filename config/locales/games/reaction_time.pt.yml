@@ -17,7 +17,6 @@ pt:
         trial_missed: "Não respondeu"
         trial_false_start: "Antecipação"
         saving: "Salvando..."
-        finished: "Teste concluído!"
         save_failed: "Não foi possível confirmar que o resultado foi salvo. Verifique seu histórico antes de iniciar outro teste."
         secondary_label: "erros"
         misses_label: "omissões"
