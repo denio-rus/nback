@@ -39,3 +39,20 @@ es:
         stroop_facilitation_ms: "Facilitación (neutra − congruente)"
         stroop_effect_ms: "Efecto Stroop (incongruente − congruente)"
         contrast_threshold: "Los contrastes solo se muestran cuando hay al menos 10 respuestas correctas en cada condición."
+
+        condition_descriptions:
+          congruent: "La palabra y el color de la tinta coinciden."
+          incongruent: "El significado de la palabra y el color de la tinta son distintos."
+          neutral: "El estímulo es una serie de X, no una palabra de color."
+        metric_help:
+          median_rt: "Valor central de los tiempos de las respuestas correctas. Se excluyen los errores y las omisiones."
+          accuracy: "Respuestas correctas como proporción de todos los estímulos presentados."
+          correct_responses: "Respuestas correctas del total de ensayos de esta condición."
+          incorrect_responses: "Se seleccionó un color que no coincide con el de la tinta."
+          errors_count: "Respuestas incorrectas más omisiones."
+          omissions: "No se seleccionó ningún color antes de que desapareciera el estímulo."
+        contrast_help:
+          stroop_interference_ms: "Cuánto más lentas fueron las respuestas a palabras cuyo significado no coincide con el color que a los símbolos neutros."
+          stroop_facilitation_ms: "Cuánto más rápidas fueron las respuestas cuando la palabra y el color coincidían que ante los símbolos neutros."
+          stroop_effect_ms: "Diferencia entre las respuestas a pares de palabra y color que no coinciden y los que sí coinciden."
+        insufficient_data: "No hay suficientes respuestas correctas para calcular esta diferencia."
