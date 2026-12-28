@@ -1,5 +1,6 @@
 id:
   themes:
+    click_ripples: "Efek riak saat diklik"
     label: "Tema warna"
     light: "Terang"
     dark: "Gelap"
