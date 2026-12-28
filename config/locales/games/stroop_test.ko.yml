@@ -39,3 +39,20 @@ ko:
         stroop_facilitation_ms: "촉진 효과 (중립 − 일치)"
         stroop_effect_ms: "스트룹 효과 (불일치 − 일치)"
         contrast_threshold: "각 조건에서 정답이 10회 이상일 때만 차이를 표시합니다."
+
+        condition_descriptions:
+          congruent: "단어의 의미와 잉크 색상이 일치합니다."
+          incongruent: "단어의 의미와 잉크 색상이 서로 다릅니다."
+          neutral: "색상 단어가 아닌 X 문자가 나열된 자극입니다."
+        metric_help:
+          median_rt: "정답 반응 시간을 순서대로 나열했을 때 가운데 값입니다. 오답과 무응답은 제외됩니다."
+          accuracy: "제시된 전체 자극 중 정답의 비율입니다."
+          correct_responses: "이 조건의 전체 시행 중 정답 수입니다."
+          incorrect_responses: "잉크 색상과 다른 색상을 선택한 응답입니다."
+          errors_count: "오답과 무응답을 합한 수입니다."
+          omissions: "자극이 사라지기 전에 색상 버튼을 선택하지 않은 경우입니다."
+        contrast_help:
+          stroop_interference_ms: "단어 의미와 잉크 색상이 일치하지 않을 때 중립 기호보다 반응이 얼마나 느려졌는지를 나타냅니다."
+          stroop_facilitation_ms: "단어 의미와 잉크 색상이 일치할 때 중립 기호보다 반응이 얼마나 빨라졌는지를 나타냅니다."
+          stroop_effect_ms: "단어와 색상이 일치하지 않는 경우와 일치하는 경우의 반응 시간 차이입니다."
+        insufficient_data: "이 차이를 계산하기에 정답 수가 부족합니다."
