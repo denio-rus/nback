@@ -3,9 +3,6 @@ pl:
     stroop_test:
       title: "Test Stroopa"
       description: "Naciśnij przycisk odpowiadający kolorowi tuszu, niezależnie od treści słowa."
-      completion:
-        registered: "Test zakończony. Możesz porównać ten wynik z poprzednimi próbami w sekcji „Moje postępy”."
-        anonymous: "Test zakończony. Twój wynik znajduje się poniżej. Zarejestruj się, aby porównywać wyniki w czasie."
       ui:
         title: "Test Stroopa"
         press_start: "Naciśnij „Start”"
