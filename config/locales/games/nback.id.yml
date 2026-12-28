@@ -14,7 +14,6 @@ id:
         misses: "Target terlewat"
         false_alarms: "Alarm palsu"
         saving: "Menyimpan hasil..."
-        finished: "Tes selesai! Hasil yang dihitung oleh server ditampilkan di bawah."
         submission_failed: "Hasil belum dapat dikonfirmasi. Muat ulang halaman sebelum mencoba lagi."
         results: "Hasil"
         hit_rate: "Persentase jawaban tepat"
