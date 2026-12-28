@@ -97,6 +97,9 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     assert_select "[data-condition-contrast]", 3
     assert_select "[data-condition-contrasts]"
     assert_select "[data-condition-results] table", 0
+    assert_select "[data-condition-card] details:not([open])", 3
+    assert_select "[data-condition-metric] details:not([open])", 18
+    assert_select "[data-condition-contrast] details:not([open])", 3
     assert_includes response.body, "Results by condition"
     assert_includes response.body, "Congruent"
     assert_includes response.body, "Interference"
