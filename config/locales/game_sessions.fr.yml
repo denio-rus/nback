@@ -1,0 +1,26 @@
+fr:
+    game_sessions:
+      new:
+        title: "Avant de commencer"
+      show:
+        check_in: "Votre note avant le test"
+        check_in_sleep: "Sommeil : %{hours} h"
+        check_in_day_phase: "Moment de la journée : %{phase}"
+        check_in_flags: "Indications : %{flags}"
+        blocks: "Par blocs"
+        block: "Bloc %{label} : médiane %{median} ms, erreurs %{errors}"
+        block_no_median: "Bloc %{label} : aucune réponse correcte chronométrée, erreurs %{errors}"
+        block_empty: "Bloc %{label} : aucun essai"
+        part: "Partie %{label} : médiane %{median} ms, erreurs %{errors}"
+        part_no_median: "Partie %{label} : aucune réponse correcte chronométrée, erreurs %{errors}"
+        part_empty: "Partie %{label} : aucun essai"
+        strip: "Tous les essais dans l’ordre"
+        strip_legend: "Cercle : bonne réponse. Carré : mauvaise réponse. Tiret : aucune réponse."
+        outcome:
+          correct: "Essai %{n} : bonne réponse"
+          wrong: "Essai %{n} : mauvaise réponse"
+          miss: "Essai %{n} : aucune réponse"
+        back: "Retour au test"
+      result:
+        repeat: "Repasser le test"
+        back_to_games: "← Retour aux tests"
