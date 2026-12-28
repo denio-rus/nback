@@ -14,7 +14,6 @@ en:
         misses: "Misses"
         false_alarms: "False alarms"
         saving: "Saving results..."
-        finished: "Game over! The result calculated by the server is shown below."
         submission_failed: "The result could not be confirmed. Please reload the page before trying again."
         results: "Performance"
         hit_rate: "Hit rate"
