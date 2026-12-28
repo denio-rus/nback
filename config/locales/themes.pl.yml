@@ -1,5 +1,6 @@
 pl:
   themes:
+    click_ripples: "Efekt fali po kliknięciu"
     label: "Motyw kolorystyczny"
     light: "Jasny"
     dark: "Ciemny"
