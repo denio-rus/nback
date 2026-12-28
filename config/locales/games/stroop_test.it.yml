@@ -3,9 +3,6 @@ it:
     stroop_test:
       title: "Test di Stroop"
       description: "Premi il pulsante che corrisponde al colore dell'inchiostro, indipendentemente dalla parola."
-      completion:
-        registered: "Test completato. Puoi confrontare questo risultato con i tentativi precedenti nella sezione «I miei progressi»."
-        anonymous: "Test completato. Il risultato è qui sotto. Registrati per confrontare i risultati nel tempo."
       ui:
         title: "Test di Stroop"
         press_start: "Premi «Inizia»"
