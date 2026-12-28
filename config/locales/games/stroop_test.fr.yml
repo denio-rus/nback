@@ -1,0 +1,41 @@
+fr:
+  games:
+    stroop_test:
+      title: "Test de Stroop"
+      description: "Appuyez sur le bouton correspondant à la couleur de l’encre, quelle que soit la signification du mot."
+      ui:
+        title: "Test de Stroop"
+        press_start: "Appuyez sur « Démarrer »"
+        start: "Démarrer"
+        started: "Le test a commencé..."
+        correct: "Correct"
+        errors: "Erreurs"
+        saving: "Enregistrement des résultats..."
+        save_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
+        colors:
+          red: "Rouge"
+          green: "Vert"
+          blue: "Bleu"
+          yellow: "Jaune"
+        stimulus_words:
+          red: "rouge"
+          green: "vert"
+          blue: "bleu"
+          yellow: "jaune"
+        secondary_label: "erreurs"
+        condition_results: "Résultats par condition"
+        conditions:
+          congruent: "Congruente"
+          incongruent: "Non congruente"
+          neutral: "Neutre"
+        median_rt: "Temps de réaction médian correct"
+        accuracy: "Précision"
+        correct_responses: "Correctes"
+        incorrect_responses: "Incorrectes"
+        errors_count: "Nombre total d’erreurs"
+        omissions: "Omissions"
+        contrasts: "Différences de temps de réaction"
+        stroop_interference_ms: "Interférence (non congruente − neutre)"
+        stroop_facilitation_ms: "Facilitation (neutre − congruente)"
+        stroop_effect_ms: "Effet Stroop (non congruente − congruente)"
+        contrast_threshold: "Les différences ne sont affichées que si chaque condition comporte au moins 10 réponses correctes."
