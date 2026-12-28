@@ -14,7 +14,6 @@ pl:
         misses: "Pominięcia"
         false_alarms: "Fałszywe alarmy"
         saving: "Zapisywanie wyników..."
-        finished: "Koniec testu! Poniżej znajduje się wynik obliczony przez serwer."
         submission_failed: "Nie udało się potwierdzić wyniku. Odśwież stronę przed ponowną próbą."
         results: "Wyniki"
         hit_rate: "Odsetek trafień"
