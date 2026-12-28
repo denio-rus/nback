@@ -11,7 +11,6 @@ es:
         correct: "Correcto"
         errors: "Errores"
         saving: "Guardando resultados..."
-        finished: "¡Prueba terminada! A continuación se muestra el resultado calculado por el servidor."
         save_failed: "No se pudo confirmar el resultado. Recarga la página antes de volver a intentarlo."
         colors:
           red: "Rojo"
