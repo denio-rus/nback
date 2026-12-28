@@ -1,8 +1,9 @@
 # Usage: bin/rails g game <name> --category=<key>
 #
 # Creates the files of a new game: strategy, partial, Stimulus controller,
-# strategy test and the English texts. Registration needs no edits: Games::Registry finds
-# the strategy by its file name and `bin/rails db:seed` creates the Game row.
+# strategy test and locale files for every supported language. Registration
+# needs no edits: Games::Registry finds the strategy by its file name and
+# `bin/rails db:seed` creates the Game row.
 class GameGenerator < Rails::Generators::NamedBase
   source_root File.expand_path("templates", __dir__)
 
@@ -36,13 +37,22 @@ class GameGenerator < Rails::Generators::NamedBase
     template "strategy_test.rb.tt", "test/models/games/#{file_name}_strategy_test.rb"
   end
 
-  # English is the source language; other languages are translations of this file.
-  def create_locale
-    template "locale.en.yml.tt", "config/locales/games/#{file_name}.en.yml"
+  def create_locales
+    supported_locales.each do |language|
+      @locale = language
+      template "locale.yml.tt", "config/locales/games/#{file_name}.#{language}.yml"
+    end
   end
 
   private
 
   def category = options[:category]
   def stimulus_name = file_name.dasherize
+  def locale = @locale
+
+  def supported_locales
+    @supported_locales ||= YAML.safe_load_file(
+      Rails.root.join("config/locales/languages.yml")
+    ).fetch("en").fetch("languages").keys
+  end
 end
