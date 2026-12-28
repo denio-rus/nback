@@ -17,7 +17,6 @@ de:
         trial_missed: "Verpasst"
         trial_false_start: "Frühstart"
         saving: "Wird gespeichert ..."
-        finished: "Test abgeschlossen!"
         save_failed: "Es konnte nicht bestätigt werden, dass das Ergebnis gespeichert wurde. Bitte prüfe deinen Verlauf, bevor du einen weiteren Test startest."
         secondary_label: "Fehler"
         misses_label: "Verpasst"
