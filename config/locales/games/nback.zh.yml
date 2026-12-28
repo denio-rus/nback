@@ -3,9 +3,6 @@ zh:
     nback:
       title: "N-Back 测试"
       description: "仅当当前数字与前两步显示的数字相同时作出反应。测试包含 50 个刺激，其中有 12 个目标。"
-      completion:
-        registered: "测试已完成。您可以在“我的趋势”中与之前的测试结果进行比较。"
-        anonymous: "测试已完成。结果显示在下方。注册后即可比较不同时间的测试结果。"
       ui:
         title: "N-Back（N=%{n}）"
         instructions: "仅当当前数字与前两个刺激中显示的数字相同时，点击“匹配”。前两个刺激不会是目标。"
