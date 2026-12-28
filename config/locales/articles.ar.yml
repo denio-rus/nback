@@ -1,0 +1,13 @@
+ar:
+  articles:
+    read_more: "اقرأ المزيد"
+    fallback_notice: "هذا النص غير متاح بلغتك بعد. يتم عرض النسخة الإنجليزية."
+    index:
+      title:
+        article: "المقالات"
+        news: "الأخبار"
+      empty: "لا يوجد محتوى هنا بعد."
+    show:
+      back:
+        article: "جميع المقالات"
+        news: "جميع الأخبار"
