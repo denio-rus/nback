@@ -12,6 +12,7 @@ export default class extends Controller {
   static values = {
     submitUrl: String,
     messages: Object,
+    completionMessage: String,
     sequence: Object,      // { round_1: [[delay_ms, color], ...], ... }
     rules: Object,         // { "1": { red: "a", green: "b" }, ... }
     stimulusDuration: Number
@@ -131,7 +132,7 @@ export default class extends Controller {
 
     // html is server-rendered ERB output returned by resultHtml, so it is trusted.
     this.serverResultTarget.innerHTML = html
-    this.statusTarget.textContent = this.message("finished")
+    this.statusTarget.textContent = this.completionMessageValue
   }
 
   showRule() {
