@@ -5,3 +5,6 @@ pl:
       details: "Szczegóły"
     show:
       play: "Wykonaj test"
+    completion:
+      registered: "Test zakończony. Możesz porównać ten wynik z poprzednimi próbami w sekcji „Moje postępy”."
+      anonymous: "Test zakończony. Twój wynik znajduje się poniżej. Zarejestruj się, aby porównywać wyniki w czasie."
