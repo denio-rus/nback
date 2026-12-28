@@ -47,6 +47,7 @@
             <div class="flex items-center justify-between gap-4">
               <%= render "layouts/language_switcher" %>
               <%= render "layouts/theme_switcher" %>
+              <%= render "layouts/click_ripple_switcher" %>
             </div>
             <details class="relative" data-controller="preferences-menu" data-palette-menu data-action="click@window->preferences-menu#closeOnOutside keydown@window->preferences-menu#closeOnEscape">
               <summary class="flex min-h-9 cursor-pointer list-none items-center gap-2 rounded-lg px-3 text-sm font-medium transition hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"
