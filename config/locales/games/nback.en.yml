@@ -3,9 +3,6 @@ en:
     nback:
       title: "N-Back"
       description: "Respond only when the current digit matches the one shown two steps earlier. The task has 50 stimuli, including 12 targets."
-      completion:
-        registered: "Test complete. You can compare this result with previous attempts in My trends."
-        anonymous: "Test complete. Your result is below. Register to compare your results over time."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Press Match only when the current digit is the same as the one shown two stimuli earlier. The first two stimuli cannot be targets."
