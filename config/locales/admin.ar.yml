@@ -1,0 +1,42 @@
+ar:
+  admin:
+    forbidden: "تم رفض الوصول"
+    feedback_messages:
+      index:
+        title: "الملاحظات"
+        note: "الأحدث أولاً، حتى %{limit} رسالة. الرسائل مجهولة المصدر."
+        empty: "لا توجد رسائل بعد."
+        destroy: "حذف"
+        confirm: "هل تريد حذف هذه الرسالة؟"
+      destroyed: "تم حذف الرسالة."
+    articles:
+      created: "تم حفظ المقال."
+      updated: "تم تحديث المقال."
+      destroyed: "تم حذف المقال."
+      back: "العودة إلى القائمة"
+      kinds:
+        article: "مقال"
+        news: "خبر"
+      statuses:
+        draft: "مسودة"
+        scheduled: "مجدول"
+        published: "منشور"
+      index:
+        title: "المقالات والأخبار"
+        new: "مقال جديد"
+        edit: "تعديل"
+        destroy: "حذف"
+        confirm: "هل تريد حذف هذا المقال وجميع ترجماته؟"
+        empty: "لا توجد مقالات بعد."
+      new:
+        title: "مقال جديد"
+      edit:
+        title: "تعديل المقال"
+      form:
+        submit: "حفظ"
+        slug_hint: "استخدم الأحرف اللاتينية الصغيرة والأرقام والشرطات. سيصبح هذا النص جزءاً من رابط الصفحة."
+        markdown_hint: "يُكتب النص بتنسيق Markdown: ## عنوان، **غامق**، *مائل*، [نص](https://example.com)، - عنصر قائمة. لن يظهر HTML الخام."
+        optional_language: "اختياري. إذا تُرك هذا الحقل فارغاً، فسيظهر النص الإنجليزي للزوار."
+        errors:
+          one: "تعذّر حفظ المقال بسبب خطأ واحد:"
+          other: "تعذّر حفظ المقال بسبب %{count} أخطاء:"
