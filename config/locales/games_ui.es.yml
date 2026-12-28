@@ -5,3 +5,6 @@ es:
       details: "Más información"
     show:
       play: "Jugar"
+    completion:
+      registered: "Prueba completada. Puedes comparar este resultado con intentos anteriores en «Mi evolución»."
+      anonymous: "Prueba completada. Tu resultado está a continuación. Regístrate para comparar tus resultados a lo largo del tiempo."

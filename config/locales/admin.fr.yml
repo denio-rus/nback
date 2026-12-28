@@ -1,0 +1,42 @@
+fr:
+  admin:
+    forbidden: "Accès refusé"
+    feedback_messages:
+      index:
+        title: "Retours"
+        note: "Les plus récents d’abord, jusqu’à %{limit} messages. Les messages sont anonymes."
+        empty: "Aucun message pour le moment."
+        destroy: "Supprimer"
+        confirm: "Supprimer ce message ?"
+      destroyed: "Message supprimé."
+    articles:
+      created: "Article enregistré."
+      updated: "Article mis à jour."
+      destroyed: "Article supprimé."
+      back: "Retour à la liste"
+      kinds:
+        article: "Article"
+        news: "Actualité"
+      statuses:
+        draft: "Brouillon"
+        scheduled: "Programmé"
+        published: "Publié"
+      index:
+        title: "Articles et actualités"
+        new: "Nouvel article"
+        edit: "Modifier"
+        destroy: "Supprimer"
+        confirm: "Supprimer cet article et toutes ses traductions ?"
+        empty: "Aucun article pour le moment."
+      new:
+        title: "Nouvel article"
+      edit:
+        title: "Modification de l’article"
+      form:
+        submit: "Enregistrer"
+        slug_hint: "Lettres latines minuscules, chiffres et traits d’union. Ce texte devient l’adresse de la page."
+        markdown_hint: "Le texte est rédigé en Markdown : ## titre, **gras**, *italique*, [texte](https://example.com), - élément de liste. Le HTML brut n’est pas affiché."
+        optional_language: "Facultatif. Si ce champ reste vide, les visiteurs verront le texte anglais."
+        errors:
+          one: "Une erreur a empêché l’enregistrement de l’article :"
+          other: "%{count} erreurs ont empêché l’enregistrement de l’article :"

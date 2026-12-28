@@ -1,6 +1,7 @@
 <div data-controller="games--adaptive-reaction-test"
      data-games--adaptive-reaction-test-submit-url-value="<%= submit_result_game_game_session_path(@game, @game_session) %>"
      data-games--adaptive-reaction-test-messages-value="<%= t("games.adaptive_reaction_test.ui").to_json %>"
+     data-games--adaptive-reaction-test-completion-message-value="<%= t(Current.user ? "games.completion.registered" : "games.completion.anonymous") %>"
      data-games--adaptive-reaction-test-sequence-value="<%= @game_session.setup_game["sequence"].to_json %>"
      data-games--adaptive-reaction-test-rules-value="<%= @game_session.setup_game["rules"].to_json %>"
      data-games--adaptive-reaction-test-stimulus-duration-value="<%= @game_session.setup_game["stimulus_duration"].to_json %>">

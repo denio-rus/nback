@@ -6,6 +6,7 @@ export default class extends Controller {
   static values = {
     submitUrl: String,
     messages: Object,
+    completionMessage: String,
     n: Number,
     stimulusDuration: Number,
     sequence: Array
@@ -146,7 +147,7 @@ export default class extends Controller {
 
     // html is server-rendered ERB output returned by resultHtml, so it is trusted.
     this.serverResultTarget.innerHTML = html
-    this.statusTarget.textContent = this.message("finished")
+    this.statusTarget.textContent = this.completionMessageValue
   }
 
   message(key, vars) {

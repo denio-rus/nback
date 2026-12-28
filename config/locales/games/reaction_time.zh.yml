@@ -17,7 +17,6 @@ zh:
         trial_missed: "漏答"
         trial_false_start: "抢先反应"
         saving: "正在保存……"
-        finished: "测试完成！"
         save_failed: "无法确认结果已保存。请先检查测试记录，再开始新的测试。"
         secondary_label: "错误"
         misses_label: "漏答"

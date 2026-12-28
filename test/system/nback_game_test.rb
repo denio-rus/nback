@@ -58,7 +58,7 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_button "Совпадает", disabled: true
     assert_button "Совпадает", disabled: false, wait: 5
 
-    assert_text "Игра окончена!", wait: 30
+    assert_text "Тест завершён.", wait: 30
     session.reload
     assert_not_nil session.played_at
 
@@ -94,7 +94,7 @@ class NbackGameTest < ApplicationSystemTestCase
       "10"
     )
 
-    assert_text "Game over!", wait: 30
+    assert_text "Test complete.", wait: 30
     metrics = session.reload.result["metrics"]
     assert_equal 1, metrics["false_alarms"]
     assert_equal 0, metrics["hits"]
@@ -116,7 +116,7 @@ class NbackGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--nback-target='serverResult'] [data-nback-results]", wait: 30
     assert_selector "[data-games--nback-target='serverResult'] [data-metric]"
-    assert_equal I18n.t("games.nback.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
     assert_no_match(/\d/, status_text)
     assert_no_selector "[data-games--nback-target='liveStats']"
     assert_no_text "Hits:"
@@ -136,7 +136,7 @@ class NbackGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--nback-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 30
     assert_no_selector "[data-nback-results]"
-    assert_equal I18n.t("games.nback.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
     assert_no_selector "[data-games--nback-target='liveStats']"
   end
 
@@ -157,7 +157,7 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_no_selector "[data-nback-results]"
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--nback-target='liveStats']"
-    assert_no_text "Game over!"
+    assert_no_text "Test complete."
     assert_no_selector "[data-result-action]"
   end
 end

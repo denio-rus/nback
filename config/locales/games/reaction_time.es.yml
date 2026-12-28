@@ -17,7 +17,6 @@ es:
         trial_missed: "Sin respuesta"
         trial_false_start: "Inicio anticipado"
         saving: "Guardando..."
-        finished: "¡Prueba terminada!"
         save_failed: "No se pudo confirmar que el resultado se haya guardado. Comprueba tu historial antes de iniciar otra prueba."
         secondary_label: "errores"
         misses_label: "omisiones"

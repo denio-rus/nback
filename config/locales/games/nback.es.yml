@@ -14,7 +14,6 @@ es:
         misses: "Omisiones"
         false_alarms: "Falsas alarmas"
         saving: "Guardando resultados..."
-        finished: "¡Prueba terminada! A continuación se muestra el resultado calculado por el servidor."
         submission_failed: "No se pudo confirmar el resultado. Recarga la página antes de volver a intentarlo."
         results: "Rendimiento"
         hit_rate: "Tasa de aciertos"

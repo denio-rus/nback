@@ -1,8 +1,8 @@
 ar:
   themes:
     label: "سمة الألوان"
-    light: "فاتح"
-    dark: "داكن"
+    light: "فاتحة"
+    dark: "داكنة"
     switch_to_light: "التبديل إلى السمة الفاتحة"
     switch_to_dark: "التبديل إلى السمة الداكنة"
   palettes:
@@ -19,3 +19,4 @@ ar:
     peach-vivid: "الخوخي · زاهٍ"
     pink-pastel: "الوردي · باستيل"
     pink-vivid: "الوردي · زاهٍ"
+

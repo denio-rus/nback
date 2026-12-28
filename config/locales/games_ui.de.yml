@@ -5,3 +5,6 @@ de:
       details: "Details"
     show:
       play: "Test starten"
+    completion:
+      registered: "Der Test ist abgeschlossen. Du kannst dieses Ergebnis im Bereich „Meine Trends“ mit früheren Durchläufen vergleichen."
+      anonymous: "Der Test ist abgeschlossen. Dein Ergebnis steht unten. Registriere dich, um deine Ergebnisse im Zeitverlauf zu vergleichen."

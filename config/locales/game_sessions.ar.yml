@@ -1,0 +1,26 @@
+ar:
+  game_sessions:
+    new:
+      title: "قبل البدء"
+    show:
+      check_in: "ملاحظتك قبل الاختبار"
+      check_in_sleep: "النوم: %{hours} ساعة"
+      check_in_day_phase: "وقت اليوم: %{phase}"
+      check_in_flags: "ملاحظات: %{flags}"
+      blocks: "حسب المجموعات"
+      block: "المجموعة %{label}: الوسيط %{median} مللي ثانية، الأخطاء %{errors}"
+      block_no_median: "المجموعة %{label}: لا توجد إجابات صحيحة مسجلة زمنياً، الأخطاء %{errors}"
+      block_empty: "المجموعة %{label}: لا توجد محاولات"
+      part: "الجزء %{label}: الوسيط %{median} مللي ثانية، الأخطاء %{errors}"
+      part_no_median: "الجزء %{label}: لا توجد إجابات صحيحة مسجلة زمنياً، الأخطاء %{errors}"
+      part_empty: "الجزء %{label}: لا توجد محاولات"
+      strip: "جميع المحاولات بالترتيب"
+      strip_legend: "الدائرة: إجابة صحيحة. المربع: إجابة خاطئة. الشرطة: لا توجد إجابة."
+      outcome:
+        correct: "المحاولة %{n}: إجابة صحيحة"
+        wrong: "المحاولة %{n}: إجابة خاطئة"
+        miss: "المحاولة %{n}: لم تتم الإجابة"
+      back: "العودة إلى الاختبار"
+    result:
+      repeat: "إعادة الاختبار"
+      back_to_games: "← العودة إلى قائمة الاختبارات"

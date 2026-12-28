@@ -1,6 +1,7 @@
 <div data-controller="games--reaction-time"
      data-games--reaction-time-submit-url-value="<%= submit_result_game_game_session_path(@game, @game_session) %>"
      data-games--reaction-time-messages-value="<%= t("games.reaction_time.ui").to_json %>"
+     data-games--reaction-time-completion-message-value="<%= t(Current.user ? "games.completion.registered" : "games.completion.anonymous") %>"
      data-games--reaction-time-setup-value="<%= @game_session.setup_game.to_json %>">
 
   <h1 class="text-2xl font-semibold mb-4 text-center"><%= t("games.reaction_time.ui.title") %></h1>

@@ -1,0 +1,8 @@
+fr:
+  feedback_messages:
+    new:
+      title: "Retour"
+      privacy: "N’indiquez aucune donnée personnelle. Le message est anonyme : nous ne conservons pas l’identité de son auteur."
+      kind: "De quoi s’agit-il ?"
+      body: "Votre message"
+      submit: "Envoyer"

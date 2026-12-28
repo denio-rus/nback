@@ -14,7 +14,6 @@ de:
         misses: "Verpasste Treffer"
         false_alarms: "Falsche Alarme"
         saving: "Ergebnisse werden gespeichert ..."
-        finished: "Test beendet! Das vom Server berechnete Ergebnis wird unten angezeigt."
         submission_failed: "Das Ergebnis konnte nicht bestätigt werden. Bitte lade die Seite neu, bevor du es erneut versuchst."
         results: "Leistung"
         hit_rate: "Trefferquote"

@@ -1,0 +1,12 @@
+fr:
+  users:
+    show:
+      title: "Profil"
+      nickname: "Pseudonyme"
+      destroy: "Supprimer le compte"
+      destroy_hint: "Cette action supprime votre compte, tous vos résultats de tests et vos notes préalables. Elle est irréversible."
+      password_placeholder: "Votre mot de passe"
+      confirm_destroy: "Supprimer le compte et tous ses résultats ?"
+    destroy:
+      success: "Le compte a été supprimé."
+      wrong_password: "Le mot de passe est incorrect. Rien n’a été supprimé."

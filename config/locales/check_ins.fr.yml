@@ -1,7 +1,30 @@
 fr:
   check_ins:
     form:
+      title: "Comment vous sentez-vous en ce moment ?"
+      why: "Tout est facultatif. Cette note donne plus de sens à vos graphiques personnels. Vous pouvez aussi l’ignorer en un clic."
+      sleep_hours: "Heures de sommeil la nuit dernière"
+      day_phase: "Moment de la journée"
+      flags: "Éléments éventuels"
+      start: "Commencer avec une note"
+      skip: "Ignorer"
+      errors:
+        sleep_hours: "Le nombre d’heures de sommeil doit être compris entre 0 et 24."
+        day_phase: "Choisissez l’un des moments de la journée proposés."
+        flags: "Les indications n’ont pas pu être enregistrées. Veuillez réessayer."
+        user: "La note n’a pas pu être enregistrée. Veuillez réessayer."
       recent_title: "Votre dernier check-in est toujours valide"
       recent_why: "Vous pouvez l’utiliser pour ce test ou le vérifier et le modifier d’abord."
       start_test: "Commencer le test"
       review: "Vérifier le Check-in"
+    day_phases:
+      morning: "Matin"
+      day: "Journée"
+      evening: "Soir"
+      night: "Nuit"
+    flags:
+      alcohol: "Alcool"
+      meds: "Médicaments"
+      illness: "Maladie"
+      hungry: "Faim"
+      rested: "En forme"

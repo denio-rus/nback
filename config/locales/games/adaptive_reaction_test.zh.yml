@@ -9,7 +9,6 @@ zh:
         start: "开始"
         get_ready: "请准备……"
         saving: "正在保存结果……"
-        finished: "测试完成！"
         save_failed: "无法确认结果。请重新加载页面后再试。"
         part_intro: "第 %{part}/%{total} 部分。阅读规则，然后点击“开始本部分”。"
         part: "第 %{part}/%{total} 部分"

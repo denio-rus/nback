@@ -17,7 +17,6 @@ it:
         trial_missed: "Mancata"
         trial_false_start: "Partenza anticipata"
         saving: "Salvataggio..."
-        finished: "Test completato!"
         save_failed: "Non è stato possibile confermare il salvataggio del risultato. Controlla la cronologia prima di iniziare un altro test."
         secondary_label: "errori"
         misses_label: "risposte mancate"

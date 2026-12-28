@@ -1,0 +1,14 @@
+fr:
+  mailers:
+    passwords:
+      reset:
+        subject: "Réinitialiser votre mot de passe"
+        intro: "Vous pouvez réinitialiser votre mot de passe sur"
+        link_text: "cette page de réinitialisation du mot de passe"
+        expires: "Ce lien expirera dans %{time}."
+    registrations:
+      confirm:
+        subject: "Confirmez votre adresse e-mail"
+        intro: "Pour terminer votre inscription, ouvrez"
+        link_text: "cette page de confirmation"
+        expires: "Ce lien expirera dans %{time}."

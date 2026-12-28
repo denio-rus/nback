@@ -1,0 +1,19 @@
+ar:
+  activerecord:
+    attributes:
+      article:
+        slug: "معرّف الرابط"
+        kind: "النوع"
+        publish: "منشور"
+        translations: "النصوص"
+      article/translations:
+        title: "العنوان"
+        body: "النص"
+        locale: "اللغة"
+      article_translation:
+        title: "العنوان"
+        body: "النص"
+        locale: "اللغة"
+      feedback_message:
+        body: "الرسالة"
+        kind: "النوع"

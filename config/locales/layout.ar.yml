@@ -1,0 +1,22 @@
+ar:
+  layout:
+    nav:
+      games: "الاختبارات"
+      profile: "الملف الشخصي"
+      sign_out: "تسجيل الخروج"
+      sign_in: "تسجيل الدخول"
+      sign_up: "إنشاء حساب"
+      admin_users: "المستخدمون"
+      admin_feedback: "الملاحظات"
+      admin_articles: "محرر المقالات"
+      admin: "الإدارة"
+      about: "حول الموقع"
+      news: "الأخبار"
+      articles: "المقالات"
+      insights: "اتجاهاتي"
+    mobile_menu:
+      open: "فتح قائمة التنقل"
+      close: "إغلاق قائمة التنقل"
+      preferences: "التفضيلات"
+      account: "الحساب"
+      change_language: "تغيير اللغة"

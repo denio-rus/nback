@@ -9,7 +9,6 @@ pl:
         start: "Start"
         get_ready: "Przygotuj się..."
         saving: "Zapisywanie wyników..."
-        finished: "Test zakończony!"
         save_failed: "Nie udało się potwierdzić wyniku. Odśwież stronę przed ponowną próbą."
         part_intro: "Część %{part} z %{total}. Przeczytaj regułę, a następnie naciśnij Rozpocznij."
         part: "Część %{part} z %{total}"

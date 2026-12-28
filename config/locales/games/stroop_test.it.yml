@@ -11,7 +11,6 @@ it:
         correct: "Corrette"
         errors: "Errori"
         saving: "Salvataggio dei risultati..."
-        finished: "Test terminato! Qui sotto sono mostrati i risultati calcolati dal server."
         save_failed: "Non è stato possibile confermare il risultato. Ricarica la pagina prima di riprovare."
         colors:
           red: "Rosso"

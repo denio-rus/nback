@@ -5,3 +5,6 @@ id:
       details: "Detail"
     show:
       play: "Jalankan tes"
+    completion:
+      registered: "Tes selesai. Anda dapat membandingkan hasil ini dengan percobaan sebelumnya di bagian Tren saya."
+      anonymous: "Tes selesai. Hasil Anda ada di bawah. Daftar untuk membandingkan hasil dari waktu ke waktu."

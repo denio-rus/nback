@@ -11,7 +11,6 @@ zh:
         correct: "正确"
         errors: "错误"
         saving: "正在保存结果……"
-        finished: "测试结束！下方显示由服务器计算的结果。"
         save_failed: "无法确认结果。请重新加载页面后再试。"
         colors:
           red: "红色"

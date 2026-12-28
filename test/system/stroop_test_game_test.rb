@@ -75,7 +75,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
     session = set_stimulus_duration(50)
     click_on "Start"
 
-    assert_text "Game over!", wait: 40
+    assert_text "Test complete.", wait: 40
     session.reload
     assert_not_nil session.played_at
 
@@ -96,7 +96,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
     click_on "Start"
 
     find("button[data-color=red]:not([disabled])", wait: 5).click
-    assert_text "Game over!", wait: 30
+    assert_text "Test complete.", wait: 30
 
     first = session.reload.result["trials"].first
     assert_equal "red", first["answer"]
@@ -121,7 +121,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-condition-results]", wait: 40
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-metric]"
-    assert_equal I18n.t("games.stroop_test.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
     assert_no_match(/\d/, status_text)
     assert_no_selector "[data-games--stroop-test-target='liveStats']"
     assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
@@ -136,7 +136,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 40
     assert_no_selector "[data-condition-results]"
-    assert_equal I18n.t("games.stroop_test.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
     assert_no_selector "[data-games--stroop-test-target='liveStats']"
   end
 
@@ -157,7 +157,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
     assert_no_selector "[data-condition-results]"
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--stroop-test-target='liveStats']"
-    assert_no_text "Game over!"
+    assert_no_text "Test complete."
     assert_no_selector "[data-result-action]"
   end
 end
