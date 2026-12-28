@@ -13,7 +13,7 @@
             data-games--reaction-time-target="circle"
             data-action="click->games--reaction-time#handleClick"
             aria-label="<%= t("games.reaction_time.ui.press_start") %>"
-            class="w-52 h-52 rounded-full bg-ink-muted text-accent-ink shadow-lg transition-colors duration-100
+            class="game-action-button w-52 h-52 rounded-full bg-ink-muted text-accent-ink shadow-lg transition-colors duration-100
                    flex items-center justify-center text-base font-medium
                    focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
     </button>
@@ -22,7 +22,7 @@
     <button type="button"
             data-games--reaction-time-target="startBtn"
             data-action="click->games--reaction-time#start"
-            class="px-8 py-3 bg-accent hover:opacity-90 text-accent-ink rounded-xl font-medium">
+            class="game-action-button px-8 py-3 bg-accent hover:opacity-90 text-accent-ink rounded-xl font-medium">
       <%= t("games.reaction_time.ui.start") %>
     </button>
   </div>
