@@ -6,7 +6,7 @@ fr:
       nickname: "Pseudonyme"
       nickname_hint: "Pour préserver votre vie privée, nous vous recommandons d’utiliser un nom fictif."
       email: "E-mail"
-      email_hint: "Utilisé une seule fois pour confirmer votre adresse, puis uniquement pour réinitialiser votre mot de passe. Nous ne conservons pas votre adresse."
+      email_hint: "Nous vous enverrons un lien pour confirmer votre adresse ou réinitialiser votre mot de passe. Nous conservons uniquement une empreinte numérique de votre adresse e-mail, jamais l’adresse elle-même, et ne vous envoyons rien d’autre."
       email_confirmation: "Confirmer l’e-mail"
       password: "Mot de passe"
       password_confirmation: "Confirmer le mot de passe"
