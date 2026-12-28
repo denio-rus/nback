@@ -25,7 +25,7 @@ class AdaptiveReactionTestGameTest < ApplicationSystemTestCase
     assert_selector "button.game-action-button[data-button=b]"
     assert_text "Part 1 of 3"
     assert_text "Rule: red is A, green is B"
-    assert_button "Begin"
+    assert_no_button "Begin"
   end
 
   test "russian texts are shown" do
