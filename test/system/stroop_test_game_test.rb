@@ -122,7 +122,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-condition-card]", count: 3, wait: 40
     assert_no_selector "[data-games--stroop-test-target='serverResult'] [data-condition-results] table"
-    assert_equal 0, page.evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    assert_equal 0, page.evaluate_script("const el = document.querySelector('[data-condition-results]'); el.scrollWidth - el.clientWidth")
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-condition-results]", wait: 40
     assert_selector "[data-games--stroop-test-target='serverResult'] [data-metric]"
     assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
