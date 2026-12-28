@@ -1,6 +1,7 @@
 ja:
   game_sessions:
     show:
+      details: "セッションの詳細"
       check_in: "テスト前のメモ"
       check_in_sleep: "睡眠：%{hours}時間"
       check_in_day_phase: "時間帯：%{phase}"

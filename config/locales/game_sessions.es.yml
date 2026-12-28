@@ -1,6 +1,7 @@
 es:
   game_sessions:
     show:
+      details: "Detalles de la sesión"
       check_in: "Tu nota antes de la prueba"
       check_in_sleep: "Sueño: %{hours} h"
       check_in_day_phase: "Momento del día: %{phase}"

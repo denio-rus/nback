@@ -6,23 +6,32 @@
 
   <%= render "game_sessions/result", game_session: @game_session, strategy: @strategy %>
 
-  <% if @game_session.check_in && check_in_lines(@game_session.check_in).any? %>
-    <section data-check-in class="mt-6">
-      <h2 class="font-bold text-xl"><%= t(".check_in") %></h2>
-      <ul class="mt-2">
-        <% check_in_lines(@game_session.check_in).each do |line| %>
-          <li><%= line %></li>
-        <% end %>
-      </ul>
-    </section>
-  <% end %>
+  <% has_session_details = (@game_session.check_in && check_in_lines(@game_session.check_in).any?) ||
+                            (@blocks.any? && @strategy.primary_unit == "ms" && @strategy.system_name != "adaptive_reaction_test") ||
+                            @trials.any? %>
+  <% if has_session_details %>
+    <details data-session-details class="mt-6">
+      <summary class="cursor-pointer font-semibold"><%= t(".details") %></summary>
 
-  <% if @blocks.any? && @strategy.primary_unit == "ms" && @strategy.system_name != "adaptive_reaction_test" %>
-    <%= render "blocks", blocks: @blocks, strategy: @strategy %>
-  <% end %>
+      <% if @game_session.check_in && check_in_lines(@game_session.check_in).any? %>
+        <section data-check-in class="mt-4">
+          <h2 class="font-bold text-xl"><%= t(".check_in") %></h2>
+          <ul class="mt-2">
+            <% check_in_lines(@game_session.check_in).each do |line| %>
+              <li><%= line %></li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
 
-  <% if @trials.any? %>
-    <%= render "trial_strip", trials: @trials, strategy: @strategy %>
+      <% if @blocks.any? && @strategy.primary_unit == "ms" && @strategy.system_name != "adaptive_reaction_test" %>
+        <%= render "blocks", blocks: @blocks, strategy: @strategy %>
+      <% end %>
+
+      <% if @trials.any? %>
+        <%= render "trial_strip", trials: @trials, strategy: @strategy %>
+      <% end %>
+    </details>
   <% end %>
 
   <p class="mt-8"><%= link_to t(".back"), game_path(@game), class: "underline" %></p>

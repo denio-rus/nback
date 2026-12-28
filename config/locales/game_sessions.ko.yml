@@ -1,6 +1,7 @@
 ko:
   game_sessions:
     show:
+      details: "세션 세부정보"
       check_in: "테스트 전 메모"
       check_in_sleep: "수면: %{hours}시간"
       check_in_day_phase: "시간대: %{phase}"
