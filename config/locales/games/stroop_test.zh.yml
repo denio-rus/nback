@@ -3,9 +3,6 @@ zh:
     stroop_test:
       title: "Stroop 测试"
       description: "无论文字内容是什么，请选择与文字墨水颜色相同的按钮。"
-      completion:
-        registered: "测试已完成。您可以在“我的趋势”中与之前的测试结果进行比较。"
-        anonymous: "测试已完成。结果显示在下方。注册后即可比较不同时间的测试结果。"
       ui:
         title: "Stroop 测试"
         press_start: "点击“开始”"
