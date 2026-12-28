@@ -1,6 +1,7 @@
 ru:
   game_sessions:
     show:
+      details: "Подробности прохождения"
       check_in: "Ваша отметка перед игрой"
       check_in_sleep: "Сон: %{hours} ч"
       check_in_day_phase: "Время суток: %{phase}"
