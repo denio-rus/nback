@@ -79,7 +79,7 @@ class AdaptiveReactionTestGameTest < ApplicationSystemTestCase
     click_on "Start"
     play_all_parts
 
-    assert_text "Test finished!", wait: 240
+    assert_text "Test complete.", wait: 240
     session = GameSession.order(:id).last
     # The result is sent right after the finish text appears, so wait for it.
     Timeout.timeout(10) { sleep 0.2 until session.reload.played_at }
@@ -99,7 +99,7 @@ class AdaptiveReactionTestGameTest < ApplicationSystemTestCase
 
     assert_selector "[data-games--adaptive-reaction-test-target='serverResult'] [data-adaptive-phase-results]", wait: 240
     assert_selector "[data-games--adaptive-reaction-test-target='serverResult'] [data-metric]"
-    assert_equal I18n.t("games.adaptive_reaction_test.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
     assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
     assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path(locale: :en)
   end
@@ -114,7 +114,7 @@ class AdaptiveReactionTestGameTest < ApplicationSystemTestCase
     assert_selector "[data-games--adaptive-reaction-test-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 240
     assert_no_selector "[data-adaptive-phase-results]"
     assert_no_selector "[data-metric]"
-    assert_equal I18n.t("games.adaptive_reaction_test.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
   end
 
   test "a failed submission shows an unconfirmed message and no result" do
@@ -133,7 +133,7 @@ class AdaptiveReactionTestGameTest < ApplicationSystemTestCase
     assert_text I18n.t("games.adaptive_reaction_test.ui.save_failed", locale: :en), wait: 240
     assert_no_selector "[data-adaptive-phase-results]"
     assert_no_selector "[data-metric]"
-    assert_no_text "Test finished!"
+    assert_no_text "Test complete."
     assert_no_selector "[data-result-action]"
   end
 end
