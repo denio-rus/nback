@@ -1,0 +1,12 @@
+ar:
+  sessions:
+    new:
+      title: "تسجيل الدخول"
+      nickname_placeholder: "أدخل اسمك المستعار"
+      password_placeholder: "أدخل كلمة المرور"
+      submit: "تسجيل الدخول"
+      forgot_password: "هل نسيت كلمة المرور؟"
+    create:
+      invalid: "جرّب اسماً مستعاراً أو كلمة مرور أخرى."
+      unconfirmed: "يُرجى تأكيد عنوان بريدك الإلكتروني أولاً عبر الرابط الموجود في الرسالة التي أرسلناها."
+    rate_limited: "يُرجى المحاولة لاحقاً."
