@@ -14,7 +14,6 @@ ja:
         misses: "見逃し"
         false_alarms: "誤反応"
         saving: "結果を保存しています..."
-        finished: "テスト終了！サーバーが計算した結果を以下に表示します。"
         submission_failed: "結果を確認できませんでした。もう一度試す前にページを再読み込みしてください。"
         results: "結果"
         hit_rate: "ターゲット検出率"
