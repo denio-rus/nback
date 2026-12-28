@@ -14,7 +14,6 @@ zh:
         misses: "漏报"
         false_alarms: "误报"
         saving: "正在保存结果……"
-        finished: "测试结束！下方显示由服务器计算的结果。"
         submission_failed: "无法确认结果。请重新加载页面后再试。"
         results: "表现"
         hit_rate: "命中率"
