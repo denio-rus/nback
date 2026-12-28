@@ -6,7 +6,7 @@ es:
       nickname: "Seudónimo"
       nickname_hint: "Por privacidad, recomendamos utilizar un nombre ficticio."
       email: "Correo electrónico"
-      email_hint: "Se utiliza una vez para confirmar tu dirección y después solo para restablecer la contraseña. No lo almacenamos."
+      email_hint: "Te enviaremos un enlace para confirmar tu dirección o restablecer tu contraseña. Solo guardamos una huella digital de tu correo electrónico, nunca la dirección en sí, y no te enviamos ningún otro mensaje."
       email_confirmation: "Repite el correo electrónico"
       password: "Contraseña"
       password_confirmation: "Repite la contraseña"
