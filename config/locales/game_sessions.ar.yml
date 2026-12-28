@@ -3,6 +3,7 @@ ar:
     new:
       title: "قبل البدء"
     show:
+      details: "تفاصيل الاختبار"
       check_in: "ملاحظتك قبل الاختبار"
       check_in_sleep: "النوم: %{hours} ساعة"
       check_in_day_phase: "وقت اليوم: %{phase}"
