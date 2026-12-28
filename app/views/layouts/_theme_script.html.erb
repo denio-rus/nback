@@ -5,9 +5,11 @@
     var palettes = <%= raw ApplicationHelper::PALETTES.to_json %>;
     var savedTheme = null;
     var savedPalette = null;
+    var savedClickRipples = null;
     try {
       savedTheme = localStorage.getItem("theme");
       savedPalette = localStorage.getItem("palette");
+      savedClickRipples = localStorage.getItem("clickRipples");
     } catch (e) {}
     var theme = themes.indexOf(savedTheme) >= 0
       ? savedTheme
@@ -15,5 +17,6 @@
     var palette = palettes.indexOf(savedPalette) >= 0 ? savedPalette : "ocean-pastel";
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.palette = palette;
+    document.documentElement.dataset.clickRipples = savedClickRipples === "true" ? "true" : "false";
   })();
 <% end %>

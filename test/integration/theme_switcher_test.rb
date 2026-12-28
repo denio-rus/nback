@@ -18,6 +18,7 @@ class ThemeSwitcherTest < ActionDispatch::IntegrationTest
     assert_includes response.body, ApplicationHelper::PALETTES.to_json
     assert_includes response.body, "ocean-pastel"
     assert_includes response.body, "prefers-color-scheme"
+    assert_includes response.body, "clickRipples"
   end
 
   test "the server does not set appearance preferences" do
@@ -31,6 +32,7 @@ class ThemeSwitcherTest < ActionDispatch::IntegrationTest
     get "/ru/games"
 
     assert_select "[data-controller=theme] button[type=button]", count: 2
+    assert_select "[data-controller=click-ripple] input[type=checkbox][data-click-ripple-target=toggle]", count: 2
     assert_select "[data-controller=theme] button[data-theme-light-label='Включить светлую тему']", count: 2
     assert_select "[data-controller=theme] button[data-theme-dark-label='Включить тёмную тему']", count: 2
     assert_select "[data-controller=theme] button svg[aria-hidden=true]", count: 4

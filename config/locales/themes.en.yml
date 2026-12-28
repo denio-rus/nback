@@ -1,5 +1,6 @@
 en:
   themes:
+    click_ripples: "Ripple click effect"
     label: "Color theme"
     light: "Light"
     dark: "Dark"

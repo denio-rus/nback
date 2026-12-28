@@ -1,5 +1,6 @@
 it:
   themes:
+    click_ripples: "Effetto increspatura al clic"
     label: "Tema di colore"
     light: "Chiaro"
     dark: "Scuro"

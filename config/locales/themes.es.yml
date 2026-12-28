@@ -1,5 +1,6 @@
 es:
   themes:
+    click_ripples: "Efecto de ondas al hacer clic"
     label: "Tema de color"
     light: "Claro"
     dark: "Oscuro"
