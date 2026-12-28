@@ -1,39 +1,39 @@
 fr:
-    insights:
-      no_metric: "Aucun résultat"
-      primary_with_secondary: "%{primary} (%{label} : %{secondary})"
-      primary_with_two_secondaries: "%{primary} (%{first_label} : %{first} ; %{second_label} : %{second})"
-      units:
-        ms: "ms"
-        "%": "%"
-      axis_units:
-        ms: "ms"
-        "%": "%"
-        count: "nombre"
-      same_device_note: "Comparez les sessions sur le même appareil"
-      summary:
-        count:
-          one: "%{count} passage"
-          other: "%{count} passages"
-        full: "%{count_text}, médiane %{median}, intervalle de %{min} à %{max}"
-      index:
-        title: "Mes tendances"
-        intro: "Vous seul voyez ces graphiques. Choisissez un test pour voir l’évolution de vos résultats."
-        no_plays: "Aucun passage pour le moment"
-        open: "Ouvrir"
-      show:
-        title: "Mes tendances : %{game}"
-        no_points: "Aucun passage pour le moment. Effectuez ce test pour voir apparaître le graphique."
-        all: "Tous les passages"
-        all_hint: "Un point correspond à un passage. Ouvrez un point pour voir ses détails. Axe vertical : résultat, %{unit}."
-        date_axis: "Date"
-        sleep: "Durée du sommeil et résultat"
-        sleep_axis: "Heures de sommeil"
-        flags: "Selon la note avant le test"
-        flags_hint: "Seuls les passages accompagnés d’une note sont pris en compte. Cercle : avec l’indication. Losange : sans."
-        flag_with: "Avec « %{flag} » : %{summary}"
-        flag_without: "Sans « %{flag} » : %{summary}"
-        phases: "Selon le moment de la journée"
-        phase_line: "%{phase} : %{summary}"
-        back: "Tous les tests"
-        point_title: "%{date} : %{value}"
+  insights:
+    no_metric: "Aucun résultat"
+    primary_with_secondary: "%{primary} (%{label} : %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label} : %{first} ; %{second_label} : %{second})"
+    units:
+      ms: "ms"
+      "%": "%"
+    axis_units:
+      ms: "ms"
+      "%": "%"
+      count: "nombre"
+    same_device_note: "Comparez les sessions sur le même appareil"
+    summary:
+      count:
+        one: "%{count} passage"
+        other: "%{count} passages"
+      full: "%{count_text}, médiane %{median}, intervalle de %{min} à %{max}"
+    index:
+      title: "Mes tendances"
+      intro: "Vous seul voyez ces graphiques. Choisissez un test pour voir l’évolution de vos résultats."
+      no_plays: "Aucun passage pour le moment"
+      open: "Ouvrir"
+    show:
+      title: "Mes tendances : %{game}"
+      no_points: "Aucun passage pour le moment. Effectuez ce test pour voir apparaître le graphique."
+      all: "Tous les passages"
+      all_hint: "Un point correspond à un passage. Ouvrez un point pour voir ses détails. Axe vertical : résultat, %{unit}."
+      date_axis: "Date"
+      sleep: "Durée du sommeil et résultat"
+      sleep_axis: "Heures de sommeil"
+      flags: "Selon la note avant le test"
+      flags_hint: "Seuls les passages accompagnés d’une note sont pris en compte. Cercle : avec l’indication. Losange : sans."
+      flag_with: "Avec « %{flag} » : %{summary}"
+      flag_without: "Sans « %{flag} » : %{summary}"
+      phases: "Selon le moment de la journée"
+      phase_line: "%{phase} : %{summary}"
+      back: "Tous les tests"
+      point_title: "%{date} : %{value}"
