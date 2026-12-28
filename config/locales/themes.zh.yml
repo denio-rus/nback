@@ -1,5 +1,6 @@
 zh:
   themes:
+    click_ripples: "点击波纹效果"
     label: "颜色主题"
     light: "浅色"
     dark: "深色"
