@@ -45,7 +45,6 @@ export default class extends Controller {
     ripple.style.left = `${x}px`
     ripple.style.top = `${y}px`
     document.body.appendChild(ripple)
-    ripple.addEventListener("animationend", () => ripple.remove(), { once: true })
     window.setTimeout(() => ripple.remove(), 900)
   }
 }
