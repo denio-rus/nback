@@ -79,6 +79,8 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
       .uniq { |trial| trial["ink_color"] }.first(4)
     selected_ids = selected.map(&:object_id)
     remaining = invalid_setup["sequence"].reject { |trial| selected_ids.include?(trial.object_id) }
+    selected.rotate! while remaining.first &&
+      selected.last.values_at("word", "ink_color") == remaining.first.values_at("word", "ink_color")
     invalid_setup["sequence"] = selected + remaining
 
     assert_not @strategy.validate_result(invalid_setup, @payload)
