@@ -9,7 +9,6 @@ es:
         start: "Empezar"
         get_ready: "Prepárate..."
         saving: "Guardando resultados..."
-        finished: "¡Prueba terminada!"
         save_failed: "No se pudo confirmar el resultado. Recarga la página antes de volver a intentarlo."
         part_intro: "Parte %{part} de %{total}. Lee la regla y pulsa Comenzar."
         part: "Parte %{part} de %{total}"
