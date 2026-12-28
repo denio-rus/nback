@@ -1,62 +1,65 @@
 <% if condition_metrics.any? %>
   <section data-condition-results class="mt-8">
     <h2 class="font-bold text-xl"><%= t("games.stroop_test.ui.condition_results") %></h2>
-    <div class="mt-3 grid grid-cols-1 gap-4 md:grid-cols-3">
+
+    <div class="mt-3 flex flex-col gap-3">
       <% %w[congruent incongruent neutral].each do |condition| %>
         <% metrics = condition_metrics.fetch(condition) %>
+        <% values = [
+          ["median_rt", t("games.stroop_test.ui.median_rt"), metrics["median_rt"].nil? ? "—" : format_with_unit(metrics["median_rt"], "ms")],
+          ["accuracy", t("games.stroop_test.ui.accuracy"), metrics["accuracy"].nil? ? "—" : "#{format_number(metrics["accuracy"])}%"],
+          ["correct_responses", t("games.stroop_test.ui.correct_responses"), "#{metrics["correct_responses"]}/#{metrics["trials"]}"],
+          ["incorrect_responses", t("games.stroop_test.ui.incorrect_responses"), metrics["incorrect_responses"]],
+          ["errors_count", t("games.stroop_test.ui.errors_count"), metrics["errors"]],
+          ["omissions", t("games.stroop_test.ui.omissions"), metrics["omissions"]]
+        ] %>
         <article data-condition-card="<%= condition %>" class="min-w-0 rounded-xl border border-line p-4">
-          <h3 class="font-semibold"><%= t("games.stroop_test.ui.conditions.#{condition}") %></h3>
-          <p class="mt-1 text-sm text-ink-muted"><%= t("games.stroop_test.ui.condition_descriptions.#{condition}") %></p>
-          <dl class="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 text-sm">
-            <div data-condition-metric="median-rt">
-              <dt class="text-ink-muted"><%= t("games.stroop_test.ui.median_rt") %></dt>
-              <dd class="mt-1 font-semibold"><%= metrics["median_rt"].nil? ? "—" : format_with_unit(metrics["median_rt"], "ms") %></dd>
-              <p class="mt-1 text-xs text-ink-muted"><%= t("games.stroop_test.ui.metric_help.median_rt") %></p>
-            </div>
-            <div data-condition-metric="accuracy">
-              <dt class="text-ink-muted"><%= t("games.stroop_test.ui.accuracy") %></dt>
-              <dd class="mt-1 font-semibold"><%= metrics["accuracy"].nil? ? "—" : "#{format_number(metrics["accuracy"])}%" %></dd>
-              <p class="mt-1 text-xs text-ink-muted"><%= t("games.stroop_test.ui.metric_help.accuracy") %></p>
-            </div>
-            <div data-condition-metric="correct">
-              <dt class="text-ink-muted"><%= t("games.stroop_test.ui.correct_responses") %></dt>
-              <dd class="mt-1 font-semibold"><%= "#{metrics["correct_responses"]}/#{metrics["trials"]}" %></dd>
-              <p class="mt-1 text-xs text-ink-muted"><%= t("games.stroop_test.ui.metric_help.correct_responses") %></p>
-            </div>
-            <div data-condition-metric="incorrect">
-              <dt class="text-ink-muted"><%= t("games.stroop_test.ui.incorrect_responses") %></dt>
-              <dd class="mt-1 font-semibold"><%= metrics["incorrect_responses"] %></dd>
-              <p class="mt-1 text-xs text-ink-muted"><%= t("games.stroop_test.ui.metric_help.incorrect_responses") %></p>
-            </div>
-            <div data-condition-metric="errors">
-              <dt class="text-ink-muted"><%= t("games.stroop_test.ui.errors_count") %></dt>
-              <dd class="mt-1 font-semibold"><%= metrics["errors"] %></dd>
-              <p class="mt-1 text-xs text-ink-muted"><%= t("games.stroop_test.ui.metric_help.errors_count") %></p>
-            </div>
-            <div data-condition-metric="omissions">
-              <dt class="text-ink-muted"><%= t("games.stroop_test.ui.omissions") %></dt>
-              <dd class="mt-1 font-semibold"><%= metrics["omissions"] %></dd>
-              <p class="mt-1 text-xs text-ink-muted"><%= t("games.stroop_test.ui.metric_help.omissions") %></p>
-            </div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-semibold"><%= t("games.stroop_test.ui.conditions.#{condition}") %></h3>
+            <details class="relative">
+              <summary aria-label="<%= t("games.stroop_test.ui.conditions.#{condition}") %>" class="list-none cursor-pointer select-none rounded-full px-1 text-sm text-ink-muted focus-visible:outline focus-visible:outline-2">ⓘ</summary>
+              <p class="absolute left-0 z-10 mt-1 w-64 max-w-[80vw] rounded-lg border border-line bg-page p-3 text-sm font-normal shadow-lg"><%= t("games.stroop_test.ui.condition_descriptions.#{condition}") %></p>
+            </details>
+          </div>
+
+          <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+            <% values.each do |key, label, value| %>
+              <div data-condition-metric="<%= key %>" class="min-w-0">
+                <dt class="flex items-center gap-1 text-sm text-ink-muted">
+                  <span><%= label %></span>
+                  <details class="relative shrink-0">
+                    <summary aria-label="<%= label %>" class="list-none cursor-pointer select-none px-0.5 text-xs focus-visible:outline focus-visible:outline-2">ⓘ</summary>
+                    <p class="absolute left-0 z-10 mt-1 w-64 max-w-[80vw] rounded-lg border border-line bg-page p-3 text-sm font-normal text-ink shadow-lg"><%= t("games.stroop_test.ui.metric_help.#{key}") %></p>
+                  </details>
+                </dt>
+                <dd class="mt-1 font-semibold tabular-nums"><%= value %></dd>
+              </div>
+            <% end %>
           </dl>
         </article>
       <% end %>
     </div>
   </section>
+
   <section data-condition-contrasts class="mt-8">
     <h2 class="font-bold text-lg"><%= t("games.stroop_test.ui.contrasts") %></h2>
-    <div class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
+    <div class="mt-3 flex flex-col gap-3">
       <% %w[stroop_interference_ms stroop_facilitation_ms stroop_effect_ms].each do |metric| %>
         <article data-condition-contrast="<%= metric %>" class="min-w-0 rounded-xl border border-line p-4">
-          <h3 class="font-medium"><%= t("games.stroop_test.ui.#{metric}") %></h3>
-          <p class="mt-2 text-2xl font-semibold">
+          <div class="flex items-center gap-2">
+            <h3 class="font-medium"><%= t("games.stroop_test.ui.#{metric}") %></h3>
+            <details class="relative">
+              <summary aria-label="<%= t("games.stroop_test.ui.#{metric}") %>" class="list-none cursor-pointer select-none px-1 text-sm text-ink-muted focus-visible:outline focus-visible:outline-2">ⓘ</summary>
+              <p class="absolute left-0 z-10 mt-1 w-72 max-w-[80vw] rounded-lg border border-line bg-page p-3 text-sm font-normal text-ink shadow-lg"><%= t("games.stroop_test.ui.contrast_help.#{metric}") %></p>
+            </details>
+          </div>
+          <p class="mt-2 text-xl font-semibold tabular-nums">
             <% if contrasts[metric].nil? %>
               <span class="text-sm font-normal text-ink-muted"><%= t("games.stroop_test.ui.insufficient_data") %></span>
             <% else %>
               <%= format_with_unit(contrasts[metric], "ms") %>
             <% end %>
           </p>
-          <p class="mt-2 text-sm text-ink-muted"><%= t("games.stroop_test.ui.contrast_help.#{metric}") %></p>
         </article>
       <% end %>
     </div>
