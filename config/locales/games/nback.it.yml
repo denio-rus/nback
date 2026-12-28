@@ -3,6 +3,9 @@ it:
     nback:
       title: "N-Back"
       description: "Rispondi solo quando la cifra attuale corrisponde a quella mostrata due passaggi prima. Il test contiene 50 stimoli, inclusi 12 obiettivi."
+      completion:
+        registered: "Test completato. Puoi confrontare questo risultato con i tentativi precedenti nella sezione «I miei progressi»."
+        anonymous: "Test completato. Il risultato è qui sotto. Registrati per confrontare i risultati nel tempo."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Premi Corrisponde solo quando la cifra attuale è uguale a quella mostrata due stimoli prima. I primi due stimoli non possono essere obiettivi."

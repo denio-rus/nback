@@ -3,6 +3,9 @@ de:
     nback:
       title: "N-Back"
       description: "Reagiere nur, wenn die aktuelle Ziffer mit der Ziffer von vor zwei Schritten übereinstimmt. Die Aufgabe umfasst 50 Reize, darunter 12 Zielreize."
+      completion:
+        registered: "Der Test ist abgeschlossen. Du kannst dieses Ergebnis im Bereich „Meine Trends“ mit früheren Durchläufen vergleichen."
+        anonymous: "Der Test ist abgeschlossen. Dein Ergebnis steht unten. Registriere dich, um deine Ergebnisse im Zeitverlauf zu vergleichen."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Drücke nur dann auf „Treffer“, wenn die aktuelle Ziffer mit der Ziffer vor zwei Reizen übereinstimmt. Die ersten beiden Reize können keine Ziele sein."

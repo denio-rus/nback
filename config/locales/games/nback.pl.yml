@@ -3,6 +3,9 @@ pl:
     nback:
       title: "N-Back"
       description: "Odpowiadaj tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa kroki wcześniej. Test obejmuje 50 bodźców, w tym 12 celów."
+      completion:
+        registered: "Test zakończony. Możesz porównać ten wynik z poprzednimi próbami w sekcji „Moje postępy”."
+        anonymous: "Test zakończony. Twój wynik znajduje się poniżej. Zarejestruj się, aby porównywać wyniki w czasie."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Naciśnij przycisk „Pasuje” tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa bodźce wcześniej. Dwa pierwsze bodźce nie mogą być celami."

@@ -3,6 +3,9 @@ de:
     stroop_test:
       title: "Stroop-Test"
       description: "Drücke die Schaltfläche mit der passenden Schriftfarbe, unabhängig vom Wort."
+      completion:
+        registered: "Der Test ist abgeschlossen. Du kannst dieses Ergebnis im Bereich „Meine Trends“ mit früheren Durchläufen vergleichen."
+        anonymous: "Der Test ist abgeschlossen. Dein Ergebnis steht unten. Registriere dich, um deine Ergebnisse im Zeitverlauf zu vergleichen."
       ui:
         title: "Stroop-Test"
         press_start: "Drücke auf „Start“"

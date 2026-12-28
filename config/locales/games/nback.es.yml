@@ -3,6 +3,9 @@ es:
     nback:
       title: "N-Back"
       description: "Responde solo cuando el dígito actual coincide con el que apareció dos pasos antes. La tarea incluye 50 estímulos, 12 de ellos objetivos."
+      completion:
+        registered: "Prueba completada. Puedes comparar este resultado con intentos anteriores en «Mi evolución»."
+        anonymous: "Prueba completada. Tu resultado está a continuación. Regístrate para comparar tus resultados a lo largo del tiempo."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Pulsa Coincide solo cuando el dígito actual sea igual al que apareció dos estímulos antes. Los dos primeros estímulos no pueden ser objetivos."
