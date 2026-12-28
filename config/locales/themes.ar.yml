@@ -1,5 +1,6 @@
 ar:
   themes:
+    click_ripples: "تموجات النقر"
     label: "سمة الألوان"
     light: "فاتحة"
     dark: "داكنة"
