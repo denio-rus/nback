@@ -1,0 +1,43 @@
+ar:
+  insights:
+    no_metric: "لا توجد نتيجة"
+    primary_with_secondary: "%{primary} (%{label}: %{secondary})"
+    primary_with_two_secondaries: "%{primary} (%{first_label}: %{first}؛ %{second_label}: %{second})"
+    units:
+      ms: "مللي ثانية"
+      "%": "%"
+    axis_units:
+      ms: "مللي ثانية"
+      "%": "%"
+      count: "العدد"
+    same_device_note: "قارن نتائج الاختبارات على الجهاز نفسه"
+    summary:
+      count:
+        zero: "%{count} محاولة لعب"
+        one: "%{count} محاولة لعب"
+        two: "%{count} محاولتا لعب"
+        few: "%{count} محاولات لعب"
+        many: "%{count} محاولة لعب"
+        other: "%{count} محاولة لعب"
+      full: "%{count_text}، الوسيط %{median}، النطاق من %{min} إلى %{max}"
+    index:
+      title: "اتجاهاتي"
+      intro: "هذه الرسوم البيانية خاصة بك وحدك. اختر اختباراً لمشاهدة تغير نتائجك بمرور الوقت."
+      no_plays: "لم تُجرَ أي اختبارات بعد"
+      open: "فتح"
+    show:
+      title: "اتجاهاتي: %{game}"
+      no_points: "لا توجد نتائج بعد. أجرِ هذا الاختبار وسيظهر الرسم البياني هنا."
+      all: "جميع المحاولات"
+      all_hint: "تمثل كل نقطة محاولة واحدة. افتح النقطة للاطلاع على تفاصيلها. المحور الرأسي: النتيجة، %{unit}."
+      date_axis: "التاريخ"
+      sleep: "ساعات النوم والنتيجة"
+      sleep_axis: "ساعات النوم"
+      flags: "حسب الملاحظة قبل الاختبار"
+      flags_hint: "تُؤخذ في الاعتبار المحاولات التي تتضمن ملاحظة فقط. الدائرة: مع العلامة. المعين: من دونها."
+      flag_with: "مع «%{flag}»: %{summary}"
+      flag_without: "من دون «%{flag}»: %{summary}"
+      phases: "حسب وقت اليوم"
+      phase_line: "%{phase}: %{summary}"
+      back: "جميع الاختبارات"
+      point_title: "%{date}: %{value}"
