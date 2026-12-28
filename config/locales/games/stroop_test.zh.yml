@@ -39,3 +39,20 @@ zh:
         stroop_facilitation_ms: "促进效应（中性 − 一致）"
         stroop_effect_ms: "Stroop 效应（不一致 − 一致）"
         contrast_threshold: "仅当每种条件下至少有 10 次正确反应时，才显示差异值。"
+
+        condition_descriptions:
+          congruent: "单词含义与字体颜色一致。"
+          incongruent: "单词含义与字体颜色不一致。"
+          neutral: "刺激是一串 X 字符，而不是颜色词。"
+        metric_help:
+          median_rt: "正确反应时间排序后的中间值，不包括错误回答和遗漏。"
+          accuracy: "正确回答占所有呈现刺激的比例。"
+          correct_responses: "此条件下正确回答数占总试次数。"
+          incorrect_responses: "选择的颜色与字体颜色不一致。"
+          errors_count: "错误回答与遗漏的总数。"
+          omissions: "刺激消失前没有选择任何颜色。"
+        contrast_help:
+          stroop_interference_ms: "与中性符号相比，单词含义和字体颜色不一致时，反应慢了多少。"
+          stroop_facilitation_ms: "与中性符号相比，单词含义和字体颜色一致时，反应快了多少。"
+          stroop_effect_ms: "单词含义与字体颜色不一致和一致时的反应时间差。"
+        insufficient_data: "正确回答数量不足，无法计算此差值。"
