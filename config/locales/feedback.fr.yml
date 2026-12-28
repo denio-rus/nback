@@ -1,0 +1,8 @@
+fr:
+    feedback:
+      thanks: "Merci, votre message a bien été reçu."
+      rate_limited: "Vous avez envoyé trop de messages. Veuillez réessayer plus tard."
+      kinds:
+        bug: "Quelque chose ne fonctionne pas"
+        idea: "Une idée"
+        other: "Autre chose"
