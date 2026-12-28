@@ -1,22 +1,22 @@
 fr:
-    layout:
-      nav:
-        games: "Tests"
-        profile: "Profil"
-        sign_out: "Se déconnecter"
-        sign_in: "Se connecter"
-        sign_up: "S’inscrire"
-        admin_users: "Utilisateurs"
-        admin_feedback: "Retours"
-        admin_articles: "Gestion des articles"
-        admin: "Administration"
-        about: "À propos"
-        news: "Actualités"
-        articles: "Articles"
-        insights: "Mes tendances"
-      mobile_menu:
-        open: "Ouvrir le menu de navigation"
-        close: "Fermer le menu de navigation"
-        preferences: "Préférences"
-        account: "Compte"
-        change_language: "Changer de langue"
+  layout:
+    nav:
+      games: "Tests"
+      profile: "Profil"
+      sign_out: "Se déconnecter"
+      sign_in: "Se connecter"
+      sign_up: "S’inscrire"
+      admin_users: "Utilisateurs"
+      admin_feedback: "Retours"
+      admin_articles: "Gestion des articles"
+      admin: "Administration"
+      about: "À propos"
+      news: "Actualités"
+      articles: "Articles"
+      insights: "Mes tendances"
+    mobile_menu:
+      open: "Ouvrir le menu de navigation"
+      close: "Fermer le menu de navigation"
+      preferences: "Préférences"
+      account: "Compte"
+      change_language: "Changer de langue"
