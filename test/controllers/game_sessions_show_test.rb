@@ -92,10 +92,16 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-condition-results]"
+    assert_select "[data-condition-card]", 3
+    assert_select "[data-condition-metric]", 18
+    assert_select "[data-condition-contrast]", 3
     assert_select "[data-condition-contrasts]"
+    assert_select "[data-condition-results] table", 0
     assert_includes response.body, "Results by condition"
     assert_includes response.body, "Congruent"
     assert_includes response.body, "Interference"
+    assert_includes response.body, "The middle value of correct response times"
+    assert_includes response.body, "Incorrect responses plus omissions"
   end
 
   test "other user gets 404" do
