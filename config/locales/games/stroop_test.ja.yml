@@ -39,3 +39,20 @@ ja:
         stroop_facilitation_ms: "促進（中立 − 一致）"
         stroop_effect_ms: "ストループ効果（不一致 − 一致）"
         contrast_threshold: "各条件で正解が10回以上ある場合にのみ差を表示します。"
+
+        condition_descriptions:
+          congruent: "単語の意味とインクの色が一致しています。"
+          incongruent: "単語の意味とインクの色が異なります。"
+          neutral: "色の単語ではなく、Xの並びが表示されます。"
+        metric_help:
+          median_rt: "正解した反応時間を順に並べたときの中央の値です。不正解と無回答は含みません。"
+          accuracy: "表示されたすべての刺激に対する正解の割合です。"
+          correct_responses: "この条件での全試行数に対する正解数です。"
+          incorrect_responses: "インクの色と異なる色を選択した回答です。"
+          errors_count: "不正解と無回答の合計です。"
+          omissions: "刺激が消えるまでに色を選択しなかった回数です。"
+        contrast_help:
+          stroop_interference_ms: "単語の意味とインクの色が異なる場合、無意味な記号の場合と比べて反応がどれだけ遅くなったかを示します。"
+          stroop_facilitation_ms: "単語の意味とインクの色が一致する場合、無意味な記号の場合と比べて反応がどれだけ速くなったかを示します。"
+          stroop_effect_ms: "単語の意味と色が一致しない場合と一致する場合の反応時間の差です。"
+        insufficient_data: "この差を計算するには正解数が不足しています。"

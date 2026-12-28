@@ -39,3 +39,20 @@ de:
         stroop_facilitation_ms: "Erleichterung (neutral − kongruent)"
         stroop_effect_ms: "Stroop-Effekt (inkongruent − kongruent)"
         contrast_threshold: "Kontraste werden nur angezeigt, wenn jede Bedingung mindestens 10 richtige Antworten hat."
+
+        condition_descriptions:
+          congruent: "Wort und Schriftfarbe stimmen überein."
+          incongruent: "Wortbedeutung und Schriftfarbe unterscheiden sich."
+          neutral: "Der Reiz besteht aus X-Zeichen und keinem Farbwort."
+        metric_help:
+          median_rt: "Der mittlere Wert der korrekten Reaktionszeiten. Falsche Antworten und Auslassungen werden nicht berücksichtigt."
+          accuracy: "Anteil richtiger Antworten an allen gezeigten Reizen."
+          correct_responses: "Richtige Antworten im Verhältnis zu allen Durchgängen dieser Bedingung."
+          incorrect_responses: "Es wurde eine Farbe gewählt, die nicht zur Schriftfarbe passte."
+          errors_count: "Falsche Antworten plus Auslassungen."
+          omissions: "Es wurde keine Farbe gewählt, bevor der Reiz verschwand."
+        contrast_help:
+          stroop_interference_ms: "Wie viel langsamer die Antworten bei nicht übereinstimmender Wortbedeutung und Schriftfarbe im Vergleich zu neutralen Symbolen waren."
+          stroop_facilitation_ms: "Wie viel schneller die Antworten bei übereinstimmender Wortbedeutung und Schriftfarbe im Vergleich zu neutralen Symbolen waren."
+          stroop_effect_ms: "Der Unterschied zwischen Antworten auf nicht übereinstimmende und übereinstimmende Wort-Farb-Paare."
+        insufficient_data: "Nicht genügend richtige Antworten, um diesen Unterschied zu berechnen."

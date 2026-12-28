@@ -39,3 +39,20 @@ id:
         stroop_facilitation_ms: "Fasilitasi (netral − kongruen)"
         stroop_effect_ms: "Efek Stroop (tidak kongruen − kongruen)"
         contrast_threshold: "Perbedaan hanya ditampilkan jika setiap kondisi memiliki setidaknya 10 respons benar."
+
+        condition_descriptions:
+          congruent: "Kata dan warna tintanya sama."
+          incongruent: "Arti kata dan warna tintanya berbeda."
+          neutral: "Stimulus berupa deretan huruf X, bukan kata warna."
+        metric_help:
+          median_rt: "Nilai tengah waktu respons yang benar. Jawaban salah dan tanpa respons tidak dihitung."
+          accuracy: "Proporsi jawaban benar dari semua stimulus yang ditampilkan."
+          correct_responses: "Jumlah jawaban benar dari seluruh percobaan dalam kondisi ini."
+          incorrect_responses: "Warna yang dipilih tidak sesuai dengan warna tinta."
+          errors_count: "Jumlah jawaban salah dan tanpa respons."
+          omissions: "Tidak ada warna yang dipilih sebelum stimulus menghilang."
+        contrast_help:
+          stroop_interference_ms: "Seberapa lambat respons pada kata yang arti dan warna tintanya berbeda dibandingkan simbol netral."
+          stroop_facilitation_ms: "Seberapa cepat respons ketika kata dan warna tintanya sama dibandingkan simbol netral."
+          stroop_effect_ms: "Perbedaan respons antara pasangan kata-warna yang tidak cocok dan yang cocok."
+        insufficient_data: "Jawaban benar tidak cukup untuk menghitung perbedaan ini."

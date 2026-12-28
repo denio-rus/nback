@@ -39,3 +39,20 @@ pl:
         stroop_facilitation_ms: "Ułatwienie (neutralny − zgodny)"
         stroop_effect_ms: "Efekt Stroopa (niezgodny − zgodny)"
         contrast_threshold: "Różnice są pokazywane tylko wtedy, gdy w każdym warunku jest co najmniej 10 poprawnych odpowiedzi."
+
+        condition_descriptions:
+          congruent: "Słowo i kolor tuszu są zgodne."
+          incongruent: "Znaczenie słowa i kolor tuszu są różne."
+          neutral: "Bodziec to ciąg znaków X, a nie nazwa koloru."
+        metric_help:
+          median_rt: "Środkowa wartość czasów poprawnych odpowiedzi. Błędne odpowiedzi i pominięcia nie są uwzględniane."
+          accuracy: "Udział poprawnych odpowiedzi we wszystkich przedstawionych bodźcach."
+          correct_responses: "Poprawne odpowiedzi w stosunku do wszystkich prób w tym warunku."
+          incorrect_responses: "Wybrano kolor inny niż kolor tuszu."
+          errors_count: "Błędne odpowiedzi i pominięcia łącznie."
+          omissions: "Nie wybrano koloru przed zniknięciem bodźca."
+        contrast_help:
+          stroop_interference_ms: "O ile wolniejsze były odpowiedzi na słowa, których znaczenie i kolor tuszu się różniły, niż na neutralne symbole."
+          stroop_facilitation_ms: "O ile szybsze były odpowiedzi, gdy słowo i kolor tuszu były zgodne, niż na neutralne symbole."
+          stroop_effect_ms: "Różnica między odpowiedziami na niezgodne i zgodne pary słowo–kolor."
+        insufficient_data: "Za mało poprawnych odpowiedzi, aby obliczyć tę różnicę."
