@@ -1,0 +1,23 @@
+ar:
+  games:
+    reaction_time:
+      title: "زمن الاستجابة البسيط"
+      description: "اضغط على مفتاح المسافة أو انقر على الدائرة فور تحولها إلى اللون الأخضر."
+      ui:
+        title: "زمن الاستجابة البسيط"
+        press_start: "انقر للبدء"
+        response: "انقر عندما تتحول الدائرة إلى اللون الأخضر"
+        start: "ابدأ"
+        get_ready: "استعد..."
+        measured_ready: "استعد"
+        practice_trial: "تدريب %{current} / %{total}"
+        practice_valid: "جاهز"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} مللي ثانية"
+        trial_missed: "عدم استجابة"
+        trial_false_start: "استجابة مبكرة"
+        saving: "جارٍ الحفظ..."
+        save_failed: "تعذّر تأكيد حفظ النتيجة. يُرجى مراجعة السجل قبل بدء اختبار آخر."
+        secondary_label: "أخطاء"
+        misses_label: "حالات عدم الاستجابة"
+        false_starts_label: "استجابات مبكرة"

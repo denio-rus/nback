@@ -1,0 +1,23 @@
+fr:
+  games:
+    reaction_time:
+      title: "Temps de réaction simple"
+      description: "Appuyez sur la barre d’espace ou cliquez sur le cercle dès qu’il devient vert."
+      ui:
+        title: "Temps de réaction simple"
+        press_start: "Cliquez pour commencer"
+        response: "Cliquez lorsque le cercle devient vert"
+        start: "Démarrer"
+        get_ready: "Préparez-vous..."
+        measured_ready: "Préparez-vous"
+        practice_trial: "Entraînement %{current} / %{total}"
+        practice_valid: "Prêt"
+        trial: "%{current} / %{total}"
+        trial_result: "%{time} ms"
+        trial_missed: "Omission"
+        trial_false_start: "Fausse alerte"
+        saving: "Enregistrement..."
+        save_failed: "Impossible de confirmer l’enregistrement du résultat. Veuillez consulter votre historique avant de commencer un autre test."
+        secondary_label: "erreurs"
+        misses_label: "omissions"
+        false_starts_label: "fausses alertes"

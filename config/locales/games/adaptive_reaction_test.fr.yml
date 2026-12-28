@@ -1,0 +1,27 @@
+fr:
+  games:
+    adaptive_reaction_test:
+      title: "Test de réaction adaptatif"
+      description: "Répondez aussi vite que possible tandis que la règle des boutons change d’une partie à l’autre."
+      ui:
+        title: "Test de réaction adaptatif"
+        press_start: "Appuyez sur « Démarrer »"
+        start: "Démarrer"
+        get_ready: "Préparez-vous..."
+        saving: "Enregistrement des résultats..."
+        save_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
+        part_intro: "Partie %{part} sur %{total}. Lisez la règle, puis appuyez sur « Commencer »."
+        part: "Partie %{part} sur %{total}"
+        rule: "Règle : rouge = %{red}, vert = %{green}"
+        begin_part: "Commencer"
+        buttons:
+          a: "A"
+          b: "B"
+        secondary_label: "erreurs"
+        results_title: "Résultats par phase"
+        phase_header: "Phase"
+        phase: "Phase %{phase}"
+        median_rt: "Temps de réaction médian correct"
+        correct_responses: "Réponses correctes"
+        errors: "Erreurs"
+        interpretation: "La phase 2 inverse l’association des couleurs et des boutons ; les phases 1 et 3 utilisent la même association. Les différences peuvent refléter l’inversion de la règle, l’entraînement, l’ordre ou la fatigue ; elles ne constituent pas une mesure isolée de la flexibilité cognitive ou du changement de règle."

@@ -22,7 +22,7 @@ Then inspect the closest existing implementation. Choose examples by mechanics, 
 - app/javascript/controllers/games/base.js — shared browser helpers.
 - app/javascript/controllers/games/<example>_controller.js — Stimulus lifecycle and interaction conventions.
 - app/views/games/_<example>.html.erb — game markup and Stimulus values.
-- config/locales/games/<example>.en.yml and .ru.yml — translations.
+- config/locales/games/<example>.<locale>.yml — translations for every supported locale.
 - test/models/games/<example>_strategy_test.rb, test/system/<example>_game_test.rb, and relevant JavaScript tests.
 
 Start with AGENTS.md and follow the relevant links in the development workflow. Read the applicable architecture decisions, especially:
@@ -106,7 +106,8 @@ The controller is auto-loaded through Stimulus. Do not add a manual registration
 ## 6. Localization and game discovery
 
 - The generator creates the English source file at config/locales/games/<system_name>.en.yml.
-- Add the corresponding Russian translation at config/locales/games/<system_name>.ru.yml. Keep translation keys structurally aligned across locales.
+- Add a translation file at config/locales/games/<system_name>.<locale>.yml for **every locale supported by the application**. The current supported locales are defined in config/locales/languages.yml (currently: en, es, pt, ru, fr, ar, ja, zh, ko, de, it, pl, id). Do not assume that English and Russian are the only required locales.
+- Keep translation keys structurally aligned across every locale. English is the source; translate all user-visible strings, including nested UI labels, descriptions, instructions, result labels, and error messages. Preserve interpolation placeholders and machine-readable keys/values.
 - Include title, description, and a non-empty ui hash. Add ui.secondary_label when the strategy declares a secondary metric. Translate all text shown by the browser; keep machine-readable keys/values (such as color identifiers) locale-independent.
 - The game catalogue and detail page use the localized title/description. Inspect app/views/games/index.html.erb before assuming each game has its own cover: the current catalogue uses a shared image.
 - Run Games::Registry.sync! or bin/rails db:seed in the development environment when a database record is needed. Do not modify existing games' active state or data as a side effect.
@@ -147,7 +148,7 @@ Add tests that reflect the game's rules, not just that the page renders.
    - test/models/games/strategy_contract_test.rb automatically exercises every registered strategy. Ensure the sample game-specific payload produces a valid result for its setup and a numeric primary metric (and secondary metric when declared).
 3. System test in test/system/<system_name>_game_test.rb:
    - game can be opened and started;
-   - English and Russian UI;
+   - English and Russian UI (the existing system-test coverage);
    - representative real interaction;
    - complete play-through, including omissions where relevant;
    - result is submitted and persisted with expected trial structure and metrics.
@@ -164,7 +165,7 @@ Before declaring the game complete, verify:
 - [ ] Browser submission uses the common session envelope; server validation and result calculation remain authoritative.
 - [ ] Client/server responsibilities are respected; server scoring is authoritative.
 - [ ] Partial, Stimulus controller, route value, and cleanup work together.
-- [ ] English and Russian translations are present and aligned.
+- [ ] Translation files exist for every locale listed in config/locales/languages.yml and their keys are structurally aligned.
 - [ ] Registry discovers the strategy and database sync creates the game record.
 - [ ] Strategy, system, and applicable JavaScript tests cover the gameplay.
 - [ ] Relevant tests and lint checks have completed successfully.

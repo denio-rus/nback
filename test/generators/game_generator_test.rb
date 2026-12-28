@@ -15,14 +15,27 @@ class GameGeneratorTest < Rails::Generators::TestCase
   # Thor prints errors and swallows them unless debug is on; raise them in tests.
   def run_strict(args) = run_generator(args, debug: true)
 
-  test "creates the English locale file with title, description and ui" do
+  test "creates locale files for every supported language with aligned keys" do
     run_generator %w[demo_game --category=perception]
 
-    assert_file "config/locales/games/demo_game.en.yml" do |content|
-      data = YAML.safe_load(content)
-      assert_equal "Demo game", data.dig("en", "games", "demo_game", "title")
-      assert data.dig("en", "games", "demo_game", "description").present?
-      assert data.dig("en", "games", "demo_game", "ui").is_a?(Hash)
+    locales = YAML.safe_load_file(Rails.root.join("config/locales/languages.yml"))
+      .fetch("en").fetch("languages").keys
+
+    generated_data = locales.to_h do |locale|
+      path = "config/locales/games/demo_game.#{locale}.yml"
+      assert_file path
+      [ locale, YAML.safe_load_file(File.join(destination_root, path)) ]
+    end
+
+    english = generated_data.fetch("en").dig("en", "games", "demo_game")
+    assert_equal "Demo game", english.fetch("title")
+    assert english.fetch("description").present?
+    assert english.fetch("ui").is_a?(Hash)
+
+    locales.each do |locale|
+      translation = generated_data.fetch(locale).dig(locale, "games", "demo_game")
+      assert_equal english.keys.sort, translation.keys.sort, "Keys differ for #{locale}"
+      assert_equal english.dig("ui").keys.sort, translation.dig("ui").keys.sort, "UI keys differ for #{locale}"
     end
   end
 
