@@ -16,8 +16,13 @@ class AdaptiveReactionTestGameTest < ApplicationSystemTestCase
 
   test "english texts and the rule of part 1 are shown" do
     start_game(:en)
+    assert_selector "button.game-action-button", text: "Start"
     click_on "Start"
 
+    assert_selector "button.game-action-button", text: "Begin"
+    click_on "Begin"
+    assert_selector "button.game-action-button[data-button=a]"
+    assert_selector "button.game-action-button[data-button=b]"
     assert_text "Part 1 of 3"
     assert_text "Rule: red is A, green is B"
     assert_button "Begin"
