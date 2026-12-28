@@ -1,6 +1,7 @@
 id:
   game_sessions:
     show:
+      details: "Detail sesi"
       check_in: "Catatan sebelum tes"
       check_in_sleep: "Tidur: %{hours} jam"
       check_in_day_phase: "Waktu: %{phase}"
