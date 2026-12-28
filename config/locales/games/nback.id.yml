@@ -3,9 +3,6 @@ id:
     nback:
       title: "N-Back"
       description: "Respons hanya ketika angka saat ini sama dengan angka yang ditampilkan dua langkah sebelumnya. Tes terdiri dari 50 stimulus, termasuk 12 target."
-      completion:
-        registered: "Tes selesai. Anda dapat membandingkan hasil ini dengan percobaan sebelumnya di bagian Tren saya."
-        anonymous: "Tes selesai. Hasil Anda ada di bawah. Daftar untuk membandingkan hasil dari waktu ke waktu."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Tekan Cocok hanya jika angka saat ini sama dengan angka yang ditampilkan dua stimulus sebelumnya. Dua stimulus pertama tidak mungkin menjadi target."
