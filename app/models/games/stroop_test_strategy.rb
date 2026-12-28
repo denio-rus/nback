@@ -196,6 +196,9 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     return false unless sequence.is_a?(Array) && sequence.size == TRIAL_COUNTS.values.sum
     return false unless sequence.all? { |trial| valid_stimulus?(trial) }
     return false unless sequence.map { |trial| trial["condition"] }.tally == TRIAL_COUNTS
+    return false unless sequence.each_cons(4).all? do |four|
+      four.map { |trial| trial["condition"] }.uniq.size > 1
+    end
     return false unless sequence.each_cons(2).all? do |first, second|
       first.values_at("word", "ink_color") != second.values_at("word", "ink_color")
     end
