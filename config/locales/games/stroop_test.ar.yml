@@ -1,0 +1,41 @@
+ar:
+  games:
+    stroop_test:
+      title: "اختبار ستروب"
+      description: "اضغط على الزر الذي يطابق لون الحبر، بغض النظر عن معنى الكلمة."
+      ui:
+        title: "اختبار ستروب"
+        press_start: "اضغط على «ابدأ»"
+        start: "ابدأ"
+        started: "بدأ الاختبار..."
+        correct: "صحيح"
+        errors: "أخطاء"
+        saving: "جارٍ حفظ النتائج..."
+        save_failed: "تعذّر تأكيد النتيجة. يُرجى إعادة تحميل الصفحة قبل المحاولة مرة أخرى."
+        colors:
+          red: "أحمر"
+          green: "أخضر"
+          blue: "أزرق"
+          yellow: "أصفر"
+        stimulus_words:
+          red: "أحمر"
+          green: "أخضر"
+          blue: "أزرق"
+          yellow: "أصفر"
+        secondary_label: "أخطاء"
+        condition_results: "النتائج حسب الحالة"
+        conditions:
+          congruent: "متطابقة"
+          incongruent: "غير متطابقة"
+          neutral: "محايدة"
+        median_rt: "وسيط زمن الاستجابة الصحيحة"
+        accuracy: "الدقة"
+        correct_responses: "إجابات صحيحة"
+        incorrect_responses: "إجابات غير صحيحة"
+        errors_count: "إجمالي الأخطاء"
+        omissions: "حالات عدم الاستجابة"
+        contrasts: "فروق زمن الاستجابة"
+        stroop_interference_ms: "التداخل (غير متطابقة − محايدة)"
+        stroop_facilitation_ms: "التسهيل (محايدة − متطابقة)"
+        stroop_effect_ms: "تأثير ستروب (غير متطابقة − متطابقة)"
+        contrast_threshold: "لا تظهر الفروق إلا عند وجود 10 إجابات صحيحة على الأقل في كل حالة."
