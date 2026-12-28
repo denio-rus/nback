@@ -1,0 +1,12 @@
+fr:
+  sessions:
+    new:
+      title: "Se connecter"
+      nickname_placeholder: "Saisissez votre pseudonyme"
+      password_placeholder: "Saisissez votre mot de passe"
+      submit: "Se connecter"
+      forgot_password: "Mot de passe oublié ?"
+    create:
+      invalid: "Vérifiez votre pseudonyme ou votre mot de passe."
+      unconfirmed: "Veuillez d’abord confirmer votre adresse e-mail en suivant le lien envoyé dans le message."
+    rate_limited: "Veuillez réessayer plus tard."
