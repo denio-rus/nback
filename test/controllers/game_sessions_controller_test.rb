@@ -28,6 +28,36 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     post submit_result_game_game_session_path(game, session), params: { result: result }, as: :json
   end
 
+  test "opening a completed session redirects its owner to the result" do
+    sign_in_as(@user)
+    session = start_session
+    submit(session, valid_result(session))
+    assert_response :success
+
+    get play_game_game_session_path(@game, session)
+
+    assert_redirected_to game_session_path(session)
+  end
+
+  test "opening a completed anonymous session redirects to the game page" do
+    session = start_session
+    submit(session, valid_result(session))
+    assert_response :success
+
+    get play_game_game_session_path(@game, session)
+
+    assert_redirected_to game_path(@game)
+  end
+
+  test "an unfinished session remains playable" do
+    sign_in_as(@user)
+    session = start_session
+
+    get play_game_game_session_path(@game, session)
+
+    assert_response :success
+  end
+
   test "submit_result stores only whitelisted keys" do
     session = start_session
 
