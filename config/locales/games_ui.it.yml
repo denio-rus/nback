@@ -5,3 +5,6 @@ it:
       details: "Dettagli"
     show:
       play: "Esegui"
+    completion:
+      registered: "Test completato. Puoi confrontare questo risultato con i tentativi precedenti nella sezione «I miei progressi»."
+      anonymous: "Test completato. Il risultato è qui sotto. Registrati per confrontare i risultati nel tempo."
