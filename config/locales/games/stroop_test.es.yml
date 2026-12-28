@@ -3,9 +3,6 @@ es:
     stroop_test:
       title: "Prueba de Stroop"
       description: "Pulsa el botón que corresponde al color de la tinta, sin tener en cuenta la palabra."
-      completion:
-        registered: "Prueba completada. Puedes comparar este resultado con intentos anteriores en «Mi evolución»."
-        anonymous: "Prueba completada. Tu resultado está a continuación. Regístrate para comparar tus resultados a lo largo del tiempo."
       ui:
         title: "Prueba de Stroop"
         press_start: "Pulsa «Empezar»"
