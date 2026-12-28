@@ -1,5 +1,6 @@
 fr:
   themes:
+    click_ripples: "Ondulation au clic"
     label: "Thème de couleur"
     light: "Clair"
     dark: "Sombre"
