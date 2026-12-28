@@ -17,7 +17,6 @@ en:
         trial_missed: "Miss"
         trial_false_start: "False start"
         saving: "Saving..."
-        finished: "Test finished!"
         save_failed: "Could not confirm that the result was saved. Please check your history before starting another test."
         secondary_label: "errors"
         misses_label: "misses"
