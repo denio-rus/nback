@@ -14,7 +14,6 @@ it:
         misses: "Risposte mancate"
         false_alarms: "Falsi allarmi"
         saving: "Salvataggio dei risultati..."
-        finished: "Test terminato! Qui sotto sono mostrati i risultati calcolati dal server."
         submission_failed: "Non è stato possibile confermare il risultato. Ricarica la pagina prima di riprovare."
         results: "Prestazione"
         hit_rate: "Percentuale di risposte corrette"
