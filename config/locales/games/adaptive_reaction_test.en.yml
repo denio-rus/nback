@@ -9,7 +9,6 @@ en:
         start: "Start"
         get_ready: "Get ready..."
         saving: "Saving results..."
-        finished: "Test finished!"
         save_failed: "The result could not be confirmed. Please reload the page before trying again."
         part_intro: "Part %{part} of %{total}. Read the rule, then press Begin."
         part: "Part %{part} of %{total}"
