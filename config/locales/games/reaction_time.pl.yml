@@ -17,7 +17,6 @@ pl:
         trial_missed: "Pominięto"
         trial_false_start: "Przedwczesna reakcja"
         saving: "Zapisywanie..."
-        finished: "Test zakończony!"
         save_failed: "Nie udało się potwierdzić zapisania wyniku. Sprawdź historię przed rozpoczęciem kolejnego testu."
         secondary_label: "błędy"
         misses_label: "pominięcia"
