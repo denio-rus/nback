@@ -14,7 +14,6 @@ ko:
         misses: "누락"
         false_alarms: "오경보"
         saving: "결과 저장 중..."
-        finished: "테스트가 끝났습니다! 아래에 서버에서 계산한 결과가 표시됩니다."
         submission_failed: "결과를 확인할 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요."
         results: "수행 결과"
         hit_rate: "적중률"
