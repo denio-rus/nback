@@ -3,7 +3,7 @@ import { t, createTimers, submitResult, resultHtml } from "controllers/games/bas
 
 export default class extends Controller {
   static targets = ["circle", "status", "results", "serverResult", "startBtn"]
-  static values = { submitUrl: String, messages: Object, setup: Object }
+  static values = { submitUrl: String, messages: Object, completionMessage: String, setup: Object }
 
   connect() {
     this.timers = createTimers()
@@ -133,7 +133,7 @@ export default class extends Controller {
     }
     this.state = "completed"
     this.serverResultTarget.innerHTML = html
-    this.statusTarget.textContent = this.message("finished")
+    this.statusTarget.textContent = this.completionMessageValue
   }
 
   connectKeyboard() { document.addEventListener("keydown", this.boundKeyHandler) }
