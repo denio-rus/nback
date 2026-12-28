@@ -47,6 +47,8 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     start_game(:en)
     assert_selector "h1", text: "Simple reaction time"
     assert_button "Start"
+    assert_selector "button.game-action-button", text: "Start"
+    assert_selector "button.game-action-button[data-games--reaction-time-target=circle]"
   end
 
   test "russian texts are shown" do

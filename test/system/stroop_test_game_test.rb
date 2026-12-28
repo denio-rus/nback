@@ -41,6 +41,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
     assert_selector "h1", text: "Stroop test"
     assert_text "Press \"Start\""
     assert_button "Start"
+    assert_selector "button.game-action-button", text: "Start"
     assert_includes stimulus_words, "red"
     assert_includes stimulus_words, "green"
   end
@@ -53,7 +54,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
     assert_button "Красный"
     assert_button "Зелёный"
     assert_selector "button[data-color=red]", text: "Красный"
-    assert_selector "button[data-color=yellow]", text: "Жёлтый"
+    assert_selector "button[data-color=yellow].game-action-button", text: "Жёлтый"
     assert_includes stimulus_words, "красный"
     assert_includes stimulus_words, "зелёный"
   end

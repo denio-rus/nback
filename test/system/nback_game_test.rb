@@ -35,6 +35,7 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_selector "h1", text: "N-Back (N=2)"
     assert_text "first two stimuli cannot be targets"
     assert_button "Start"
+    assert_selector "button.game-action-button", text: "Start"
     assert_no_button "Match"
   end
 
