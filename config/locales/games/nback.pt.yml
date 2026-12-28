@@ -3,9 +3,6 @@ pt:
     nback:
       title: "N-Back"
       description: "Responda apenas quando o número atual for igual ao mostrado duas posições antes. A tarefa tem 50 estímulos, incluindo 12 alvos."
-      completion:
-        registered: "Teste concluído. Pode comparar este resultado com tentativas anteriores em «A minha evolução»."
-        anonymous: "Teste concluído. O seu resultado está abaixo. Registe-se para comparar os seus resultados ao longo do tempo."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Pressione Combina apenas quando o número atual for igual ao mostrado dois estímulos antes. Os dois primeiros estímulos não podem ser alvos."
