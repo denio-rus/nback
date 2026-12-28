@@ -1,5 +1,6 @@
 de:
   themes:
+    click_ripples: "Klickwellen"
     label: "Farbschema"
     light: "Hell"
     dark: "Dunkel"
