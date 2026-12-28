@@ -132,6 +132,9 @@ fr:
       memory: "Mémoire"
       metacognition: "Métacognition"
       vigilance: "Vigilance"
+    completion:
+      registered: "Test terminé. Vous pouvez comparer ce résultat aux tentatives précédentes dans « Ma progression »."
+      anonymous: "Test terminé. Votre résultat se trouve ci-dessous. Inscrivez-vous pour comparer vos résultats au fil du temps."
     adaptive_reaction_test:
       title: "Test de réaction adaptatif"
       description: "Répondez aussi vite que possible tandis que la règle associée aux boutons change d’une partie à l’autre."
@@ -141,7 +144,6 @@ fr:
         start: "Commencer"
         get_ready: "Préparez-vous…"
         saving: "Enregistrement des résultats…"
-        finished: "Test terminé !"
         save_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
         part_intro: "Partie %{part} sur %{total}. Lisez la règle, puis appuyez sur Commencer."
         part: "Partie %{part} sur %{total}"
@@ -172,7 +174,6 @@ fr:
         misses: "Omissions"
         false_alarms: "Fausses alarmes"
         saving: "Enregistrement des résultats…"
-        finished: "Test terminé ! Le résultat calculé par le serveur est affiché ci-dessous."
         submission_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
         results: "Résultats"
         hit_rate: "Taux de détection"
@@ -196,7 +197,6 @@ fr:
         trial_missed: "Omission"
         trial_false_start: "Faux départ"
         saving: "Enregistrement…"
-        finished: "Test terminé !"
         save_failed: "L’enregistrement du résultat n’a pas pu être confirmé. Veuillez vérifier votre historique avant de commencer un autre test."
         secondary_label: "erreurs"
         misses_label: "omissions"
@@ -212,7 +212,6 @@ fr:
         correct: "Correct"
         errors: "Erreurs"
         saving: "Enregistrement des résultats…"
-        finished: "Test terminé ! Le résultat calculé par le serveur est affiché ci-dessous."
         save_failed: "Le résultat n’a pas pu être confirmé. Veuillez recharger la page avant de réessayer."
         colors:
           red: "Rouge"
