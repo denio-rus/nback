@@ -5,3 +5,6 @@ zh:
       details: "详情"
     show:
       play: "开始测试"
+    completion:
+      registered: "测试已完成。您可以在“我的趋势”中与之前的测试结果进行比较。"
+      anonymous: "测试已完成。结果显示在下方。注册后即可比较不同时间的测试结果。"
