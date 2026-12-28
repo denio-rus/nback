@@ -32,6 +32,8 @@ class ThemeSwitcherTest < ActionDispatch::IntegrationTest
     get "/ru/games"
 
     assert_select "[data-controller=theme] button[type=button]", count: 2
+    assert_select "#click_ripples_desktop[data-click-ripple-target=toggle][type=checkbox]", count: 1
+    assert_select "#click_ripples_mobile[data-click-ripple-target=toggle][type=checkbox]", count: 1
     assert_select "[data-controller=click-ripple] input[type=checkbox][data-click-ripple-target=toggle]", count: 2
     assert_select "[data-controller=theme] button[data-theme-light-label='Включить светлую тему']", count: 2
     assert_select "[data-controller=theme] button[data-theme-dark-label='Включить тёмную тему']", count: 2
