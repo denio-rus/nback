@@ -60,6 +60,13 @@ class GameSessionsController < ApplicationController
   end
 
   def play
+    return unless @game_session.played_at
+
+    if @game_session.user_id.present?
+      redirect_to game_session_path(@game_session)
+    else
+      redirect_to game_path(@game)
+    end
   end
 
   def submit_result
