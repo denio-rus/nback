@@ -9,7 +9,7 @@
 <div data-controller="games--stroop-test"
      data-games--stroop-test-submit-url-value="<%= submit_result_game_game_session_path(@game, @game_session) %>"
      data-games--stroop-test-messages-value="<%= t("games.stroop_test.ui").to_json %>"
-     data-games--stroop-test-completion-message-value="<%= t(Current.user ? "games.stroop_test.completion.registered" : "games.stroop_test.completion.anonymous") %>"
+     data-games--stroop-test-completion-message-value="<%= t(Current.user ? "games.completion.registered" : "games.completion.anonymous") %>"
      data-games--stroop-test-sequence-value="<%= localized_sequence.to_json %>"
      data-games--stroop-test-stimulus-duration-value="<%= @game_session.setup_game["stimulus_duration"].to_json %>">
 
