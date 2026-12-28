@@ -1,6 +1,7 @@
 zh:
   game_sessions:
     show:
+      details: "测试详情"
       check_in: "测试前的记录"
       check_in_sleep: "睡眠：%{hours} 小时"
       check_in_day_phase: "时段：%{phase}"
