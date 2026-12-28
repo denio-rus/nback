@@ -39,3 +39,20 @@ en:
         stroop_facilitation_ms: "Facilitation (neutral − congruent)"
         stroop_effect_ms: "Stroop effect (incongruent − congruent)"
         contrast_threshold: "Contrasts are shown only when each condition has at least 10 correct responses."
+
+        condition_descriptions:
+          congruent: "The word and its ink color match."
+          incongruent: "The word and its ink color are different."
+          neutral: "The stimulus is a row of X characters, not a color word."
+        metric_help:
+          median_rt: "The middle value of correct response times. Incorrect answers and omissions are excluded."
+          accuracy: "Correct responses as a share of all presented stimuli."
+          correct_responses: "Correct responses out of all trials in this condition."
+          incorrect_responses: "A color was selected, but it did not match the ink."
+          errors_count: "Incorrect responses plus omissions."
+          omissions: "No color button was selected before the stimulus disappeared."
+        contrast_help:
+          stroop_interference_ms: "How much slower responses were for mismatched words than for neutral symbols."
+          stroop_facilitation_ms: "How much faster responses were when the word and ink color matched than for neutral symbols."
+          stroop_effect_ms: "The difference between responses to mismatched and matching word-color pairs."
+        insufficient_data: "Not enough correct responses to calculate this difference."
