@@ -1,5 +1,6 @@
 ru:
   themes:
+    click_ripples: "Эффект волн при нажатии"
     label: "Цветовая тема"
     light: "Светлая"
     dark: "Тёмная"
