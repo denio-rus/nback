@@ -1,5 +1,5 @@
 fr:
-    email_confirmations:
-      show:
-        confirmed: "Votre adresse e-mail est confirmée."
-        invalid: "Ce lien de confirmation est invalide ou a expiré. Veuillez vous réinscrire."
+  email_confirmations:
+    show:
+      confirmed: "Votre adresse e-mail est confirmée."
+      invalid: "Ce lien de confirmation est invalide ou a expiré. Veuillez vous réinscrire."
