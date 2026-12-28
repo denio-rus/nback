@@ -62,7 +62,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     start_test(:en)
     assert_no_button "Start"
     play_through_with_mouse(2)
-    assert_text "Test finished!", wait: 10
+    assert_text "Test complete.", wait: 10
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-metric]"
     assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
     assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path(locale: :en)
@@ -84,10 +84,10 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
       assert_selector "[data-games--reaction-time-target=circle].bg-success", wait: 5
       find("body").send_keys(:space)
     end
-    assert_text "Тест завершён!", wait: 10
+    assert_text "Тест завершён.", wait: 10
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-metric]"
     assert_no_selector "[data-games--reaction-time-target='results']"
-    assert_equal I18n.t("games.reaction_time.ui.finished", locale: :ru), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :ru), status_text
     session = @session.reload
     trials = session.result["trials"]
     assert_not_nil session.played_at
@@ -118,7 +118,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     assert_match(/\A\d+ ms\z/, latest_result)
     assert_equal 0, find("[data-games--reaction-time-target='results']").all(:xpath, "./*").size
 
-    assert_text "Test finished!", wait: 10
+    assert_text "Test complete.", wait: 10
     assert_no_selector "[data-games--reaction-time-target='results']"
   end
 
@@ -130,7 +130,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     assert_selector "[data-games--reaction-time-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 10
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--reaction-time-target='results']"
-    assert_equal I18n.t("games.reaction_time.ui.finished", locale: :en), status_text
+    assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
   end
 
   test "a failed submission shows an unconfirmed message and no result" do
@@ -143,7 +143,7 @@ class ReactionTimeGameTest < ApplicationSystemTestCase
     assert_text I18n.t("games.reaction_time.ui.save_failed", locale: :en), wait: 10
     assert_no_selector "[data-metric]"
     assert_no_selector "[data-games--reaction-time-target='results']"
-    assert_no_text "Test finished!"
+    assert_no_text "Test complete."
     assert_no_selector "[data-result-action]"
   end
 end
