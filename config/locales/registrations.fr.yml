@@ -1,21 +1,21 @@
 fr:
-    registrations:
-      new:
-        title: "S’inscrire"
-      form:
-        nickname: "Pseudonyme"
-        nickname_hint: "Pour préserver votre vie privée, nous vous recommandons d’utiliser un nom fictif."
-        email: "E-mail"
-        email_hint: "Utilisé une seule fois pour confirmer votre adresse, puis uniquement pour réinitialiser votre mot de passe. Nous ne conservons pas votre adresse."
-        email_confirmation: "Confirmer l’e-mail"
-        password: "Mot de passe"
-        password_confirmation: "Confirmer le mot de passe"
-        submit: "S’inscrire"
-        errors_header:
-          one: "%{count} erreur a empêché l’enregistrement :"
-          other: "%{count} erreurs ont empêché l’enregistrement :"
-      check_mail:
-        title: "Vérifiez votre messagerie"
-        body: "Nous avons envoyé un lien à l’adresse indiquée. Suivez-le pour terminer votre inscription."
-        hint: "Le lien est valable 24 heures. Si vous ne le recevez pas, recommencez l’inscription avec la même adresse."
-      rate_limited: "Veuillez réessayer plus tard."
+  registrations:
+    new:
+      title: "S’inscrire"
+    form:
+      nickname: "Pseudonyme"
+      nickname_hint: "Pour préserver votre vie privée, nous vous recommandons d’utiliser un nom fictif."
+      email: "E-mail"
+      email_hint: "Utilisé une seule fois pour confirmer votre adresse, puis uniquement pour réinitialiser votre mot de passe. Nous ne conservons pas votre adresse."
+      email_confirmation: "Confirmer l’e-mail"
+      password: "Mot de passe"
+      password_confirmation: "Confirmer le mot de passe"
+      submit: "S’inscrire"
+      errors_header:
+        one: "%{count} erreur a empêché l’enregistrement :"
+        other: "%{count} erreurs ont empêché l’enregistrement :"
+    check_mail:
+      title: "Vérifiez votre messagerie"
+      body: "Nous avons envoyé un lien à l’adresse indiquée. Suivez-le pour terminer votre inscription."
+      hint: "Le lien est valable 24 heures. Si vous ne le recevez pas, recommencez l’inscription avec la même adresse."
+    rate_limited: "Veuillez réessayer plus tard."
