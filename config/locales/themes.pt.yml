@@ -1,5 +1,6 @@
 pt:
   themes:
+    click_ripples: "Efeito de ondulação ao clicar"
     label: "Tema de cores"
     light: "Claro"
     dark: "Escuro"
