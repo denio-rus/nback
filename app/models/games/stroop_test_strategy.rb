@@ -123,7 +123,14 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     end
 
     incongruent = build_incongruent_trials
-    shuffle_without_adjacent_repeats(congruent + incongruent + neutral)
+    trials_by_condition = {
+      "congruent" => congruent,
+      "incongruent" => incongruent,
+      "neutral" => neutral
+    }.transform_values { |trials| order_without_adjacent_repeats(trials) }
+
+    condition_sequence = build_condition_sequence
+    condition_sequence.map { |condition| trials_by_condition.fetch(condition).shift }
   end
 
   # Distributes any remainder randomly, so each color count differs by at most one.
@@ -149,31 +156,37 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     end
   end
 
-  # Draw from groups of identical stimuli, never choosing the previous group.
-  # When a condition has appeared three times in a row, choose another condition.
-  def shuffle_without_adjacent_repeats(sequence)
-    groups = sequence.group_by { |trial| trial.values_at("word", "ink_color") }.values
+  # A randomized cycle schedule preserves the exact condition counts and
+  # guarantees that no condition appears more than twice in a row.
+  def build_condition_sequence
+    cycles = Array.new(20) { CONDITIONS.shuffle }
+    extra_cycles = Array.new(10) { %w[congruent incongruent].shuffle }
+    (cycles + extra_cycles).flatten
+  end
+
+  # Reorder each condition independently. Choosing the largest remaining
+  # non-previous group prevents adjacent identical stimuli without retries.
+  def order_without_adjacent_repeats(trials)
+    groups = trials.group_by { |trial| trial.values_at("word", "ink_color") }
+                   .values
     groups.each(&:shuffle!)
 
-    shuffled = []
-    previous_condition = nil
-    condition_run = 0
+    ordered = []
+    previous_group = nil
 
     until groups.empty?
-      candidates = groups.each_index.select do |index|
-        condition = groups[index].first["condition"]
-        condition_run < 3 || condition != previous_condition
+      candidates = groups.reject { |group| group.equal?(previous_group) }
+      selected = candidates.max_by do |group|
+        [ group.size, rand ]
       end
-      group_index = candidates.sample
-      trial = groups[group_index].pop
-      shuffled << trial
-      groups.delete_at(group_index) if groups[group_index].empty?
+      raise "cannot order Stroop stimuli without adjacent repeats" unless selected
 
-      condition_run = trial["condition"] == previous_condition ? condition_run + 1 : 1
-      previous_condition = trial["condition"]
+      ordered << selected.pop
+      previous_group = selected
+      groups.delete(selected) if selected.empty?
     end
 
-    shuffled
+    ordered
   end
 
   def valid_setup?(setup)
