@@ -55,6 +55,33 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     end
   end
 
+  test "many generated sequences preserve all ordering constraints" do
+    200.times do
+      setup = JSON.parse(@strategy.setup_game.to_json)
+      sequence = setup["sequence"]
+
+      assert_equal 80, sequence.size
+      assert_equal Games::StroopTestStrategy::TRIAL_COUNTS,
+        sequence.map { |trial| trial["condition"] }.tally
+      sequence.each_cons(2) do |first, second|
+        refute_equal first.values_at("word", "ink_color"), second.values_at("word", "ink_color")
+      end
+      sequence.each_cons(4) do |four|
+        assert_operator four.map { |trial| trial["condition"] }.uniq.size, :>, 1
+      end
+      assert @strategy.validate_result(setup, @strategy.sample_payload(setup))
+    end
+  end
+
+  test "validation rejects four consecutive trials from the same condition" do
+    invalid_setup = @setup.deep_dup
+    condition = invalid_setup["sequence"][0]["condition"]
+    replacements = invalid_setup["sequence"].select { |trial| trial["condition"] == condition }.first(4)
+    invalid_setup["sequence"][0, 4] = replacements
+
+    assert_not @strategy.validate_result(invalid_setup, @payload)
+  end
+
   test "sample payload passes validation and sends one answer per stimulus" do
     assert @strategy.validate_result(@setup, @payload)
     assert_equal 80, @payload["trials"].size
