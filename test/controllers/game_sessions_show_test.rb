@@ -188,11 +188,19 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     check_in = @user.check_ins.create!(sleep_hours: 6.5, day_phase: "night", flags: { "alcohol" => true, "meds" => false })
     get game_session_path(finished_session(check_in: check_in))
 
+    assert_select "details[data-session-details]:not([open])", 1
     text = css_select("[data-check-in]").first.text.squish
     assert_includes text, "6.5"
     assert_includes text, "Night"
     assert_includes text, "Alcohol"
     assert_not_includes text, "Medication"
+  end
+
+  test "no details disclosure when there is no supplementary data" do
+    sign_in_as(@user)
+    get game_session_path(finished_session)
+
+    assert_select "[data-session-details]", 0
   end
 
   test "no check-in block without a check-in" do
