@@ -3,6 +3,7 @@ fr:
     new:
       title: "Avant de commencer"
     show:
+      details: "Détails de la session"
       check_in: "Votre note avant le test"
       check_in_sleep: "Sommeil : %{hours} h"
       check_in_day_phase: "Moment de la journée : %{phase}"
