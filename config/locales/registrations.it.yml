@@ -6,7 +6,7 @@ it:
       nickname: "Pseudonimo"
       nickname_hint: "Per proteggere la privacy, consigliamo di usare un nome inventato."
       email: "Email"
-      email_hint: "Viene usata una volta per confermare l'indirizzo e in seguito solo per reimpostare la password. Non la conserviamo."
+      email_hint: "Ti invieremo un link per confermare il tuo indirizzo o reimpostare la password. Conserviamo solo un’impronta digitale del tuo indirizzo email, mai l’indirizzo stesso, e non ti inviamo altro."
       email_confirmation: "Ripeti l'email"
       password: "Password"
       password_confirmation: "Ripeti la password"

@@ -6,7 +6,7 @@ zh:
       nickname: "昵称"
       nickname_hint: "为保护隐私，建议使用虚构的名字。"
       email: "邮箱"
-      email_hint: "邮箱仅用于确认地址，之后只用于重置密码。我们不会保存邮箱原文。"
+      email_hint: "我们会发送一个链接，用于确认邮箱地址或重置密码。我们只保存邮箱地址的数字指纹，不保存地址本身，也不会向你发送其他邮件。"
       email_confirmation: "再次输入邮箱"
       password: "密码"
       password_confirmation: "再次输入密码"

@@ -6,7 +6,7 @@ pl:
       nickname: "Pseudonim"
       nickname_hint: "Dla ochrony prywatności zalecamy użycie wymyślonej nazwy."
       email: "E-mail"
-      email_hint: "Adres służy jednorazowo do potwierdzenia, a później tylko do resetowania hasła. Nie przechowujemy go."
+      email_hint: "Wyślemy Ci link do potwierdzenia adresu lub zresetowania hasła. Przechowujemy wyłącznie cyfrowy odcisk adresu e-mail, nigdy sam adres, i nie wysyłamy żadnych innych wiadomości."
       email_confirmation: "Powtórz adres e-mail"
       password: "Hasło"
       password_confirmation: "Powtórz hasło"

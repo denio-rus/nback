@@ -6,7 +6,7 @@ en:
       nickname: "Pseudonym"
       nickname_hint: "For privacy, we recommend using a fictional name."
       email: "Email"
-      email_hint: "Used once to confirm your address and later only to reset your password. We do not store it."
+      email_hint: "We’ll email you a link to confirm your address or reset your password. We store only a fingerprint of your email address, never the address itself, and never send you anything else."
       email_confirmation: "Repeat email"
       password: "Password"
       password_confirmation: "Repeat password"
