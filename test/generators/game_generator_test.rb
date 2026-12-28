@@ -81,10 +81,10 @@ class GameGeneratorTest < Rails::Generators::TestCase
   test "does not overwrite an existing strategy" do
     path = File.join(destination_root, "app/models/games/demo_game_strategy.rb")
     FileUtils.mkdir_p(File.dirname(path))
-    File.write(path, "# keep me\\n")
+    File.write(path, "# keep me\n")
 
     run_generator %w[demo_game --category=memory --skip]
 
-    assert_equal "# keep me\\n", File.read(path)
+    assert_equal "# keep me\n", File.read(path)
   end
 end
