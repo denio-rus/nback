@@ -280,3 +280,42 @@ html[data-theme="dark"][data-palette="pink-vivid"] {
   --palette-swatch-start: #d52e70;
   --palette-swatch-end: #b832b8;
 }
+
+
+/* Optional water-like click feedback, positioned at the actual pointer location. */
+.click-ripple {
+  position: fixed;
+  z-index: 9999;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border: 2px solid color-mix(in oklab, var(--accent) 78%, white);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  animation: click-ripple-expand 650ms ease-out forwards;
+}
+
+.click-ripple::before,
+.click-ripple::after {
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid color-mix(in oklab, var(--accent-secondary) 72%, white);
+  border-radius: inherit;
+  content: "";
+  animation: click-ripple-expand 650ms ease-out forwards;
+}
+
+.click-ripple::after {
+  animation-delay: 110ms;
+}
+
+@keyframes click-ripple-expand {
+  0% { transform: scale(0.35); opacity: 0.7; }
+  100% { transform: scale(4.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .click-ripple,
+  .click-ripple::before,
+  .click-ripple::after { animation: none; opacity: 0; }
+}
