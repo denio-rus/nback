@@ -123,7 +123,14 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     end
 
     incongruent = build_incongruent_trials
-    shuffle_without_long_condition_runs(congruent + incongruent + neutral)
+    trials_by_condition = {
+      "congruent" => congruent,
+      "incongruent" => incongruent,
+      "neutral" => neutral
+    }.transform_values { |trials| order_without_adjacent_repeats(trials) }
+
+    condition_sequence = build_condition_sequence
+    condition_sequence.map { |condition| trials_by_condition.fetch(condition).shift }
   end
 
   # Distributes any remainder randomly, so each color count differs by at most one.
@@ -149,27 +156,37 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     end
   end
 
-  # Avoid long condition runs and three identical word/ink stimuli in a row.
-  def shuffle_without_long_condition_runs(sequence)
-    100.times do
-      shuffled = sequence.shuffle
-      condition_run = 0
-      pair_run = 0
-      previous_condition = nil
-      previous_pair = nil
-      acceptable = shuffled.all? do |trial|
-        condition_run = trial["condition"] == previous_condition ? condition_run + 1 : 1
-        pair = [ trial["word"], trial["ink_color"] ]
-        pair_run = pair == previous_pair ? pair_run + 1 : 1
-        valid = condition_run <= 3 && pair_run <= 2
-        previous_condition = trial["condition"]
-        previous_pair = pair
-        valid
+  # A randomized cycle schedule preserves the exact condition counts and
+  # guarantees that no condition appears more than twice in a row.
+  def build_condition_sequence
+    cycles = Array.new(20) { CONDITIONS.shuffle }
+    extra_cycles = Array.new(10) { %w[congruent incongruent].shuffle }
+    (cycles + extra_cycles).flatten
+  end
+
+  # Reorder each condition independently. Choosing the largest remaining
+  # non-previous group prevents adjacent identical stimuli without retries.
+  def order_without_adjacent_repeats(trials)
+    groups = trials.group_by { |trial| trial.values_at("word", "ink_color") }
+                   .values
+    groups.each(&:shuffle!)
+
+    ordered = []
+    previous_group = nil
+
+    until groups.empty?
+      candidates = groups.reject { |group| group.equal?(previous_group) }
+      selected = candidates.max_by do |group|
+        [ group.size, rand ]
       end
-      return shuffled if acceptable
+      raise "cannot order Stroop stimuli without adjacent repeats" unless selected
+
+      ordered << selected.pop
+      previous_group = selected
+      groups.delete(selected) if selected.empty?
     end
 
-    raise "could not shuffle Stroop sequence without repetitive runs"
+    ordered
   end
 
   def valid_setup?(setup)
@@ -179,6 +196,12 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     return false unless sequence.is_a?(Array) && sequence.size == TRIAL_COUNTS.values.sum
     return false unless sequence.all? { |trial| valid_stimulus?(trial) }
     return false unless sequence.map { |trial| trial["condition"] }.tally == TRIAL_COUNTS
+    return false unless sequence.each_cons(4).all? do |four|
+      four.map { |trial| trial["condition"] }.uniq.size > 1
+    end
+    return false unless sequence.each_cons(2).all? do |first, second|
+      first.values_at("word", "ink_color") != second.values_at("word", "ink_color")
+    end
 
     CONDITIONS.all? do |condition|
       condition_trials = sequence.select { |trial| trial["condition"] == condition }

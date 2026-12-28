@@ -68,7 +68,7 @@ export default class extends Controller {
     this.timers.set(() => {
       this.checkIfMissed()
       this.stimulusTarget.textContent = "?"
-      this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-accent")
+      this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-success", "ring-danger")
       this.currentIndex++
       this.showNextStimulus()
     }, this.stimulusDurationValue)
@@ -89,10 +89,10 @@ export default class extends Controller {
 
     if (this.currentColor !== selectedColor) {
       this.errorCount++
-      this.flash("!bg-danger")
+      this.flash("ring-danger")
     } else {
       this.correctCount++
-      this.flash("!bg-success")
+      this.flash("ring-success")
     }
 
     this.updateStats()
@@ -104,7 +104,7 @@ export default class extends Controller {
 
     this.trials.push({ rt_ms: null, answer: null })
     this.errorCount++
-    this.flash("!bg-danger")
+    this.flash("ring-danger")
     this.updateStats()
   }
 
@@ -130,8 +130,8 @@ export default class extends Controller {
   }
 
   flash(colorClass) {
-    this.stimulusTarget.classList.add(colorClass)
-    this.timers.set(() => this.stimulusTarget.classList.remove(colorClass), 300)
+    this.stimulusTarget.classList.add("ring-4", colorClass)
+    this.timers.set(() => this.stimulusTarget.classList.remove("ring-4", colorClass), 300)
   }
 
   paintStimulus(colorName) {

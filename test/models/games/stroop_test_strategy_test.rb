@@ -44,15 +44,46 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     assert(neutral.all? { |trial| trial["word"] == "XXXX" && Games::StroopTestStrategy::COLORS.include?(trial["ink_color"]) })
   end
 
-  test "sequence avoids long condition runs and triple repeated stimuli" do
+  test "sequence avoids long condition runs and immediately repeated stimuli" do
     sequence = @setup["sequence"]
 
     sequence.each_cons(4) do |four|
       assert_operator four.map { |trial| trial["condition"] }.uniq.size, :>, 1
     end
-    sequence.each_cons(3) do |three|
-      refute_equal 1, three.map { |trial| trial.values_at("word", "ink_color") }.uniq.size
+    sequence.each_cons(2) do |first, second|
+      refute_equal first.values_at("word", "ink_color"), second.values_at("word", "ink_color")
     end
+  end
+
+  test "many generated sequences preserve all ordering constraints" do
+    200.times do
+      setup = JSON.parse(@strategy.setup_game.to_json)
+      sequence = setup["sequence"]
+
+      assert_equal 80, sequence.size
+      assert_equal Games::StroopTestStrategy::TRIAL_COUNTS,
+        sequence.map { |trial| trial["condition"] }.tally
+      sequence.each_cons(2) do |first, second|
+        refute_equal first.values_at("word", "ink_color"), second.values_at("word", "ink_color")
+      end
+      sequence.each_cons(4) do |four|
+        assert_operator four.map { |trial| trial["condition"] }.uniq.size, :>, 1
+      end
+      assert @strategy.validate_result(setup, @strategy.sample_payload(setup))
+    end
+  end
+
+  test "validation rejects four consecutive trials from the same condition" do
+    invalid_setup = @setup.deep_dup
+    selected = invalid_setup["sequence"].select { |trial| trial["condition"] == "congruent" }
+      .uniq { |trial| trial["ink_color"] }.first(4)
+    selected_ids = selected.map(&:object_id)
+    remaining = invalid_setup["sequence"].reject { |trial| selected_ids.include?(trial.object_id) }
+    selected.rotate! while remaining.first &&
+      selected.last.values_at("word", "ink_color") == remaining.first.values_at("word", "ink_color")
+    invalid_setup["sequence"] = selected + remaining
+
+    assert_not @strategy.validate_result(invalid_setup, @payload)
   end
 
   test "sample payload passes validation and sends one answer per stimulus" do
@@ -165,6 +196,10 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     invalid_setup = @setup.deep_dup
     invalid_setup["sequence"][0]["condition"] = "invalid"
     assert_not @strategy.validate_result(invalid_setup, @payload)
+
+    repeated_setup = @setup.deep_dup
+    repeated_setup["sequence"][1] = repeated_setup["sequence"][0].deep_dup
+    assert_not @strategy.validate_result(repeated_setup, @payload)
   end
 
   test "handle_result drops unknown keys and client-calculated fields" do
