@@ -22,7 +22,7 @@
   <div class="text-center">
     <button data-action="click->games--adaptive-reaction-test#start"
             data-games--adaptive-reaction-test-target="startBtn"
-            class="px-8 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-xl text-lg font-medium">
+            class="game-action-button px-8 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-xl text-lg font-medium">
       <%= t("games.adaptive_reaction_test.ui.start") %>
     </button>
     <button data-action="click->games--adaptive-reaction-test#beginPart"
@@ -35,7 +35,7 @@
         <button data-action="click->games--adaptive-reaction-test#answer"
                 data-games--adaptive-reaction-test-target="answerBtn"
                 data-button="<%= button %>"
-                class="w-32 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-xl text-2xl font-semibold">
+                class="game-action-button w-32 py-4 bg-accent hover:opacity-90 text-accent-ink rounded-xl text-2xl font-semibold">
           <%= t("games.adaptive_reaction_test.ui.buttons.#{button}") %>
         </button>
       <% end %>
