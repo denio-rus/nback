@@ -75,9 +75,11 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
 
   test "validation rejects four consecutive trials from the same condition" do
     invalid_setup = @setup.deep_dup
-    condition = invalid_setup["sequence"][0]["condition"]
-    replacements = invalid_setup["sequence"].select { |trial| trial["condition"] == condition }.first(4)
-    invalid_setup["sequence"][0, 4] = replacements
+    selected = invalid_setup["sequence"].select { |trial| trial["condition"] == "congruent" }
+      .uniq { |trial| trial["ink_color"] }.first(4)
+    selected_ids = selected.map(&:object_id)
+    remaining = invalid_setup["sequence"].reject { |trial| selected_ids.include?(trial.object_id) }
+    invalid_setup["sequence"] = selected + remaining
 
     assert_not @strategy.validate_result(invalid_setup, @payload)
   end
