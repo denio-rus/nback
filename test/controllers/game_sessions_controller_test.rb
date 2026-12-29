@@ -215,6 +215,8 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
   test "signed-in Reaction Time result includes the personal history chart and link" do
     sign_in_as(@user)
     game = Game.find_by!(system_name: "reaction_time")
+    GameSession.create!(game: game, user: @user, setup_game: {}, result: {}, metric: 300,
+                        metric_secondary: 0, played_at: 1.day.ago)
     session = start_session_for(game)
     submit(session, sample_result_for(session), game: game)
 
