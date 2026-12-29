@@ -35,5 +35,4 @@ id:
         history_link: "Lihat tren dan catatan sebelum tes →"
         history_hint: "Setiap titik mewakili satu sesi tes. Sumbu horizontal menunjukkan tanggal dan waktu tes."
         history_time_axis: "Waktu"
-        history_hint: "Setiap titik mewakili satu sesi tes. Sumbu horizontal menunjukkan tanggal dan waktu tes."
-        history_time_axis: "Waktu"
+        chart_x_axis: "Percobaan"
