@@ -33,3 +33,5 @@ it:
         history_title: "Esecuzioni precedenti"
         history_legend: "Cerchio: con nota prima del test; rombo: senza nota."
         history_link: "Vedi tendenze e note prima del test →"
+        history_hint: "Ogni punto rappresenta un'esecuzione del test. L'asse orizzontale mostra la data e l'ora del test."
+        history_time_axis: "Ora"
