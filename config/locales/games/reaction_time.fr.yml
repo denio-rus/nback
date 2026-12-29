@@ -35,5 +35,4 @@ fr:
         history_link: "Voir les tendances et les notes avant le test →"
         history_hint: "Chaque point représente un passage. L’axe horizontal indique la date et l’heure du test."
         history_time_axis: "Heure"
-        history_hint: "Chaque point représente un passage. L’axe horizontal indique la date et l’heure du test."
-        history_time_axis: "Heure"
+        chart_x_axis: "Essai"
