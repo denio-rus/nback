@@ -8,8 +8,7 @@
   all_x = (reaction_times + misses + false_starts).map { |measurement| measurement[:x] }
   values = reaction_times.map { |measurement| measurement[:value] }
   x_pos = chart_scale(all_x, width, padding: 48)
-  reaction_positions = {}
-  median = Games::Stats.median(values)
+   median = Games::Stats.median(values)
   scaled_values = chart_scale(values + (median.nil? ? [] : [ median ]), height, padding: 38, invert: true)
   y_pos = scaled_values.first(values.size)
   reaction_positions = reaction_times.each_with_index.to_h { |measurement, index| [ measurement[:x], [ x_pos[all_x.index(measurement[:x])], y_pos[index] ] ] }
@@ -58,8 +57,8 @@
     <text x="<%= width / 2 %>" y="<%= height + 28 %>" text-anchor="middle" font-size="12" class="fill-ink-muted"><%= t("games.reaction_time.ui.chart_x_axis") %></text>
   </svg>
   <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-    <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full fill-success bg-current"></span><%= t("games.reaction_time.ui.chart_correct") %></span>
-    <span class="inline-flex items-center gap-2"><span class="text-warning">×</span><%= t("games.reaction_time.ui.chart_misses") %></span>
-    <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 bg-danger"></span><%= t("games.reaction_time.ui.chart_false_starts") %></span>
+    <span class="inline-flex items-center gap-2"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" class="fill-success" /></svg><%= t("games.reaction_time.ui.chart_correct") %></span>
+    <span class="inline-flex items-center gap-2"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" class="stroke-warning" stroke-width="2" /></svg><%= t("games.reaction_time.ui.chart_misses") %></span>
+    <span class="inline-flex items-center gap-2"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" class="fill-danger" /></svg><%= t("games.reaction_time.ui.chart_false_starts") %></span>
   </div>
 </section>
