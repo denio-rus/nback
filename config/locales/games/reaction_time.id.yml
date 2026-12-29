@@ -33,3 +33,5 @@ id:
         history_title: "Sesi sebelumnya"
         history_legend: "Lingkaran: dengan catatan sebelum tes; belah ketupat: tanpa catatan."
         history_link: "Lihat tren dan catatan sebelum tes →"
+        history_hint: "Setiap titik mewakili satu sesi tes. Sumbu horizontal menunjukkan tanggal dan waktu tes."
+        history_time_axis: "Waktu"
