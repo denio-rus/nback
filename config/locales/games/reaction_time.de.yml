@@ -35,5 +35,4 @@ de:
         history_link: "Entwicklung und Notizen ansehen →"
         history_hint: "Jeder Punkt steht für einen Testdurchlauf. Die horizontale Achse zeigt Datum und Uhrzeit des Tests."
         history_time_axis: "Zeit"
-        history_hint: "Jeder Punkt steht für einen Testdurchlauf. Die horizontale Achse zeigt Datum und Uhrzeit."
-        history_time_axis: "Zeit"
+        chart_x_axis: "Versuch"
