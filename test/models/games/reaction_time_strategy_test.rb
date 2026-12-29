@@ -99,6 +99,17 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     ], @strategy.analytics_points(result)
   end
 
+  test "analytics series contains reaction times and separate miss and false start markers" do
+    result = @strategy.handle_result(@setup, result_with(
+      "valid", "miss", "false_start", *Array.new(17, "valid")
+    ))
+    series = @strategy.analytics_series(result).index_by { |item| item[:metric] }
+
+    assert_equal 18, series.fetch("reaction_time")[:measurements].size
+    assert_equal [ { x: 2, value: 1 } ], series.fetch("misses")[:measurements]
+    assert_equal [ { x: 3, value: 1 } ], series.fetch("false_starts")[:measurements]
+  end
+
   test "false starts are a distinct trial outcome and have no reaction time" do
     result = @strategy.handle_result(@setup, result_with(
       *Array.new(19, "valid"), "false_start"
