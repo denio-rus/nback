@@ -33,3 +33,5 @@ de:
         history_title: "Frühere Durchläufe"
         history_legend: "Kreis: mit Notiz vor dem Test; Raute: ohne Notiz."
         history_link: "Entwicklung und Notizen ansehen →"
+        history_hint: "Jeder Punkt steht für einen Testdurchlauf. Die horizontale Achse zeigt Datum und Uhrzeit."
+        history_time_axis: "Zeit"
