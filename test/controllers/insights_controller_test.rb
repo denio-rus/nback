@@ -61,6 +61,22 @@ class InsightsControllerTest < ActionDispatch::IntegrationTest
     assert_equal sessions.map { |s| game_session_path(s) }, links
   end
 
+  test "Reaction Time keeps separate play-throughs from the same day at distinct time positions" do
+    sign_in_as(@user)
+    morning = play(290)
+    afternoon = play(315)
+    afternoon.update!(played_at: morning.played_at + 8.hours)
+    get insight_path(@game)
+
+    assert_response :success
+    nodes = css_select("[data-chart=dates] a[data-point] circle")
+    assert_equal 2, nodes.size
+    assert_equal 2, nodes.map { |node| node["cx"] }.uniq.size
+    titles = css_select("[data-chart=dates] a[data-point] title").map(&:text)
+    assert titles.any? { |title| title.include?("12:00") }
+    assert titles.any? { |title| title.include?("20:00") }
+  end
+
   test "a point shows the main metric with misses and false starts separately" do
     sign_in_as(@user)
     play(312, secondary: 6, result: { "misses" => 4, "false_starts" => 2 })
