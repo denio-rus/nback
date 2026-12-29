@@ -33,3 +33,5 @@ fr:
         history_title: "Passages précédents"
         history_legend: "Cercle : avec une note avant le test ; losange : sans note."
         history_link: "Voir les tendances et les notes avant le test →"
+        history_hint: "Chaque point représente un passage. L’axe horizontal indique la date et l’heure du test."
+        history_time_axis: "Heure"
