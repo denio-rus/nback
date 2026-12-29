@@ -57,7 +57,7 @@ module InsightsHelper
   # Include the recorded Check-in in the point's accessible tooltip; the linked
   # session page remains the place for the complete breakdown.
   def point_check_in_label(point)
-    return if !point.noted?
+    return unless point.noted?
 
     details = []
     details << t("game_sessions.show.check_in_sleep", hours: format_number(point.sleep_hours)) if point.sleep_hours
