@@ -33,3 +33,5 @@ es:
         history_title: "Intentos anteriores"
         history_legend: "Círculo: con nota previa; rombo: sin nota."
         history_link: "Ver tendencias y notas previas →"
+        history_hint: "Cada punto representa una prueba. El eje horizontal muestra la fecha y la hora de la prueba."
+        history_time_axis: "Hora"
