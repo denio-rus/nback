@@ -35,5 +35,4 @@ it:
         history_link: "Vedi tendenze e note prima del test →"
         history_hint: "Ogni punto rappresenta un'esecuzione del test. L'asse orizzontale mostra la data e l'ora del test."
         history_time_axis: "Ora"
-        history_hint: "Ogni punto rappresenta un'esecuzione del test. L'asse orizzontale mostra la data e l'ora del test."
-        history_time_axis: "Ora"
+        chart_x_axis: "Prova"
