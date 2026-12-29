@@ -1,6 +1,7 @@
 <% content_for :title, t(".title", game: @game.title) %>
 <% points = @series.points %>
 <% unit = t("insights.axis_units.#{@strategy.primary_unit}") %>
+<% reaction_time = @strategy.system_name == "reaction_time" %>
 
 <div class="max-w-3xl mx-auto">
   <h1 class="text-3xl font-bold"><%= t(".title", game: @game.title) %></h1>
@@ -10,10 +11,14 @@
   <% else %>
     <section class="mt-6">
       <h2 class="font-bold text-xl"><%= t(".all") %></h2>
-      <p class="mt-1 text-sm text-ink-muted"><%= t(".all_hint", unit: unit) %></p>
+      <p class="mt-1 text-sm text-ink-muted"><%= t(reaction_time ? ".reaction_time_hint" : ".all_hint", unit: unit) %></p>
+      <% if reaction_time %>
+        <p class="mt-1 text-sm text-ink-muted"><%= t(".check_in_marker_legend") %></p>
+      <% end %>
       <p data-summary="all" class="mt-2"><%= group_summary(Insights::Series.group(points), @strategy) %></p>
-      <%= render "chart", chart: "dates", x_kind: :date, x_label: t(".date_axis"), strategy: @strategy,
-                          groups: [ { name: "all", points: points, shape: :circle } ] %>
+      <%= render "chart", chart: "dates", x_kind: reaction_time ? :datetime : :date,
+                          x_label: t(reaction_time ? ".time_axis" : ".date_axis"), strategy: @strategy,
+                          groups: [ { name: "all", points: points, shape: reaction_time ? :check_in : :circle } ] %>
     </section>
 
     <% sleep_points = points.reject { |point| point.sleep_hours.nil? } %>
