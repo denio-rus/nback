@@ -35,6 +35,10 @@
 
   <% groups.each do |group| %>
     <g data-group="<%= group[:name] %>">
+      <% if group[:shape] == :check_in && group[:points].size > 1 %>
+        <% line = group[:points].map { |point| position.fetch(point).join(",") }.join(" ") %>
+        <polyline data-trend-line points="<%= line %>" fill="none" class="stroke-accent" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <% end %>
       <% group[:points].each do |point| %>
         <% cx, cy = position.fetch(point) %>
         <% context = point_check_in_label(point) %>
