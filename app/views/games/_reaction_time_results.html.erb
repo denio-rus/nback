@@ -11,7 +11,9 @@
   y_pos = chart_scale(values, height, padding: 38, invert: true)
   reaction_positions = reaction_times.each_with_index.to_h { |measurement, index| [ measurement[:x], [ x_pos[all_x.index(measurement[:x])], y_pos[index] ] ] }
   median = Games::Stats.median(values)
-  median_y = median.nil? ? nil : chart_scale([ median ], height, padding: 38, invert: true).first
+  scaled_values = chart_scale(values + (median.nil? ? [] : [ median ]), height, padding: 38, invert: true)
+  y_pos = scaled_values.first(values.size)
+  median_y = median.nil? ? nil : scaled_values.last
   max_trial = all_x.max || 1
   min_value, max_value = values.minmax
 %>
