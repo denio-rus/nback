@@ -110,6 +110,19 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_equal [ { x: 3, value: 1 } ], series.fetch("false_starts")[:measurements]
   end
 
+  test "analytics series remains readable for legacy results without outcome fields" do
+    legacy = { "trials" => [
+      { "correct" => true, "rt_ms" => 280 },
+      { "correct" => false, "rt_ms" => nil },
+      { "correct" => false, "rt_ms" => 150 }
+    ] }
+    series = @strategy.analytics_series(legacy).index_by { |item| item[:metric] }
+
+    assert_equal [ { x: 1, value: 280 } ], series.fetch("reaction_time")[:measurements]
+    assert_equal [ { x: 2, value: 1 } ], series.fetch("misses")[:measurements]
+    assert_equal [ { x: 3, value: 1 } ], series.fetch("false_starts")[:measurements]
+  end
+
   test "chart translations exist for every supported locale" do
     I18n.available_locales.each do |locale|
       %w[chart_title chart_hint chart_median chart_trial chart_miss chart_false_start chart_correct chart_misses chart_false_starts chart_x_axis history_title history_legend history_link history_hint history_time_axis].each do |key|
