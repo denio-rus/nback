@@ -110,6 +110,15 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_equal [ { x: 3, value: 1 } ], series.fetch("false_starts")[:measurements]
   end
 
+  test "chart translations exist for every supported locale" do
+    I18n.available_locales.each do |locale|
+      %w[chart_title chart_hint chart_median chart_trial chart_miss chart_false_start chart_correct chart_misses chart_false_starts chart_x_axis history_title history_legend history_link history_hint history_time_axis].each do |key|
+        value = I18n.t("games.reaction_time.ui.#{key}", locale: locale, value: 250, n: 1)
+        assert_not_match(/translation missing/i, value, "#{locale}: #{key}")
+      end
+    end
+  end
+
   test "false starts are a distinct trial outcome and have no reaction time" do
     result = @strategy.handle_result(@setup, result_with(
       *Array.new(19, "valid"), "false_start"
