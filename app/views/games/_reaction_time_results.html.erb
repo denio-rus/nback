@@ -49,10 +49,12 @@
         <title><%= t("games.reaction_time.ui.chart_false_start", n: measurement[:x]) %></title>
       </rect>
     <% end %>
-    <% [ 1, (max_trial / 2.0).ceil, max_trial ].uniq.each do |trial_number| %>
-      <% x = x_pos[all_x.index(trial_number)] %>
-      <% next unless x %>
-      <text x="<%= x %>" y="<%= height + 2 %>" text-anchor="middle" font-size="11" class="fill-ink-muted"><%= trial_number %></text>
+    <% if all_x.any? %>
+      <% [ 1, (max_trial / 2.0).ceil, max_trial ].uniq.each do |trial_number| %>
+        <% x = x_pos[all_x.index(trial_number)] %>
+        <% next unless x %>
+        <text x="<%= x %>" y="<%= height + 2 %>" text-anchor="middle" font-size="11" class="fill-ink-muted"><%= trial_number %></text>
+      <% end %>
     <% end %>
     <text x="<%= width / 2 %>" y="<%= height + 28 %>" text-anchor="middle" font-size="12" class="fill-ink-muted"><%= t("games.reaction_time.ui.chart_x_axis") %></text>
   </svg>
