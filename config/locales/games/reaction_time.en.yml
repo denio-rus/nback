@@ -35,5 +35,4 @@ en:
         history_link: "View trends and pre-test notes →"
         history_hint: "Each point is one play-through. The horizontal axis shows the date and time of the test."
         history_time_axis: "Time"
-        history_hint: "Each point is one play-through. The horizontal axis shows the date and time of the test."
-        history_time_axis: "Time"
+        chart_x_axis: "Trial"
