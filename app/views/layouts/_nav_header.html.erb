@@ -47,7 +47,7 @@
             <div class="flex items-center justify-between gap-4">
               <%= render "layouts/language_switcher" %>
               <%= render "layouts/theme_switcher" %>
-              <%= render "layouts/click_ripple_switcher" %>
+              <%= render "layouts/click_ripple_switcher", id: "click_ripples_desktop" %>
             </div>
             <details class="relative" data-controller="preferences-menu" data-palette-menu data-action="click@window->preferences-menu#closeOnOutside keydown@window->preferences-menu#closeOnEscape">
               <summary class="flex min-h-9 cursor-pointer list-none items-center gap-2 rounded-lg px-3 text-sm font-medium transition hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"
@@ -122,7 +122,7 @@
       <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-3 py-2">
         <%= render "layouts/language_switcher" %>
         <%= render "layouts/theme_switcher" %>
-        <%= render "layouts/click_ripple_switcher" %>
+        <%= render "layouts/click_ripple_switcher", id: "click_ripples_mobile" %>
         <details class="relative" data-controller="preferences-menu" data-palette-menu data-action="click@window->preferences-menu#closeOnOutside keydown@window->preferences-menu#closeOnEscape">
           <summary class="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg px-3 text-sm font-medium transition hover:bg-accent-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-ink [&::-webkit-details-marker]:hidden"
                    aria-label="<%= t("palettes.menu_label") %>" title="<%= t("palettes.menu_label") %>">

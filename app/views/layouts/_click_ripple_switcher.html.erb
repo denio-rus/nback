@@ -1,7 +1,7 @@
 <div class="flex items-center">
   <label class="flex cursor-pointer items-center gap-2 whitespace-nowrap text-sm"
          title="<%= t("themes.click_ripples") %>">
-    <%= check_box_tag "click_ripples", "1", false,
+    <%= check_box_tag "click_ripples", "1", false, id: id,
           data: { click_ripple_target: "toggle", action: "change->click-ripple#toggle" },
           class: "h-4 w-4 rounded border-line text-accent focus:ring-accent" %>
     <span><%= t("themes.click_ripples") %></span>
