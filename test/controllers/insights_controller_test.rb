@@ -63,8 +63,8 @@ class InsightsControllerTest < ActionDispatch::IntegrationTest
 
   test "Reaction Time keeps separate play-throughs from the same day at distinct time positions" do
     sign_in_as(@user)
-    morning = play(290)
-    afternoon = play(315)
+    morning = play(290, check_in: note(flags: { "rested" => true }))
+    afternoon = play(315, check_in: note(flags: { "rested" => false }))
     afternoon.update!(played_at: morning.played_at + 8.hours)
     get insight_path(@game)
 
@@ -72,6 +72,7 @@ class InsightsControllerTest < ActionDispatch::IntegrationTest
     nodes = css_select("[data-chart=dates] a[data-point] circle")
     assert_equal 2, nodes.size
     assert_equal 2, nodes.map { |node| node["cx"] }.uniq.size
+    assert_select "[data-chart=dates] [data-trend-line]", 1
     titles = css_select("[data-chart=dates] a[data-point] title").map(&:text)
     assert titles.any? { |title| title.include?("12:00") }
     assert titles.any? { |title| title.include?("20:00") }
