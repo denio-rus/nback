@@ -149,6 +149,6 @@ class Insights::SeriesTest < ActiveSupport::TestCase
   private
 
   def point(metric)
-    Insights::Series::Point.new(1, Date.current, metric, nil, nil, {}, nil, false)
+    Insights::Series::Point.new(1, Date.current, Time.current, metric, nil, nil, {}, nil, false)
   end
 end
