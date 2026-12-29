@@ -212,6 +212,18 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_includes hit_rate, "#{expected}%"
   end
 
+  test "signed-in Reaction Time result includes the personal history chart and link" do
+    sign_in_as(@user)
+    game = Game.find_by!(system_name: "reaction_time")
+    session = start_session_for(game)
+    submit(session, sample_result_for(session), game: game)
+
+    assert_response :ok
+    fragment = result_fragment
+    assert_not_empty fragment.css("[data-reaction-time-history] [data-history-point]")
+    assert_equal insight_path(game), fragment.at_css("[data-reaction-time-history] a[href]")["href"]
+  end
+
   test "anonymous submit succeeds and the fragment has no link to the breakdown page" do
     session = start_session
     submit(session, valid_result(session))
