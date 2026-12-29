@@ -4,7 +4,7 @@
   <h1 class="text-3xl font-bold"><%= @game.title %></h1>
   <p class="mt-1 text-ink-muted"><%= @game_session.played_at.in_time_zone.strftime("%Y-%m-%d %H:%M") %></p>
 
-  <%= render "game_sessions/result", game_session: @game_session, strategy: @strategy %>
+  <%= render "game_sessions/result", game_session: @game_session, strategy: @strategy, trend_points: @trend_points || [] %>
 
   <% has_session_details = (@game_session.check_in && check_in_lines(@game_session.check_in).any?) ||
                             (@blocks.any? && @strategy.primary_unit == "ms" && @strategy.system_name != "adaptive_reaction_test") ||
