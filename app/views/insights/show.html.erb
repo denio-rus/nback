@@ -11,13 +11,13 @@
   <% else %>
     <section class="mt-6">
       <h2 class="font-bold text-xl"><%= t(".all") %></h2>
-      <p class="mt-1 text-sm text-ink-muted"><%= t(reaction_time ? ".reaction_time_hint" : ".all_hint", unit: unit) %></p>
+      <p class="mt-1 text-sm text-ink-muted"><%= (reaction_time ? t("games.reaction_time.ui.history_hint") : t(".all_hint", unit: unit)) %></p>
       <% if reaction_time %>
-        <p class="mt-1 text-sm text-ink-muted"><%= t(".check_in_marker_legend") %></p>
+        <p class="mt-1 text-sm text-ink-muted"><%= t("games.reaction_time.ui.history_legend") %></p>
       <% end %>
       <p data-summary="all" class="mt-2"><%= group_summary(Insights::Series.group(points), @strategy) %></p>
       <%= render "chart", chart: "dates", x_kind: reaction_time ? :datetime : :date,
-                          x_label: t(reaction_time ? ".time_axis" : ".date_axis"), strategy: @strategy,
+                          x_label: t(reaction_time ? "games.reaction_time.ui.history_time_axis" : ".date_axis"), strategy: @strategy,
                           groups: [ { name: "all", points: points, shape: reaction_time ? :check_in : :circle } ] %>
     </section>
 
