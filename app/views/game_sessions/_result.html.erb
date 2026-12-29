@@ -11,7 +11,7 @@
 <% elsif strategy.system_name == "reaction_time" %>
   <%= render "games/reaction_time_results", series: strategy.analytics_series(game_session.result) %>
   <% if Current.user && trend_points.present? %>
-    <%= render "games/reaction_time_history", points: trend_points, strategy: strategy %>
+    <%= render "games/reaction_time_history", points: trend_points, strategy: strategy, game: game_session.game %>
   <% end %>
 <% end %>
 
