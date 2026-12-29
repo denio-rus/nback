@@ -123,15 +123,12 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
   # false starts distinct without mixing their counts with reaction-time values.
   def analytics_series(result)
     list = trials(result)
-    outcome_for = ->(trial) do
-      trial["outcome"] || (trial["correct"] == true ? "valid" : trial["rt_ms"].nil? ? "miss" : "false_start")
-    end
-    [
+     [
       {
         metric: "reaction_time",
         unit: "ms",
         measurements: list.each_with_index.filter_map do |trial, index|
-          { x: index + 1, value: trial["rt_ms"] } if outcome_for.call(trial) == "valid" && trial["rt_ms"].is_a?(Numeric)
+          { x: index + 1, value: trial["rt_ms"] } if analytics_trial_outcome(trial) == "valid" && trial["rt_ms"].is_a?(Numeric)
         end
       },
       {
@@ -159,5 +156,14 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     else
       super
     end
+  end
+
+  private
+
+  def analytics_trial_outcome(trial)
+    return trial["outcome"] if trial["outcome"].present?
+    return "valid" if trial["correct"] == true
+
+    trial["rt_ms"].nil? ? "miss" : "false_start"
   end
 end
