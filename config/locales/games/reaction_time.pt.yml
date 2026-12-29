@@ -35,3 +35,4 @@ pt:
         history_link: "Ver tendências e anotações anteriores →"
         history_hint: "Cada ponto representa uma execução do teste. O eixo horizontal mostra a data e a hora do teste."
         history_time_axis: "Hora"
+        chart_x_axis: "Tentativa"
