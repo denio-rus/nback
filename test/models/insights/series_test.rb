@@ -37,6 +37,7 @@ class Insights::SeriesTest < ActiveSupport::TestCase
     assert_equal [ earlier.id, later.id ], points.map(&:session_id)
     first = points.first
     assert_equal Date.new(2026, 6, 2), first.played_on
+    assert_equal @day + 1.day, first.played_at
     assert_equal [ 300.0, 2.0, 7.5, "night", { "rested" => true } ],
                  [ first.metric, first.metric_secondary, first.sleep_hours.to_f, first.day_phase, first.flags ]
     assert_nil points.last.day_phase
