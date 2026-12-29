@@ -35,3 +35,4 @@ ko:
         history_link: "추이 및 테스트 전 메모 보기 →"
         history_hint: "점 하나는 한 번의 테스트를 나타냅니다. 가로축은 테스트 날짜와 시간을 표시합니다."
         history_time_axis: "시간"
+        chart_x_axis: "시도"
