@@ -8,7 +8,7 @@
   all_x = (reaction_times + misses + false_starts).map { |measurement| measurement[:x] }
   values = reaction_times.map { |measurement| measurement[:value] }
   x_pos = chart_scale(all_x, width, padding: 48)
-   median = Games::Stats.median(values)
+  median = Games::Stats.median(values)
   scaled_values = chart_scale(values + (median.nil? ? [] : [ median ]), height, padding: 38, invert: true)
   y_pos = scaled_values.first(values.size)
   reaction_positions = reaction_times.each_with_index.to_h { |measurement, index| [ measurement[:x], [ x_pos[all_x.index(measurement[:x])], y_pos[index] ] ] }
