@@ -221,7 +221,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_response :ok
     fragment = result_fragment
     assert_not_empty fragment.css("[data-reaction-time-history] [data-history-point]")
-    assert_equal insight_path(game), fragment.at_css("[data-reaction-time-history] a[href]")["href"]
+    assert_equal insight_path(game), fragment.at_css("[data-history-link]")["href"]
   end
 
   test "anonymous submit succeeds and the fragment has no link to the breakdown page" do
