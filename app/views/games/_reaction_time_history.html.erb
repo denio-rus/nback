@@ -5,8 +5,6 @@
   height = 170
   x_pos = chart_scale(times, width, padding: 56)
   y_pos = chart_scale(values, height, padding: 28, invert: true)
-  median = Games::Stats.median(values)
-  median_y = median.nil? ? nil : chart_scale(values + [ median ], height, padding: 28, invert: true).last
 %>
 <% line_points = points.each_with_index.map { |point, index| "#{x_pos[index]},#{y_pos[index]}" }.join(" ") %>
 <section data-reaction-time-history class="mt-10">
@@ -18,9 +16,6 @@
     <% unless values.empty? %>
       <text x="18" y="20" text-anchor="end" font-size="11" class="fill-ink-muted"><%= format_number(values.max) %></text>
       <text x="18" y="<%= height - 16 %>" text-anchor="end" font-size="11" class="fill-ink-muted"><%= format_number(values.min) %></text>
-      <% if median_y %>
-        <line x1="24" y1="<%= median_y %>" x2="<%= width - 18 %>" y2="<%= median_y %>" class="stroke-accent" stroke-dasharray="5 4" />
-      <% end %>
       <polyline data-history-line points="<%= line_points %>" fill="none" class="stroke-accent" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       <% points.each_with_index do |point, index| %>
         <% shape = point.noted? ? :circle : :diamond %>
