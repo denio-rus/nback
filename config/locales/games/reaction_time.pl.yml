@@ -33,3 +33,5 @@ pl:
         history_title: "Poprzednie wykonania"
         history_legend: "Koło: z notatką przed testem; romb: bez notatki."
         history_link: "Zobacz trendy i notatki przed testem →"
+        history_hint: "Każdy punkt oznacza jedno wykonanie testu. Oś pozioma pokazuje datę i godzinę testu."
+        history_time_axis: "Godzina"
