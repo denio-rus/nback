@@ -41,5 +41,5 @@
     <text x="<%= width - 12 %>" y="<%= height + 8 %>" text-anchor="end" font-size="10" class="fill-ink-muted"><%= format_chart_time(points.last.played_at) %></text>
   </svg>
   <p class="mt-2 text-sm text-ink-muted"><%= t("games.reaction_time.ui.history_legend") %></p>
-  <%= link_to t("games.reaction_time.ui.history_link"), insight_path(game_session.game), class: "mt-2 inline-block text-sm underline underline-offset-4" %>
+  <%= link_to t("games.reaction_time.ui.history_link"), insight_path(game), class: "mt-2 inline-block text-sm underline underline-offset-4" %>
 </section>
