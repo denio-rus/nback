@@ -57,6 +57,7 @@ class GameSessionsController < ApplicationController
     @strategy = @game.game_strategy
     @trials = @strategy.trials(@game_session.result)
     @blocks = @trials.empty? ? [] : Games::Blocks.call(@trials, phases: @strategy.phases)
+    @trend_points = reaction_time? ? Insights::Series.new(user: Current.user, game: @game).points : []
   end
 
   def play
@@ -81,8 +82,9 @@ class GameSessionsController < ApplicationController
       metric: strategy.primary_metric(result),
       metric_secondary: strategy.secondary_metric(result)
     )
+      trend_points = reaction_time? && Current.user ? Insights::Series.new(user: Current.user, game: @game).points : []
       render json: { html: render_to_string(partial: "game_sessions/result", formats: [ :html ],
-                                            locals: { game_session: @game_session, strategy: strategy }) },
+                                            locals: { game_session: @game_session, strategy: strategy, trend_points: trend_points }) },
              status: :ok
     else
       render json: @game_session.errors, status: :unprocessable_entity
@@ -92,6 +94,8 @@ class GameSessionsController < ApplicationController
   end
 
   private
+
+  def reaction_time? = @game.system_name == "reaction_time"
 
   def recent_check_in
     Current.user.check_ins.where(updated_at: CHECK_IN_VALIDITY.ago..).order(created_at: :desc).first

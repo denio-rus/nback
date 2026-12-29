@@ -2,7 +2,7 @@ require "test_helper"
 
 class InsightsHelperTest < ActionView::TestCase
   test "Reaction Time chart label shows misses and false starts separately" do
-    point = Insights::Series::Point.new(1, Date.current, 300, nil, nil, {}, nil, false, 2, 3)
+    point = Insights::Series::Point.new(1, Date.current, Time.current, 300, nil, nil, {}, nil, false, 2, 3)
     label = I18n.with_locale(:en) { point_label(point, Games::ReactionTimeStrategy.new) }
 
     assert_equal "300 ms (misses: 2; false starts: 3)", label

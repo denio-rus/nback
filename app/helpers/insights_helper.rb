@@ -30,6 +30,10 @@ module InsightsHelper
     unit == "count" ? formatted : "#{formatted} #{t("insights.units.#{unit}")}"
   end
 
+  def format_chart_time(time)
+    time.in_time_zone.strftime("%Y-%m-%d %H:%M")
+  end
+
   # The Reaction Time tooltip keeps misses and false starts distinct.
   def point_label(point, strategy)
     value = format_insight_value(point.metric, strategy.primary_unit)
@@ -48,6 +52,21 @@ module InsightsHelper
 
     t("insights.primary_with_secondary", primary: value, label: t("games.#{strategy.system_name}.ui.secondary_label"),
       secondary: format_insight_value(point.metric_secondary, strategy.secondary_unit))
+  end
+
+  # Include the recorded Check-in in the point's accessible tooltip; the linked
+  # session page remains the place for the complete breakdown.
+  def point_check_in_label(point)
+    return unless point.noted?
+
+    details = []
+    details << t("game_sessions.show.check_in_sleep", hours: format_number(point.sleep_hours)) if point.sleep_hours
+    if point.day_phase
+      details << t("game_sessions.show.check_in_day_phase", phase: t("check_ins.day_phases.#{point.day_phase}"))
+    end
+    flags = point.flags.select { |_key, value| value == true }.keys.map { |key| t("check_ins.flags.#{key}") }
+    details << t("game_sessions.show.check_in_flags", flags: flags.join(", ")) if flags.any?
+    [ t("game_sessions.show.check_in"), *details ].join(": ")
   end
 
   # "Play-throughs: 5, median 302 ms, range 300 to 304 ms"; with fewer than

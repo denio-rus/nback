@@ -99,6 +99,39 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     ], @strategy.analytics_points(result)
   end
 
+  test "analytics series contains reaction times and separate miss and false start markers" do
+    result = @strategy.handle_result(@setup, result_with(
+      "valid", "miss", "false_start", *Array.new(17, "valid")
+    ))
+    series = @strategy.analytics_series(result).index_by { |item| item[:metric] }
+
+    assert_equal 18, series.fetch("reaction_time")[:measurements].size
+    assert_equal [ { x: 2, value: 1 } ], series.fetch("misses")[:measurements]
+    assert_equal [ { x: 3, value: 1 } ], series.fetch("false_starts")[:measurements]
+  end
+
+  test "analytics series remains readable for legacy results without outcome fields" do
+    legacy = { "trials" => [
+      { "correct" => true, "rt_ms" => 280 },
+      { "correct" => false, "rt_ms" => nil },
+      { "correct" => false, "rt_ms" => 150 }
+    ] }
+    series = @strategy.analytics_series(legacy).index_by { |item| item[:metric] }
+
+    assert_equal [ { x: 1, value: 280 } ], series.fetch("reaction_time")[:measurements]
+    assert_equal [ { x: 2, value: 1 } ], series.fetch("misses")[:measurements]
+    assert_equal [ { x: 3, value: 1 } ], series.fetch("false_starts")[:measurements]
+  end
+
+  test "chart translations exist for every supported locale" do
+    I18n.available_locales.each do |locale|
+      %w[chart_title chart_hint chart_median chart_trial chart_miss chart_false_start chart_correct chart_misses chart_false_starts chart_x_axis history_title history_legend history_link history_hint history_time_axis].each do |key|
+        value = I18n.t("games.reaction_time.ui.#{key}", locale: locale, value: 250, n: 1)
+        refute_match(/translation missing/i, value, "#{locale}: #{key}")
+      end
+    end
+  end
+
   test "false starts are a distinct trial outcome and have no reaction time" do
     result = @strategy.handle_result(@setup, result_with(
       *Array.new(19, "valid"), "false_start"

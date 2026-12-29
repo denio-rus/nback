@@ -8,6 +8,11 @@
   <%= render "games/nback_results", metrics: strategy.result_metrics(game_session.result) %>
 <% elsif strategy.system_name == "adaptive_reaction_test" %>
   <%= render "games/adaptive_reaction_test_results", series: strategy.analytics_series(game_session.result) %>
+<% elsif strategy.system_name == "reaction_time" %>
+  <%= render "games/reaction_time_results", series: strategy.analytics_series(game_session.result) %>
+  <% if Current.user && trend_points.present? %>
+    <%= render "games/reaction_time_history", points: trend_points, strategy: strategy, game: game_session.game %>
+  <% end %>
 <% end %>
 
 <div class="mt-8 flex flex-col items-center gap-3">

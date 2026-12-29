@@ -1,16 +1,27 @@
 <%# A scatter chart of play-throughs. Each point is a link to its breakdown page.
     The group is told by the shape (circle or diamond), not only by the color.
-    locals: chart (id), x_kind (:date or :sleep), x_label, strategy, groups. %>
+    locals: chart (id), x_kind (:date, :datetime or :sleep), x_label, strategy, groups. %>
 <%
   width = InsightsHelper::CHART_WIDTH
   height = InsightsHelper::CHART_HEIGHT
   all_points = groups.flat_map { |group| group[:points] }
-  xs = all_points.map { |point| x_kind == :date ? point.played_on.jd : point.sleep_hours.to_f }
+  xs = all_points.map do |point|
+    case x_kind
+    when :date then point.played_on.jd
+    when :datetime then point.played_at.to_f
+    else point.sleep_hours.to_f
+    end
+  end
   ys = all_points.map(&:metric)
   x_pos = chart_scale(xs, width, padding: 56)
   y_pos = chart_scale(ys, height, padding: 28, invert: true)
   position = all_points.each_with_index.to_h { |point, index| [ point, [ x_pos[index], y_pos[index] ] ] }
-  low_x, high_x = x_kind == :date ? all_points.map(&:played_on).minmax.map(&:iso8601) : xs.minmax.map { |value| format_number(value) }
+  low_x, high_x =
+    case x_kind
+    when :date then all_points.map(&:played_on).minmax.map(&:iso8601)
+    when :datetime then all_points.map(&:played_at).minmax.map { |time| format_chart_time(time) }
+    else xs.minmax.map { |value| format_number(value) }
+    end
   low_y, high_y = ys.minmax.map { |value| format_number(value) }
 %>
 <svg data-chart="<%= chart %>" viewBox="0 0 <%= width %> <%= height + 36 %>" class="mt-3 w-full h-auto" role="group">
@@ -24,11 +35,19 @@
 
   <% groups.each do |group| %>
     <g data-group="<%= group[:name] %>">
+      <% if group[:shape] == :check_in && group[:points].size > 1 %>
+        <% line = group[:points].map { |point| position.fetch(point).join(",") }.join(" ") %>
+        <polyline data-trend-line points="<%= line %>" fill="none" class="stroke-accent" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <% end %>
       <% group[:points].each do |point| %>
         <% cx, cy = position.fetch(point) %>
+        <% context = point_check_in_label(point) %>
+        <% title = "#{x_kind == :datetime ? format_chart_time(point.played_at) : point.played_on.iso8601}: #{point_label(point, strategy)}" %>
+        <% title = "#{title} · #{context}" if context %>
         <a href="<%= game_session_path(point.session_id) %>" data-point>
-          <title><%= t("insights.show.point_title", date: point.played_on.iso8601, value: point_label(point, strategy)) %></title>
-          <% if group[:shape] == :diamond %>
+          <title><%= title %></title>
+          <% shape = group[:shape] == :check_in ? (point.noted? ? :circle : :diamond) : group[:shape] %>
+          <% if shape == :diamond %>
             <polygon points="<%= cx %>,<%= cy - 7 %> <%= cx + 7 %>,<%= cy %> <%= cx %>,<%= cy + 7 %> <%= cx - 7 %>,<%= cy %>" class="fill-ink-muted" />
           <% else %>
             <circle cx="<%= cx %>" cy="<%= cy %>" r="6" class="fill-accent" />

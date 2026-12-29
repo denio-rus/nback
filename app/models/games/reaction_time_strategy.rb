@@ -119,6 +119,35 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     ].reject { |point| point[:value].nil? }
   end
 
+  # Trial-level series use the trial number as x. Event series keep misses and
+  # false starts distinct without mixing their counts with reaction-time values.
+  def analytics_series(result)
+    list = trials(result)
+    [
+      {
+        metric: "reaction_time",
+        unit: "ms",
+        measurements: list.each_with_index.filter_map do |trial, index|
+          { x: index + 1, value: trial["rt_ms"] } if analytics_trial_outcome(trial) == "valid" && trial["rt_ms"].is_a?(Numeric)
+        end
+      },
+      {
+        metric: "misses",
+        unit: "count",
+        measurements: list.each_with_index.filter_map do |trial, index|
+          { x: index + 1, value: 1 } if analytics_trial_outcome(trial) == "miss"
+        end
+      },
+      {
+        metric: "false_starts",
+        unit: "count",
+        measurements: list.each_with_index.filter_map do |trial, index|
+          { x: index + 1, value: 1 } if analytics_trial_outcome(trial) == "false_start"
+        end
+      }
+    ]
+  end
+
   def trial_outcome(trial)
     case trial["outcome"]
     when "valid" then :correct
@@ -127,5 +156,14 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     else
       super
     end
+  end
+
+  private
+
+  def analytics_trial_outcome(trial)
+    return trial["outcome"] if trial["outcome"].present?
+    return "valid" if trial["correct"] == true
+
+    trial["rt_ms"].nil? ? "miss" : "false_start"
   end
 end

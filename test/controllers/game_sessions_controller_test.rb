@@ -168,7 +168,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     "nback" => "[data-nback-results]",
     "stroop_test" => "[data-condition-results]",
     "adaptive_reaction_test" => "[data-adaptive-phase-results]",
-    "reaction_time" => nil
+    "reaction_time" => "[data-reaction-time-results]"
   }.freeze
 
   def result_fragment = Nokogiri::HTML.fragment(JSON.parse(response.body)["html"])
@@ -210,6 +210,20 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal session.metric, session.result.dig("metrics", "hit_rate")
     hit_rate = result_fragment.css("[data-nback-results] dd").first.text.squish
     assert_includes hit_rate, "#{expected}%"
+  end
+
+  test "signed-in Reaction Time result includes the personal history chart and link" do
+    sign_in_as(@user)
+    game = Game.find_by!(system_name: "reaction_time")
+    GameSession.create!(game: game, user: @user, setup_game: {}, result: {}, metric: 300,
+                        metric_secondary: 0, played_at: 1.day.ago)
+    session = start_session_for(game)
+    submit(session, sample_result_for(session), game: game)
+
+    assert_response :ok
+    fragment = result_fragment
+    assert_not_empty fragment.css("[data-reaction-time-history] [data-history-point]")
+    assert_equal insight_path(game), fragment.at_css("[data-history-link]")["href"]
   end
 
   test "anonymous submit succeeds and the fragment has no link to the breakdown page" do
