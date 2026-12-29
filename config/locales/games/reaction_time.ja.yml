@@ -35,3 +35,4 @@ ja:
         history_link: "推移とテスト前のメモを見る →"
         history_hint: "各点は1回のテストを表します。横軸はテストの日付と時刻を示します。"
         history_time_axis: "時刻"
+        chart_x_axis: "試行"
