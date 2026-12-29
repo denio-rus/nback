@@ -168,7 +168,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     "nback" => "[data-nback-results]",
     "stroop_test" => "[data-condition-results]",
     "adaptive_reaction_test" => "[data-adaptive-phase-results]",
-    "reaction_time" => nil
+    "reaction_time" => "[data-reaction-time-results]"
   }.freeze
 
   def result_fragment = Nokogiri::HTML.fragment(JSON.parse(response.body)["html"])
