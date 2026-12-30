@@ -47,7 +47,14 @@ class Games::StroopTestStrategy < Games::BaseStrategy
     scored_trials = payload["trials"].each_with_index.map do |trial, index|
       stimulus = setup["sequence"][index]
       answer = trial["answer"]
-      correct = !answer.nil? && answer == stimulus["ink_color"]
+      outcome =
+        if answer.nil?
+          "miss"
+        elsif answer == stimulus["ink_color"]
+          "correct"
+        else
+          "incorrect"
+        end
 
       {
         "condition" => stimulus["condition"],
@@ -55,7 +62,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
         "ink_color" => stimulus["ink_color"],
         "answer" => answer,
         "rt_ms" => trial["rt_ms"],
-        "correct" => correct,
+        "outcome" => outcome,
         "phase" => nil
       }
     end
@@ -69,12 +76,12 @@ class Games::StroopTestStrategy < Games::BaseStrategy
   end
 
   def primary_metric(result)
-    Games::Stats.median(trials(result).select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
+    Games::Stats.median(trials(result).select { |trial| trial["outcome"] == "correct" }.map { |trial| trial["rt_ms"] })
   end
 
   def secondary_metric(result)
     list = trials(result)
-    list.count { |trial| trial["correct"] == false }.to_f if list.any?
+    list.count { |trial| trial["outcome"] != "correct" }.to_f if list.any?
   end
 
   def condition_metrics(result)
@@ -242,7 +249,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
   def calculate_condition_metrics(scored_trials)
     CONDITIONS.index_with do |condition|
       group = scored_trials.select { |trial| trial["condition"] == condition }
-      correct = group.select { |trial| trial["correct"] }
+      correct = group.select { |trial| trial["outcome"] == "correct" }
       {
         "trials" => group.size,
         "correct_responses" => correct.size,
