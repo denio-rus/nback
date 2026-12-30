@@ -21,6 +21,10 @@ Stop and ask the owner when encountering:
 
 Do not silently make assumptions or bypass constraints. Resolve routine implementation details independently.
 
+## Test design
+
+When designing or changing a test's in-progress UI, follow the feedback and progress principles in `.cline/skills/game-creator/SKILL.md`.
+
 ## Testing
 
 Follow `docs/development/test-strategy.md` for testing principles, TDD, test selection, and verification commands.

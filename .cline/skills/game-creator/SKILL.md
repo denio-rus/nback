@@ -89,6 +89,16 @@ The browser sends the common submission envelope (`session_id` plus `submission`
 
 Keep game-specific rules and metric meaning in the game's strategy. Do not add game-specific branching to BaseStrategy, the registry, or Insights just to accommodate one game.
 
+## 5. Feedback and progress during a test
+
+Do not reveal performance feedback while a test is in progress. This includes correct/incorrect counts, accuracy, scores, and other indicators that could influence the participant's strategy.
+
+Neutral progress information is allowed when it helps the participant understand how much of the test remains. Choose a representation that follows the test's natural structure, such as stimuli, attempts, intervals, or elapsed time. The exact presentation may differ between tests.
+
+Do not expose information that could help participants predict upcoming stimuli or infer hidden test structure, including a fixed target count.
+
+Show performance results only after the test is completed.
+
 ## 5. Implement the browser game
 
 Complete the generated partial and Stimulus controller.
