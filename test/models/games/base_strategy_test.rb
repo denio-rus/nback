@@ -108,7 +108,7 @@ class BaseStrategyTest < ActiveSupport::TestCase
     result = @strategy.handle_result(@setup, { "score" => 1, "format" => 99 })
 
     assert_equal Games::BaseStrategy::FORMAT, result["format"]
-    assert_equal 2, Games::BaseStrategy::FORMAT
+    assert_equal 1, Games::BaseStrategy::FORMAT
   end
 
   test "trial_outcome is correct, wrong or miss" do
