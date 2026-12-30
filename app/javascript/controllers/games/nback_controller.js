@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import { t, createTimers, submitResult, resultHtml } from "controllers/games/base"
 
 export default class extends Controller {
-  static targets = ["stimulus", "status", "startBtn", "matchBtn", "hits", "misses", "falseAlarms", "liveStats", "serverResult"]
+  static targets = ["stimulus", "status", "startBtn", "matchBtn", "progress", "progressFill", "serverResult"]
   static values = {
     submitUrl: String,
     messages: Object,
@@ -25,9 +25,6 @@ export default class extends Controller {
 
   resetGame() {
     this.currentIndex = 0
-    this.hitCount = 0
-    this.missCount = 0
-    this.falseAlarmCount = 0
     this.trials = []
     this.isGameActive = false
     this.isTrialActive = false
@@ -37,9 +34,9 @@ export default class extends Controller {
     this.startBtnTarget.disabled = false
     this.matchBtnTarget.hidden = true
     this.matchBtnTarget.disabled = true
-    this.liveStatsTarget.hidden = false
+    this.progressTarget.hidden = true
+    this.updateProgress(0)
     this.serverResultTarget.innerHTML = ""
-    this.updateStats()
   }
 
   start() {
@@ -48,6 +45,7 @@ export default class extends Controller {
     this.startBtnTarget.hidden = true
     this.matchBtnTarget.hidden = false
     this.matchBtnTarget.disabled = true
+    this.progressTarget.hidden = false
     this.statusTarget.textContent = this.message("started")
     this.timers.set(() => this.showNextStimulus(), 1200)
   }
@@ -77,6 +75,7 @@ export default class extends Controller {
       this.stimulusTarget.textContent = "?"
       this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-accent")
       this.currentIndex++
+      this.updateProgress(this.currentIndex)
       this.showNextStimulus()
     }, this.stimulusDurationValue)
   }
