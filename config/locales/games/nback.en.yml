@@ -11,7 +11,6 @@ en:
         match: "Match"
         started: "The test has started..."
         progress: "Test progress"
-        progress: "Test progress"
         hits: "Hits"
         misses: "Misses"
         false_alarms: "False alarms"
