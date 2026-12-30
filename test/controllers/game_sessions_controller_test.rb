@@ -77,7 +77,11 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     submit(session, valid_result(session))
 
     assert_in_delta 100.0, session.reload.metric, 0.01
-    assert_in_delta (1.0 / 38 * 100).round(1), session.metric_secondary, 0.01
+    non_target_trials = session.setup_game["sequence"].size - session.setup_game["sequence"].each_index.count do |index|
+      index >= session.setup_game["n"] &&
+        session.setup_game["sequence"][index] == session.setup_game["sequence"][index - session.setup_game["n"]]
+    end
+    assert_in_delta (1.0 / non_target_trials * 100).round(1), session.metric_secondary, 0.01
   end
 
   test "submit_result rejects an impossible result with 422 and stores nothing" do
