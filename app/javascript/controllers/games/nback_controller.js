@@ -7,7 +7,6 @@ export default class extends Controller {
     submitUrl: String,
     messages: Object,
     completionMessage: String,
-    n: Number,
     stimulusDuration: Number,
     sequence: Array
   }
@@ -29,7 +28,6 @@ export default class extends Controller {
     this.isGameActive = false
     this.isTrialActive = false
     this.hasAnswered = false
-    this.expectedMatch = false
     this.startBtnTarget.hidden = false
     this.startBtnTarget.disabled = false
     this.matchBtnTarget.hidden = true
@@ -58,8 +56,6 @@ export default class extends Controller {
 
     this.hasAnswered = false
     const current = this.sequenceValue[this.currentIndex]
-    const previous = this.sequenceValue[this.currentIndex - this.nValue]
-    this.expectedMatch = this.currentIndex >= this.nValue && current === previous
     this.isTrialActive = true
     this.matchBtnTarget.disabled = false
 
