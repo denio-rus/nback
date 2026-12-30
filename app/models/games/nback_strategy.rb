@@ -42,7 +42,11 @@ class Games::NbackStrategy < Games::BaseStrategy
       target = target?(setup["sequence"], index)
       {
         "rt_ms" => nil,
-        "correct" => trial["pressed"] == target,
+        "outcome" => if target
+          trial["pressed"] ? "hit" : "miss"
+        else
+          trial["pressed"] ? "false_alarm" : "correct_rejection"
+        end,
         "phase" => nil,
         "pressed" => trial["pressed"],
         "target" => target
@@ -71,13 +75,6 @@ class Games::NbackStrategy < Games::BaseStrategy
       { metric: "target_trials", value: metrics["target_trials"], unit: "count" },
       { metric: "non_target_trials", value: metrics["non_target_trials"], unit: "count" }
     ].reject { |point| point[:value].nil? }
-  end
-
-  # No response on a target is a miss; a response on a non-target is a false alarm.
-  def trial_outcome(trial)
-    return :correct if trial["correct"] == true
-
-    trial["pressed"] ? :wrong : :miss
   end
 
   private
@@ -117,9 +114,9 @@ class Games::NbackStrategy < Games::BaseStrategy
   def calculate_metrics(scored_trials)
     targets = scored_trials.select { |trial| trial["target"] }
     non_targets = scored_trials.reject { |trial| trial["target"] }
-    hits = targets.count { |trial| trial["pressed"] }
+    hits = targets.count { |trial| trial["outcome"] == "hit" }
     misses = targets.size - hits
-    false_alarms = non_targets.count { |trial| trial["pressed"] }
+    false_alarms = non_targets.count { |trial| trial["outcome"] == "false_alarm" }
 
     {
       "target_trials" => targets.size,
