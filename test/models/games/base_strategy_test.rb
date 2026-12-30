@@ -42,7 +42,7 @@ class BaseStrategyTest < ActiveSupport::TestCase
   test "permit drops unknown trial keys" do
     result = @strategy.permit({ "trials" => [ trial("hack" => 1) ] })
 
-    assert_equal [ trial ], result["trials"]
+    assert_equal [ trial.except("outcome") ], result["trials"]
   end
 
   test "permit keeps extra_trial_keys" do
