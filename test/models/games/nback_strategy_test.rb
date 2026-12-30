@@ -119,7 +119,7 @@ class Games::NbackStrategyTest < ActiveSupport::TestCase
       "hit_rate" => 0,
       "false_alarms" => 0
     )
-    raw["trials"].each { |trial| trial["correct"] = true }
+    raw["trials"].each { |trial| trial["outcome"] = "miss" }
 
     result = @strategy.handle_result(FIXED_SETUP, raw)
     metrics = @strategy.result_metrics(result)
