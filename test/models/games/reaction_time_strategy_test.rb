@@ -192,6 +192,6 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_equal 0, result["misses"]
     assert_equal 0, result["false_starts"]
     assert_not result["trials"][0].key?("hack")
-    assert_equal 1, result["format"]
+    assert_equal 2, result["format"]
   end
 end
