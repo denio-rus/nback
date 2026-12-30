@@ -78,14 +78,14 @@ class Games::AdaptiveReactionTestStrategyTest < ActiveSupport::TestCase
     answers = right_answers.map { |t| t.merge("pressed" => "a") }
     trials = @strategy.score(FIXED_SETUP, { "trials" => answers })[:trials]
 
-    assert_equal [ true, false, false, true, true, false ], trials.map { |t| t["outcome"] == "correct" }
+    assert_equal [ "correct", "incorrect", "incorrect", "correct", "correct", "incorrect" ], trials.map { |t| t["outcome"] }
   end
 
   test "a missed stimulus is an error without a time" do
     answers = right_answers.tap { |list| list[0] = trial(1, "red", nil) }
     first = @strategy.score(FIXED_SETUP, { "trials" => answers })[:trials].first
 
-    assert_equal false, first["outcome"] == "correct"
+    assert_equal "miss", first["outcome"]
     assert_nil first["rt_ms"]
   end
 
@@ -93,7 +93,7 @@ class Games::AdaptiveReactionTestStrategyTest < ActiveSupport::TestCase
     forged = right_answers.map { |t| t.merge("pressed" => "a", "outcome" => "correct") }
     result = @strategy.handle_result(FIXED_SETUP, { "trials" => forged })
 
-    assert_equal [ true, false, false, true, true, false ], result["trials"].map { |t| t["outcome"] == "correct" }
+    assert_equal [ "correct", "incorrect", "incorrect", "correct", "correct", "incorrect" ], result["trials"].map { |t| t["outcome"] }
     assert_equal 3.0, @strategy.secondary_metric(result)
   end
 
