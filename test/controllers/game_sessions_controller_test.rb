@@ -19,7 +19,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     n = session.setup_game["n"]
     trials = sequence.each_index.map do |index|
       match = index >= n && sequence[index] == sequence[index - n]
-      { rt_ms: nil, correct: true, phase: nil, pressed: index.zero? ? true : match }
+      { rt_ms: nil, phase: nil, pressed: index.zero? ? true : match }
     end
     { trials: trials }
   end
@@ -101,7 +101,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :conflict
     kept = session.reload.result
-    assert_equal 49, kept["trials"].count { |trial| trial["correct"] }
+    assert_equal 49, kept["trials"].count { |trial| trial["outcome"] == "hit" }
     assert_equal 100.0, kept.dig("metrics", "hit_rate")
     assert_equal 1, kept.dig("metrics", "false_alarms")
   end
