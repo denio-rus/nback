@@ -39,12 +39,14 @@
     <% end %>
     <% misses.each do |measurement| %>
       <% cx = x_pos[all_x.index(measurement[:x])] %>
+      <% next unless cx %>
       <path data-trial-miss="<%= measurement[:x] %>" d="M <%= cx - 5 %> <%= height - 27 %> l 10 10 m -10 0 l 10 -10" class="stroke-warning" stroke-width="2">
         <title><%= t("games.reaction_time.ui.chart_miss", n: measurement[:x]) %></title>
       </path>
     <% end %>
     <% false_starts.each do |measurement| %>
       <% cx = x_pos[all_x.index(measurement[:x])] %>
+      <% next unless cx %>
       <rect data-trial-false-start="<%= measurement[:x] %>" x="<%= cx - 5 %>" y="<%= height - 16 %>" width="10" height="10" class="fill-danger">
         <title><%= t("games.reaction_time.ui.chart_false_start", n: measurement[:x]) %></title>
       </rect>

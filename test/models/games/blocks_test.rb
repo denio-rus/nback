@@ -1,8 +1,8 @@
 require "test_helper"
 
 class Games::BlocksTest < ActiveSupport::TestCase
-  def trial(rt_ms: 300, correct: true, phase: nil)
-    { "rt_ms" => rt_ms, "correct" => correct, "phase" => phase }
+  def trial(rt_ms: 300, outcome: "correct", phase: nil)
+    { "rt_ms" => rt_ms, "outcome" => outcome, "phase" => phase }
   end
 
   test "5 blocks for 100 trials" do
@@ -60,22 +60,22 @@ class Games::BlocksTest < ActiveSupport::TestCase
   end
 
   test "median ignores nil rt and wrong answers" do
-    trials = [ trial(rt_ms: 100), trial(rt_ms: 300), trial(rt_ms: nil, correct: false),
-               trial(rt_ms: 9000, correct: false), trial(rt_ms: nil) ]
+    trials = [ trial(rt_ms: 100), trial(rt_ms: 300), trial(rt_ms: nil, outcome: "incorrect"),
+               trial(rt_ms: 9000, outcome: "incorrect"), trial(rt_ms: nil) ]
     blocks = Games::Blocks.call(trials, phases: [ nil ])
 
     assert_equal 200.0, blocks.first.median_rt_ms
   end
 
   test "error_rate counts wrong answers including ones without rt" do
-    trials = [ trial, trial, trial(rt_ms: nil, correct: false), trial(rt_ms: 500, correct: false) ]
+    trials = [ trial, trial, trial(rt_ms: nil, outcome: "incorrect"), trial(rt_ms: 500, outcome: "incorrect") ]
     blocks = Games::Blocks.call(trials, phases: [ nil ])
 
     assert_equal 0.5, blocks.first.error_rate
   end
 
   test "all wrong gives nil median" do
-    trials = Array.new(10) { trial(correct: false) }
+    trials = Array.new(10) { trial(outcome: "incorrect") }
     blocks = Games::Blocks.call(trials)
 
     assert(blocks.all? { |block| block.median_rt_ms.nil? })

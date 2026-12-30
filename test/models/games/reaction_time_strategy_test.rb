@@ -110,13 +110,13 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_equal [ { x: 3, value: 1 } ], series.fetch("false_starts")[:measurements]
   end
 
-  test "analytics series remains readable for legacy results without outcome fields" do
-    legacy = { "trials" => [
-      { "correct" => true, "rt_ms" => 280 },
-      { "correct" => false, "rt_ms" => nil },
-      { "correct" => false, "rt_ms" => 150 }
+  test "analytics series reads semantic trial outcomes" do
+    result = { "trials" => [
+      { "outcome" => "valid", "rt_ms" => 280 },
+      { "outcome" => "miss", "rt_ms" => nil },
+      { "outcome" => "false_start", "rt_ms" => nil }
     ] }
-    series = @strategy.analytics_series(legacy).index_by { |item| item[:metric] }
+    series = @strategy.analytics_series(result).index_by { |item| item[:metric] }
 
     assert_equal [ { x: 1, value: 280 } ], series.fetch("reaction_time")[:measurements]
     assert_equal [ { x: 2, value: 1 } ], series.fetch("misses")[:measurements]
@@ -179,7 +179,6 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_equal 1, score["misses"]
     assert_equal 2, score["false_starts"]
     assert_equal [ "miss", "false_start", "false_start" ], score["trials"].last(3).map { |item| item["outcome"] }
-    assert_equal [ false, false, false ], score["trials"].last(3).map { |item| item["correct"] }
   end
 
   test "handle_result drops unknown keys and does not trust client aggregates" do

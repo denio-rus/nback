@@ -19,7 +19,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     n = session.setup_game["n"]
     trials = sequence.each_index.map do |index|
       match = index >= n && sequence[index] == sequence[index - n]
-      { rt_ms: nil, correct: true, phase: nil, pressed: index.zero? ? true : match }
+      { rt_ms: nil, phase: nil, pressed: index.zero? ? true : match }
     end
     { trials: trials }
   end
@@ -67,7 +67,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     stored = session.reload.result
     assert_equal %w[format metrics trials], stored.keys.sort
     assert_equal 1, stored["format"]
-    assert_equal [ false ], stored["trials"].first(1).map { |trial| trial["correct"] }
+    assert_equal [ "false_alarm" ], stored["trials"].first(1).map { |trial| trial["outcome"] }
     assert_not stored.key?("evil")
     assert_not_nil session.played_at
   end
@@ -101,7 +101,11 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :conflict
     kept = session.reload.result
-    assert_equal 49, kept["trials"].count { |trial| trial["correct"] }
+    expected_hits = session.setup_game["sequence"].each_index.count do |index|
+      index >= session.setup_game["n"] &&
+        session.setup_game["sequence"][index] == session.setup_game["sequence"][index - session.setup_game["n"]]
+    end
+    assert_equal expected_hits, kept["trials"].count { |trial| trial["outcome"] == "hit" }
     assert_equal 100.0, kept.dig("metrics", "hit_rate")
     assert_equal 1, kept.dig("metrics", "false_alarms")
   end

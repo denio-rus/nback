@@ -38,14 +38,19 @@ module Games::Blocks
 
   # Median response time of correct answers that have a numeric time.
   def self.median_rt(trials)
-    times = trials.select { |trial| trial["correct"] == true && trial["rt_ms"].is_a?(Numeric) }
+    times = trials.select do |trial|
+      %w[correct hit correct_rejection valid].include?(trial["outcome"]) && trial["rt_ms"].is_a?(Numeric)
+    end
     Games::Stats.median(times.map { |trial| trial["rt_ms"] })
   end
 
   def self.error_rate(trials)
     return nil if trials.empty?
 
-    trials.count { |trial| trial["correct"] == false }.fdiv(trials.size)
+    errors = trials.count do |trial|
+      %w[incorrect false_alarm false_start miss].include?(trial["outcome"])
+    end
+    errors.fdiv(trials.size)
   end
 
   private_class_method :by_phase, :equal_parts, :build, :median_rt, :error_rate

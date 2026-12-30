@@ -113,13 +113,13 @@ class Games::NbackStrategyTest < ActiveSupport::TestCase
     assert_equal 1, @strategy.result_metrics(result)["false_alarms"]
   end
 
-  test "client-supplied correctness and aggregate metrics cannot change server scoring" do
+  test "client-supplied outcomes and aggregate metrics cannot change server scoring" do
     raw = answers(*Array.new(50, true)).merge(
       "metrics" => { "hit_rate" => 0, "false_alarm_rate" => 0 },
       "hit_rate" => 0,
       "false_alarms" => 0
     )
-    raw["trials"].each { |trial| trial["correct"] = true }
+    raw["trials"].each { |trial| trial["outcome"] = "miss" }
 
     result = @strategy.handle_result(FIXED_SETUP, raw)
     metrics = @strategy.result_metrics(result)

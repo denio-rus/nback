@@ -76,7 +76,6 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
       {
         "outcome" => outcome,
         "rt_ms" => outcome == "valid" ? response - signal_onset : nil,
-        "correct" => outcome == "valid",
         "phase" => nil
       }
     end
@@ -90,24 +89,15 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
 
   def primary_metric(result)
     list = trials(result)
-    if list.any? { |trial| trial.key?("outcome") }
-      Games::Stats.median(list.select { |trial| trial["outcome"] == "valid" }.map { |trial| trial["rt_ms"] })
-    else
-      # Keep previously stored reaction_time@1 sessions readable.
-      Games::Stats.median(list.select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
-    end
+    Games::Stats.median(list.select { |trial| trial["outcome"] == "valid" }.map { |trial| trial["rt_ms"] })
   end
 
-  # Kept as the legacy single secondary scalar for existing session summaries.
+  # Secondary scalar retained for the session summary.
   def secondary_metric(result)
     list = trials(result)
     return if list.empty?
 
-    if list.any? { |trial| trial.key?("outcome") }
-      list.count { |trial| %w[miss false_start].include?(trial["outcome"]) }.to_f
-    else
-      list.count { |trial| trial["correct"] == false && !trial["rt_ms"].nil? }.to_f
-    end
+    list.count { |trial| %w[miss false_start].include?(trial["outcome"]) }.to_f
   end
 
   # ADR 0001: expose each session-level scalar as an independent analytics point.
@@ -148,22 +138,9 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     ]
   end
 
-  def trial_outcome(trial)
-    case trial["outcome"]
-    when "valid" then :correct
-    when "miss" then :miss
-    when "false_start" then :wrong
-    else
-      super
-    end
-  end
-
   private
 
   def analytics_trial_outcome(trial)
-    return trial["outcome"] if trial["outcome"].present?
-    return "valid" if trial["correct"] == true
-
-    trial["rt_ms"].nil? ? "miss" : "false_start"
+    trial["outcome"]
   end
 end

@@ -88,7 +88,7 @@ class AdaptiveReactionTestGameTest < ApplicationSystemTestCase
     assert_equal [ 1, 2, 3 ], trials.map { |trial| trial["phase"] }.uniq
     assert_equal "a", trials.first["pressed"]
     assert_kind_of Integer, trials.first["rt_ms"]
-    assert(trials.drop(1).all? { |trial| trial["pressed"].nil? && trial["correct"] == false })
+    assert(trials.drop(1).all? { |trial| trial["pressed"].nil? && trial["outcome"] == "miss" })
   end
 
   test "the server-rendered phase table appears when the test ends" do

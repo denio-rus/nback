@@ -171,7 +171,7 @@ The persisted setup is essential: it is the reference against which the server v
 
 ### 6.1. Result Submission Contract
 
-The browser submits trial-level data, not an authoritative final score. The strategy filters the payload and recomputes deterministic values. The stored result includes a format version so readers can distinguish the result layout used at the time it was created.
+The browser submits trial-level data, not an authoritative final score. The strategy filters the payload and recomputes deterministic values. The stored result includes a format version for the current result layout. Each scored trial has `rt_ms`, `outcome`, and `phase`, plus strategy-specific fields. The server derives `outcome`; it is never accepted from the browser.
 
 Changes to setup structure, trial fields, scoring, or result format can affect:
 - the browser/server contract;

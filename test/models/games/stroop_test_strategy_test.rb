@@ -95,7 +95,7 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
   test "server derives condition, stimulus and correctness from stored setup" do
     raw = @payload.deep_dup
     raw["trials"][0]["answer"] = "red"
-    raw["trials"][0]["correct"] = true
+    raw["trials"][0]["outcome"] = "incorrect"
     raw["trials"][0]["condition"] = "neutral"
     result = @strategy.handle_result(@setup, raw)
     stimulus = @setup["sequence"][0]
@@ -104,7 +104,7 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     assert_equal stimulus["condition"], scored["condition"]
     assert_equal stimulus["word"], scored["word"]
     assert_equal stimulus["ink_color"], scored["ink_color"]
-    assert_equal("red" == stimulus["ink_color"], scored["correct"])
+    assert_equal("red" == stimulus["ink_color"], scored["outcome"] === "correct")
     refute scored.key?("client_condition")
   end
 
@@ -114,9 +114,9 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
     raw["trials"][1] = { "answer" => nil, "rt_ms" => nil }
     result = @strategy.handle_result(@setup, raw)
 
-    assert_equal false, result["trials"][0]["correct"]
+    assert_equal "incorrect", result["trials"][0]["outcome"]
     assert_not_nil result["trials"][0]["rt_ms"]
-    assert_equal false, result["trials"][1]["correct"]
+    assert_equal "miss", result["trials"][1]["outcome"]
     assert_nil result["trials"][1]["rt_ms"]
     assert_nil result["trials"][1]["answer"]
     assert_equal 1, result["condition_metrics"].values.sum { |metrics| metrics["incorrect_responses"] }

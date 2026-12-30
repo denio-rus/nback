@@ -20,7 +20,7 @@ class BaseStrategyTest < ActiveSupport::TestCase
   end
 
   def trial(overrides = {})
-    { "rt_ms" => 250, "correct" => true, "phase" => 1 }.merge(overrides)
+    { "rt_ms" => 250, "outcome" => "correct", "phase" => 1 }.merge(overrides)
   end
 
   test "categories are the five agreed keys" do
@@ -42,7 +42,7 @@ class BaseStrategyTest < ActiveSupport::TestCase
   test "permit drops unknown trial keys" do
     result = @strategy.permit({ "trials" => [ trial("hack" => 1) ] })
 
-    assert_equal [ trial ], result["trials"]
+    assert_equal [ trial.except("outcome") ], result["trials"]
   end
 
   test "permit keeps extra_trial_keys" do
@@ -113,8 +113,8 @@ class BaseStrategyTest < ActiveSupport::TestCase
 
   test "trial_outcome is correct, wrong or miss" do
     assert_equal :correct, @strategy.trial_outcome(trial)
-    assert_equal :wrong, @strategy.trial_outcome(trial("correct" => false))
-    assert_equal :miss, @strategy.trial_outcome(trial("correct" => false, "rt_ms" => nil))
+    assert_equal :wrong, @strategy.trial_outcome(trial("outcome" => "incorrect"))
+    assert_equal :miss, @strategy.trial_outcome(trial("outcome" => "miss", "rt_ms" => nil))
   end
 
   test "system_name is derived from the class name" do

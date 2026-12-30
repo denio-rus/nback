@@ -26,7 +26,7 @@ class LocaleSmokeTest < ActionDispatch::IntegrationTest
   end
 
   def finished_session
-    trials = Array.new(12) { |i| { "rt_ms" => 250 + i, "correct" => true, "phase" => nil } }
+    trials = Array.new(12) { |i| { "rt_ms" => 250 + i, "outcome" => "correct", "phase" => nil } }
     GameSession.create!(game: @game, user: users(:one), setup_game: @game.game_strategy.setup_game,
                         result: { "format" => 1, "trials" => trials }, played_at: Time.current,
                         metric: 255.5, metric_secondary: 0)

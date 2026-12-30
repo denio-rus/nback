@@ -10,8 +10,8 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     @user = users(:one)
   end
 
-  def trial(rt_ms, correct: !rt_ms.nil?, **extra)
-    { "rt_ms" => rt_ms, "correct" => correct, "phase" => nil }.merge(extra.stringify_keys)
+  def trial(rt_ms, outcome: (rt_ms.nil? ? "miss" : "valid"), **extra)
+    { "rt_ms" => rt_ms, "outcome" => outcome, "phase" => nil }.merge(extra.stringify_keys)
   end
 
   def finished_session(trials: nil, result: nil, game: @game, user: @user, check_in: nil, played_at: Time.current, **metrics)
@@ -39,10 +39,10 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     sign_in_as(@user)
     result = {
       "format" => 1,
-      "trials" => Array.new(17) { { "outcome" => "valid", "rt_ms" => 255, "correct" => true } } +
-        [ { "outcome" => "miss", "rt_ms" => nil, "correct" => false },
-          { "outcome" => "false_start", "rt_ms" => nil, "correct" => false },
-          { "outcome" => "valid", "rt_ms" => 255, "correct" => true } ],
+      "trials" => Array.new(17) { { "outcome" => "valid", "rt_ms" => 255 } } +
+        [ { "outcome" => "miss", "rt_ms" => nil },
+          { "outcome" => "false_start", "rt_ms" => nil },
+          { "outcome" => "valid", "rt_ms" => 255 } ],
       "misses" => 1,
       "false_starts" => 1
     }
@@ -154,17 +154,17 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     assert_select "[data-trial]", 9
   end
 
-  test "legacy Reaction Time trials remain visible" do
+  test "semantic Reaction Time outcomes remain visible" do
     sign_in_as(@user)
-    get game_session_path(finished_session(trials: [ trial(300), trial(400, correct: false), trial(nil) ]))
+    get game_session_path(finished_session(trials: [ trial(300), trial(400, outcome: "false_start"), trial(nil) ]))
 
-    assert_equal "300 ms (errors: 1)", metric_text
+    assert_equal "300 ms (errors: 2)", metric_text
     assert_equal %w[correct wrong miss], css_select("[data-trial]").map { |node| node["data-trial"] }
   end
 
   test "100 trials show 5 blocks" do
     sign_in_as(@user)
-    trials = Array.new(100) { |i| trial(300, correct: i >= 20 || i.odd?) }
+    trials = Array.new(100) { |i| trial(300, outcome: (i >= 20 || i.odd? ? "valid" : "false_start")) }
     get game_session_path(finished_session(trials: trials))
 
     assert_equal 5, block_texts.size
@@ -175,7 +175,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
   test "strip uses a circle for right, a square for wrong and a dash for a miss" do
     sign_in_as(@user)
-    get game_session_path(finished_session(trials: [ trial(300), trial(400, correct: false), trial(nil) ]))
+    get game_session_path(finished_session(trials: [ trial(300), trial(400, outcome: "false_start"), trial(nil) ]))
 
     assert_equal %w[correct wrong miss], css_select("[data-trial]").map { |node| node["data-trial"] }
     assert_select "[data-trial=correct] circle.fill-success", 1
@@ -214,7 +214,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     sign_in_as(@user)
     adaptive = Game.find_by!(system_name: "adaptive_reaction_test")
     trials = [ [ 1, 300 ], [ 1, 340 ], [ 2, 450 ], [ 2, 470 ], [ 3, 320 ], [ 3, 330 ] ].map do |phase, rt|
-      trial(rt, phase: phase, shown: "red", pressed: "a")
+      trial(rt, outcome: "correct", phase: phase, shown: "red", pressed: "a")
     end
     get game_session_path(finished_session(trials: trials, game: adaptive))
 
@@ -250,7 +250,8 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     test "page has no evaluative words in #{locale}" do
       sign_in_as(@user)
       Game.where(system_name: Games::Registry.system_names).find_each do |game|
-        trials = Array.new(30) { |i| trial(200 + i, correct: i % 4 != 0, phase: game.game_strategy.phases.first) }
+        outcomes = game.system_name == "reaction_time" ? %w[valid false_start] : %w[correct incorrect]
+        trials = Array.new(30) { |i| trial(200 + i, outcome: (i % 4 != 0 ? outcomes.first : outcomes.last), phase: game.game_strategy.phases.first) }
         check_in = @user.check_ins.create!(sleep_hours: 5, day_phase: "night", flags: { "alcohol" => true })
         get game_session_path(finished_session(trials: trials, game: game, check_in: check_in), locale: locale)
 
