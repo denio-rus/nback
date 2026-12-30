@@ -30,6 +30,9 @@ export default class extends Controller {
     this.isTrialActive = false
     this.hasAnswered = false
     this.expectedMatch = false
+    if (this.feedbackTimer) this.timers.clear(this.feedbackTimer)
+    this.feedbackTimer = null
+    this.stimulusTarget.classList.remove("!bg-success", "!bg-danger")
     this.startBtnTarget.hidden = false
     this.startBtnTarget.disabled = false
     this.matchBtnTarget.hidden = true
@@ -57,6 +60,8 @@ export default class extends Controller {
     }
 
     this.hasAnswered = false
+    if (this.feedbackTimer) this.timers.clear(this.feedbackTimer)
+    this.feedbackTimer = null
     this.stimulusTarget.classList.remove("!bg-success", "!bg-danger")
     const current = this.sequenceValue[this.currentIndex]
     this.expectedMatch = this.currentIndex >= this.nValue &&
@@ -72,7 +77,6 @@ export default class extends Controller {
     this.timers.set(() => {
       this.isTrialActive = false
       this.matchBtnTarget.disabled = true
-      if (this.expectedMatch && !this.hasAnswered) this.flash("!bg-danger")
       this.recordTrial()
       this.stimulusTarget.textContent = "?"
       this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-accent")
@@ -96,7 +100,11 @@ export default class extends Controller {
   flash(colorClass) {
     this.stimulusTarget.classList.remove("!bg-success", "!bg-danger")
     this.stimulusTarget.classList.add(colorClass)
-    this.timers.set(() => this.stimulusTarget.classList.remove(colorClass), 300)
+    if (this.feedbackTimer) this.timers.clear(this.feedbackTimer)
+    this.feedbackTimer = this.timers.set(() => {
+      this.stimulusTarget.classList.remove(colorClass)
+      this.feedbackTimer = null
+    }, 300)
   }
 
   finish() {
