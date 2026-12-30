@@ -67,7 +67,7 @@ export default class extends Controller {
     this.timers.set(() => {
       this.isTrialActive = false
       this.matchBtnTarget.disabled = true
-      this.checkIfMissed()
+      this.recordTrial()
       this.stimulusTarget.textContent = "?"
       this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-accent")
       this.currentIndex++
@@ -78,10 +78,6 @@ export default class extends Controller {
 
   recordTrial() {
     this.trials.push({ pressed: this.hasAnswered })
-  }
-
-  checkIfMissed() {
-    this.recordTrial()
   }
 
   match() {
