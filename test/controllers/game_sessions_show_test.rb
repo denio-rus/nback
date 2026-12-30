@@ -39,9 +39,9 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     sign_in_as(@user)
     result = {
       "format" => 2,
-      "trials" => Array.new(17) { { "outcome" => "valid", "rt_ms" => 255, "outcome" => "valid" } } +
-        [ { "outcome" => "miss", "rt_ms" => nil, "outcome" => "miss" },
-          { "outcome" => "false_start", "rt_ms" => nil, "outcome" => "miss" },
+      "trials" => Array.new(17) { { "outcome" => "valid", "rt_ms" => 255 } } +
+        [ { "outcome" => "miss", "rt_ms" => nil },
+          { "outcome" => "false_start", "rt_ms" => nil },
           { "outcome" => "valid", "rt_ms" => 255, "outcome" => "valid" } ],
       "misses" => 1,
       "false_starts" => 1
@@ -164,7 +164,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
   test "100 trials show 5 blocks" do
     sign_in_as(@user)
-    trials = Array.new(100) { |i| trial(300, correct: i >= 20 || i.odd?) }
+    trials = Array.new(100) { |i| trial(300, outcome: (i >= 20 || i.odd? ? "correct" : "incorrect")) }
     get game_session_path(finished_session(trials: trials))
 
     assert_equal 5, block_texts.size
