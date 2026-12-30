@@ -2,7 +2,7 @@ fr:
   games:
     nback:
       title: "N-Back"
-      description: "Répondez uniquement lorsque le chiffre actuel est identique à celui présenté deux positions plus tôt. Le test comporte 50 stimuli, dont 12 cibles."
+      description: "Une tâche de 50 stimuli. Répondez uniquement lorsque le chiffre actuel est identique à celui présenté deux positions plus tôt."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Appuyez sur « Correspond » uniquement si le chiffre actuel est identique à celui présenté deux stimuli plus tôt. Les deux premiers stimuli ne peuvent pas être des cibles."
@@ -10,6 +10,7 @@ fr:
         start: "Démarrer"
         match: "Correspond"
         started: "Le test a commencé..."
+        progress: "Progression du test"
         hits: "Détections"
         misses: "Omissions"
         false_alarms: "Fausses alarmes"
