@@ -114,7 +114,7 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     legacy = { "trials" => [
       { "outcome" => "valid", "rt_ms" => 280 },
       { "outcome" => "miss", "rt_ms" => nil },
-      { "outcome" => "miss", "rt_ms" => 150 }
+      { "outcome" => "false_start", "rt_ms" => nil }
     ] }
     series = @strategy.analytics_series(legacy).index_by { |item| item[:metric] }
 
@@ -179,7 +179,6 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
     assert_equal 1, score["misses"]
     assert_equal 2, score["false_starts"]
     assert_equal [ "miss", "false_start", "false_start" ], score["trials"].last(3).map { |item| item["outcome"] }
-    assert_equal %w[miss false_start false_start], score["trials"].last(3).map { |item| item["outcome"] }
   end
 
   test "handle_result drops unknown keys and does not trust client aggregates" do
