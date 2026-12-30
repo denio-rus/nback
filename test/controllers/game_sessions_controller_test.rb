@@ -66,7 +66,7 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     stored = session.reload.result
     assert_equal %w[format metrics trials], stored.keys.sort
-    assert_equal 1, stored["format"]
+    assert_equal 2, stored["format"]
     assert_equal ["incorrect"], stored["trials"].first(1).map { |trial| trial["outcome"] }
     assert_not stored.key?("evil")
     assert_not_nil session.played_at
