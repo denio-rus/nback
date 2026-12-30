@@ -14,6 +14,17 @@
     <%= t("games.nback.ui.press_start") %>
   </p>
 
+  <div data-games--nback-target="progress"
+       role="progressbar"
+       aria-label="<%= t("games.nback.ui.progress") %>"
+       aria-valuemin="0"
+       aria-valuemax="100"
+       aria-valuenow="0"
+       hidden
+       class="mb-8 h-2 w-full overflow-hidden rounded-full bg-surface-raised">
+    <div data-games--nback-target="progressFill" class="h-full w-0 rounded-full bg-accent transition-all"></div>
+  </div>
+
   <div class="flex justify-center mb-8">
     <div data-games--nback-target="stimulus"
          class="w-40 h-40 bg-surface-raised border border-line text-ink text-7xl flex items-center justify-center rounded-3xl font-bold transition-all">
@@ -39,13 +50,5 @@
 
   <div data-games--nback-target="serverResult" aria-live="polite"></div>
 
-  <%# Live in-play feedback only; the controller hides it when the game ends. %>
-  <%# The wrapper has no display utility, so the hidden attribute is not overridden. %>
-  <div data-games--nback-target="liveStats">
-    <div class="mt-8 flex justify-center gap-6 text-center text-sm text-ink-muted">
-      <div><%= t("games.nback.ui.hits") %>: <span data-games--nback-target="hits">0</span></div>
-      <div><%= t("games.nback.ui.misses") %>: <span data-games--nback-target="misses">0</span></div>
-      <div><%= t("games.nback.ui.false_alarms") %>: <span data-games--nback-target="falseAlarms">0</span></div>
-    </div>
-  </div>
+
 </div>
