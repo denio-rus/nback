@@ -11,6 +11,7 @@ ar:
         match: "تطابق"
         started: "بدأ الاختبار..."
         progress: "تقدم الاختبار"
+        progress: "تقدم الاختبار"
         hits: "إصابات"
         misses: "حالات فائتة"
         false_alarms: "إنذارات كاذبة"
