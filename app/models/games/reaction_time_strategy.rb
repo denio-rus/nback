@@ -92,7 +92,7 @@ class Games::ReactionTimeStrategy < Games::BaseStrategy
     Games::Stats.median(list.select { |trial| trial["outcome"] == "valid" }.map { |trial| trial["rt_ms"] })
   end
 
-  # Kept as the legacy single secondary scalar for existing session summaries.
+  # Secondary scalar retained for the session summary.
   def secondary_metric(result)
     list = trials(result)
     return if list.empty?
