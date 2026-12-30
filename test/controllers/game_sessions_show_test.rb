@@ -10,8 +10,8 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     @user = users(:one)
   end
 
-  def trial(rt_ms, correct: !rt_ms.nil?, **extra)
-    { "rt_ms" => rt_ms, "correct" => correct, "phase" => nil }.merge(extra.stringify_keys)
+  def trial(rt_ms, outcome: (rt_ms.nil? ? "miss" : "correct"), **extra)
+    { "rt_ms" => rt_ms, "outcome" => outcome, "phase" => nil }.merge(extra.stringify_keys)
   end
 
   def finished_session(trials: nil, result: nil, game: @game, user: @user, check_in: nil, played_at: Time.current, **metrics)
@@ -250,7 +250,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     test "page has no evaluative words in #{locale}" do
       sign_in_as(@user)
       Game.where(system_name: Games::Registry.system_names).find_each do |game|
-        trials = Array.new(30) { |i| trial(200 + i, correct: i % 4 != 0, phase: game.game_strategy.phases.first) }
+        trials = Array.new(30) { |i| trial(200 + i, outcome: (i % 4 != 0 ? "correct" : "incorrect"), phase: game.game_strategy.phases.first) }
         check_in = @user.check_ins.create!(sleep_hours: 5, day_phase: "night", flags: { "alcohol" => true })
         get game_session_path(finished_session(trials: trials, game: game, check_in: check_in), locale: locale)
 
