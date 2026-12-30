@@ -11,6 +11,7 @@ pt:
         match: "Combina"
         started: "O teste começou..."
         progress: "Progresso do teste"
+        progress: "Progresso do teste"
         hits: "Acertos"
         misses: "Alvos não detectados"
         false_alarms: "Falsos alarmes"
