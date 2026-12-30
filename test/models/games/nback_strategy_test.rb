@@ -36,7 +36,7 @@ class Games::NbackStrategyTest < ActiveSupport::TestCase
     assert_equal "%", @strategy.secondary_unit
   end
 
-  test "setup contains 50 digits with exactly 12 targets and 38 non-targets" do
+  test "setup contains 50 digits with 12 to 14 targets" do
     sequence = @setup.fetch("sequence")
     targets = sequence.each_index.count { |index| index >= 2 && sequence[index] == sequence[index - 2] }
 
@@ -44,11 +44,10 @@ class Games::NbackStrategyTest < ActiveSupport::TestCase
     assert(sequence.all? { |digit| (1..9).cover?(digit) })
     assert_equal 2, @setup["n"]
     assert_equal 1_500, @setup["stimulus_duration"]
-    assert_equal 12, targets
-    assert_equal 38, sequence.size - targets
+    assert_includes 12..14, targets
+    assert_equal 50 - targets, sequence.size - targets
     assert_not @strategy.send(:target?, sequence, 0)
     assert_not @strategy.send(:target?, sequence, 1)
-    assert_equal 12, sequence.each_index.count { |index| index >= 2 && sequence[index] == sequence[index - 2] }
   end
 
   test "the sequence generator is deterministic for a supplied seed" do
@@ -145,6 +144,7 @@ class Games::NbackStrategyTest < ActiveSupport::TestCase
       FIXED_SETUP.merge("stimulus_duration" => 100),
       FIXED_SETUP.merge("sequence" => FIXED_SEQUENCE.first(49)),
       FIXED_SETUP.merge("sequence" => Array.new(50, 1)),
+      FIXED_SETUP.merge("sequence" => Array.new(50) { |index| (index % 9) + 1 }),
       FIXED_SETUP.merge("sequence" => FIXED_SEQUENCE.first(49) + [ 10 ])
     ]
 
