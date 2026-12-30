@@ -2,7 +2,7 @@ en:
   games:
     nback:
       title: "N-Back"
-      description: "Respond only when the current digit matches the one shown two steps earlier. The task has 50 stimuli, including 12 targets."
+      description: "A 50-stimulus task. Respond only when the current digit matches the one shown two steps earlier."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Press Match only when the current digit is the same as the one shown two stimuli earlier. The first two stimuli cannot be targets."
@@ -10,6 +10,7 @@ en:
         start: "Start"
         match: "Match"
         started: "The test has started..."
+        progress: "Test progress"
         hits: "Hits"
         misses: "Misses"
         false_alarms: "False alarms"
