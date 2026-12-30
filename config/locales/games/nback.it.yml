@@ -2,7 +2,7 @@ it:
   games:
     nback:
       title: "N-Back"
-      description: "Rispondi solo quando la cifra attuale corrisponde a quella mostrata due passaggi prima. Il test contiene 50 stimoli, inclusi 12 obiettivi."
+      description: "Un'attività con 50 stimoli. Rispondi solo quando la cifra attuale corrisponde a quella mostrata due passaggi prima."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Premi Corrisponde solo quando la cifra attuale è uguale a quella mostrata due stimoli prima. I primi due stimoli non possono essere obiettivi."
@@ -10,6 +10,7 @@ it:
         start: "Inizia"
         match: "Corrisponde"
         started: "Il test è iniziato..."
+        progress: "Avanzamento del test"
         hits: "Risposte corrette"
         misses: "Risposte mancate"
         false_alarms: "Falsi allarmi"
