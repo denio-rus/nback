@@ -88,12 +88,12 @@ class Games::AdaptiveReactionTestStrategy < Games::BaseStrategy
   end
 
   def primary_metric(result)
-    Games::Stats.median(trials(result).select { |trial| trial["correct"] == true }.map { |trial| trial["rt_ms"] })
+    Games::Stats.median(trials(result).select { |trial| trial["outcome"] == "correct" }.map { |trial| trial["rt_ms"] })
   end
 
   def secondary_metric(result)
     list = trials(result)
-    list.count { |trial| trial["correct"] == false }.to_f if list.any?
+    list.count { |trial| trial["outcome"] != "correct" }.to_f if list.any?
   end
 
   private
@@ -118,7 +118,7 @@ class Games::AdaptiveReactionTestStrategy < Games::BaseStrategy
 
   def client_trial(phase, color)
     pressed = RULES.fetch(phase)[color]
-    { "rt_ms" => 350, "correct" => true, "phase" => phase, "shown" => color, "pressed" => pressed }
+    { "rt_ms" => 350, "phase" => phase, "shown" => color, "pressed" => pressed }
   end
 
   def valid_trial?(trial, phase, color)
