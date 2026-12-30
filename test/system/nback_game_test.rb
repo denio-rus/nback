@@ -85,6 +85,8 @@ class NbackGameTest < ApplicationSystemTestCase
 
     find("[data-games--nback-target='stimulus']", text: /\A[1-9]\z/, wait: 5)
     click_on "Match"
+    stimulus = find("[data-games--nback-target='stimulus']")
+    assert_includes stimulus["class"].split, "!bg-danger"
 
     controller = find("[data-controller='games--nback']", visible: true)
     page.execute_script(
