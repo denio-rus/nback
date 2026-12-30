@@ -6,7 +6,7 @@ class Games::BaseStrategy
   MAX_TRIALS = 500
   BASE_TRIAL_KEYS = %i[rt_ms outcome phase].freeze
   # Version of the stored result layout (result["trials"] with BASE_TRIAL_KEYS).
-  FORMAT = 1
+  FORMAT = 2
 
   # --- Required metadata and hooks (subclasses must implement) ---
 
