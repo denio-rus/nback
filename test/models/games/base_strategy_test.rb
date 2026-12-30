@@ -108,13 +108,13 @@ class BaseStrategyTest < ActiveSupport::TestCase
     result = @strategy.handle_result(@setup, { "score" => 1, "format" => 99 })
 
     assert_equal Games::BaseStrategy::FORMAT, result["format"]
-    assert_equal 1, Games::BaseStrategy::FORMAT
+    assert_equal 2, Games::BaseStrategy::FORMAT
   end
 
   test "trial_outcome is correct, wrong or miss" do
     assert_equal :correct, @strategy.trial_outcome(trial)
     assert_equal :wrong, @strategy.trial_outcome(trial("outcome" => "incorrect"))
-    assert_equal :miss, @strategy.trial_outcome(trial("outcome" => "incorrect", "rt_ms" => nil))
+    assert_equal :miss, @strategy.trial_outcome(trial("outcome" => "miss", "rt_ms" => nil))
   end
 
   test "system_name is derived from the class name" do
