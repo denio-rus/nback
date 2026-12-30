@@ -11,6 +11,7 @@ fr:
         match: "Correspond"
         started: "Le test a commencé..."
         progress: "Progression du test"
+        progress: "Progression du test"
         hits: "Détections"
         misses: "Omissions"
         false_alarms: "Fausses alarmes"
