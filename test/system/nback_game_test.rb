@@ -118,6 +118,7 @@ class NbackGameTest < ApplicationSystemTestCase
     click_on "Start"
     assert_selector "[role='progressbar']"
     assert_equal "0", find("[role='progressbar']")["aria-valuenow"]
+    assert_selector "[role='progressbar'][aria-valuenow='2']", wait: 5
     controller = find("[data-controller='games--nback']", visible: true)
     page.execute_script(
       "arguments[0].setAttribute(arguments[1], arguments[2])",
