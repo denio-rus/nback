@@ -11,6 +11,7 @@ zh:
         match: "匹配"
         started: "测试已开始……"
         progress: "测试进度"
+        progress: "测试进度"
         hits: "命中"
         misses: "漏报"
         false_alarms: "误报"
