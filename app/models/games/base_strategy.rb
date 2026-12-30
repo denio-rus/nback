@@ -4,7 +4,7 @@ class Games::BaseStrategy
   class InvalidResult < StandardError; end
 
   MAX_TRIALS = 500
-  BASE_TRIAL_KEYS = %i[rt_ms correct phase].freeze
+  BASE_TRIAL_KEYS = %i[rt_ms outcome phase].freeze
   # Version of the stored result layout (result["trials"] with BASE_TRIAL_KEYS).
   FORMAT = 1
 
@@ -56,13 +56,15 @@ class Games::BaseStrategy
   # (the cost of switching the rule), or nil when the game has no such pair.
   def switch_cost_phases = nil
 
-  # How one trial shows on the strip: :correct, :wrong (answered, but not right)
-  # or :miss (no answer). The default reads the base keys; a game whose trials
-  # carry no time overrides it.
+  # Map strategy-specific outcomes to the shared trial-strip categories.
   def trial_outcome(trial)
-    return :correct if trial["correct"] == true
-
-    trial["rt_ms"].nil? ? :miss : :wrong
+    case trial["outcome"]
+    when "correct", "hit", "correct_rejection", "valid" then :correct
+    when "miss" then :miss
+    when "incorrect", "false_alarm", "false_start" then :wrong
+    else
+      raise ArgumentError, "unknown trial outcome: #{trial["outcome"].inspect}"
+    end
   end
 
   def primary_metric(_result) = nil
