@@ -16,7 +16,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
   def finished_session(trials: nil, result: nil, game: @game, user: @user, check_in: nil, played_at: Time.current, **metrics)
     strategy = game.game_strategy
-    result ||= trials ? { "format" => 1, "trials" => trials } : { "format" => 1 }
+    result ||= trials ? { "format" => 2, "trials" => trials } : { "format" => 2 }
     metrics = { metric: strategy.primary_metric(result), metric_secondary: strategy.secondary_metric(result) } if metrics.empty?
     GameSession.create!(game: game, user: user, check_in: check_in, setup_game: strategy.setup_game,
                         result: result, played_at: played_at, **metrics)
@@ -38,11 +38,11 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
   test "new Reaction Time result shows misses and false starts separately" do
     sign_in_as(@user)
     result = {
-      "format" => 1,
-      "trials" => Array.new(17) { { "outcome" => "valid", "rt_ms" => 255, "correct" => true } } +
-        [ { "outcome" => "miss", "rt_ms" => nil, "correct" => false },
-          { "outcome" => "false_start", "rt_ms" => nil, "correct" => false },
-          { "outcome" => "valid", "rt_ms" => 255, "correct" => true } ],
+      "format" => 2,
+      "trials" => Array.new(17) { { "outcome" => "valid", "rt_ms" => 255, "outcome" => "valid" } } +
+        [ { "outcome" => "miss", "rt_ms" => nil, "outcome" => "miss" },
+          { "outcome" => "false_start", "rt_ms" => nil, "outcome" => "miss" },
+          { "outcome" => "valid", "rt_ms" => 255, "outcome" => "valid" } ],
       "misses" => 1,
       "false_starts" => 1
     }
@@ -156,7 +156,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
   test "legacy Reaction Time trials remain visible" do
     sign_in_as(@user)
-    get game_session_path(finished_session(trials: [ trial(300), trial(400, correct: false), trial(nil) ]))
+    get game_session_path(finished_session(trials: [ trial(300), trial(400, outcome: "incorrect"), trial(nil) ]))
 
     assert_equal "300 ms (errors: 1)", metric_text
     assert_equal %w[correct wrong miss], css_select("[data-trial]").map { |node| node["data-trial"] }
@@ -175,7 +175,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
 
   test "strip uses a circle for right, a square for wrong and a dash for a miss" do
     sign_in_as(@user)
-    get game_session_path(finished_session(trials: [ trial(300), trial(400, correct: false), trial(nil) ]))
+    get game_session_path(finished_session(trials: [ trial(300), trial(400, outcome: "incorrect"), trial(nil) ]))
 
     assert_equal %w[correct wrong miss], css_select("[data-trial]").map { |node| node["data-trial"] }
     assert_select "[data-trial=correct] circle.fill-success", 1
