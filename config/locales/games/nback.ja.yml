@@ -11,7 +11,6 @@ ja:
         match: "一致"
         started: "テストを開始しました..."
         progress: "テストの進行状況"
-        progress: "テストの進行状況"
         hits: "正解"
         misses: "見逃し"
         false_alarms: "誤反応"
