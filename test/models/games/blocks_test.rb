@@ -68,7 +68,7 @@ class Games::BlocksTest < ActiveSupport::TestCase
   end
 
   test "error_rate counts wrong answers including ones without rt" do
-    trials = [ trial, trial, trial(rt_ms: nil, correct: false), trial(rt_ms: 500, outcome: "incorrect") ]
+    trials = [ trial, trial, trial(rt_ms: nil, outcome: "incorrect"), trial(rt_ms: 500, outcome: "incorrect") ]
     blocks = Games::Blocks.call(trials, phases: [ nil ])
 
     assert_equal 0.5, blocks.first.error_rate
