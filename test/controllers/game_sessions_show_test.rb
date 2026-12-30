@@ -42,7 +42,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
       "trials" => Array.new(17) { { "outcome" => "valid", "rt_ms" => 255 } } +
         [ { "outcome" => "miss", "rt_ms" => nil },
           { "outcome" => "false_start", "rt_ms" => nil },
-          { "outcome" => "valid", "rt_ms" => 255, "outcome" => "valid" } ],
+          { "outcome" => "valid", "rt_ms" => 255 } ],
       "misses" => 1,
       "false_starts" => 1
     }
@@ -154,7 +154,7 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     assert_select "[data-trial]", 9
   end
 
-  test "legacy Reaction Time trials remain visible" do
+  test "semantic Reaction Time outcomes remain visible" do
     sign_in_as(@user)
     get game_session_path(finished_session(trials: [ trial(300), trial(400, outcome: "incorrect"), trial(nil) ]))
 
