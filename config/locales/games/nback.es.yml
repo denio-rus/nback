@@ -11,7 +11,6 @@ es:
         match: "Coincide"
         started: "La prueba ha comenzado..."
         progress: "Progreso de la prueba"
-        progress: "Progreso de la prueba"
         hits: "Aciertos"
         misses: "Omisiones"
         false_alarms: "Falsas alarmas"
