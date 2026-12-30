@@ -40,13 +40,14 @@ class Games::NbackStrategy < Games::BaseStrategy
   def score(setup, payload)
     scored_trials = payload["trials"].each_with_index.map do |trial, index|
       target = target?(setup["sequence"], index)
+      outcome = if target
+        trial["pressed"] ? "hit" : "miss"
+      else
+        trial["pressed"] ? "false_alarm" : "correct_rejection"
+      end
       {
         "rt_ms" => nil,
-        "outcome" => if target
-          trial["pressed"] ? "hit" : "miss"
-        else
-          trial["pressed"] ? "false_alarm" : "correct_rejection"
-        end,
+        "outcome" => outcome,
         "phase" => nil,
         "pressed" => trial["pressed"],
         "target" => target
