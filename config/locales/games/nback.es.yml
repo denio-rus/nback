@@ -2,7 +2,7 @@ es:
   games:
     nback:
       title: "N-Back"
-      description: "Responde solo cuando el dígito actual coincide con el que apareció dos pasos antes. La tarea incluye 50 estímulos, 12 de ellos objetivos."
+      description: "Una tarea de 50 estímulos. Responde solo cuando el dígito actual coincide con el que apareció dos pasos antes."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Pulsa Coincide solo cuando el dígito actual sea igual al que apareció dos estímulos antes. Los dos primeros estímulos no pueden ser objetivos."
@@ -10,6 +10,7 @@ es:
         start: "Empezar"
         match: "Coincide"
         started: "La prueba ha comenzado..."
+        progress: "Progreso de la prueba"
         hits: "Aciertos"
         misses: "Omisiones"
         false_alarms: "Falsas alarmas"
