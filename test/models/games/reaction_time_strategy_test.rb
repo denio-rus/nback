@@ -111,12 +111,12 @@ class Games::ReactionTimeStrategyTest < ActiveSupport::TestCase
   end
 
   test "analytics series reads semantic trial outcomes" do
-    legacy = { "trials" => [
+    result = { "trials" => [
       { "outcome" => "valid", "rt_ms" => 280 },
       { "outcome" => "miss", "rt_ms" => nil },
       { "outcome" => "false_start", "rt_ms" => nil }
     ] }
-    series = @strategy.analytics_series(legacy).index_by { |item| item[:metric] }
+    series = @strategy.analytics_series(result).index_by { |item| item[:metric] }
 
     assert_equal [ { x: 1, value: 280 } ], series.fetch("reaction_time")[:measurements]
     assert_equal [ { x: 2, value: 1 } ], series.fetch("misses")[:measurements]
