@@ -11,6 +11,7 @@ de:
         match: "Treffer"
         started: "Der Test hat begonnen ..."
         progress: "Testfortschritt"
+        progress: "Testfortschritt"
         hits: "Treffer"
         misses: "Verpasste Treffer"
         false_alarms: "Falsche Alarme"
