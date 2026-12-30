@@ -253,7 +253,7 @@ class Games::StroopTestStrategy < Games::BaseStrategy
       {
         "trials" => group.size,
         "correct_responses" => correct.size,
-        "incorrect_responses" => group.count { |trial| !trial["answer"].nil? && !trial["correct"] },
+        "incorrect_responses" => group.count { |trial| !trial["answer"].nil? && trial["outcome"] == "incorrect" },
         "errors" => group.size - correct.size,
         "omissions" => group.count { |trial| trial["answer"].nil? },
         "accuracy" => group.empty? ? nil : correct.size.fdiv(group.size) * 100,
