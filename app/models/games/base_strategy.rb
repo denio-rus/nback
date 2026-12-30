@@ -4,7 +4,7 @@ class Games::BaseStrategy
   class InvalidResult < StandardError; end
 
   MAX_TRIALS = 500
-  BASE_TRIAL_KEYS = %i[rt_ms outcome phase].freeze
+  BASE_TRIAL_KEYS = %i[rt_ms phase].freeze
   # Version of the stored result layout (result["trials"] with BASE_TRIAL_KEYS).
   FORMAT = 2
 
@@ -34,7 +34,7 @@ class Games::BaseStrategy
   # Slug of an article describing the test, if any.
   def article_slug = nil
 
-  # Game-specific keys allowed inside each trial, besides BASE_TRIAL_KEYS.
+  # Game-specific client input keys allowed inside each trial, besides BASE_TRIAL_KEYS.
   def extra_trial_keys = []
 
   # Ordered list of game parts (rules or levels); empty when there are none.
