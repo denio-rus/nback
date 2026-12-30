@@ -2,7 +2,6 @@
      data-games--nback-submit-url-value="<%= submit_result_game_game_session_path(@game, @game_session) %>"
      data-games--nback-messages-value="<%= t("games.nback.ui").to_json %>"
      data-games--nback-completion-message-value="<%= t(Current.user ? "games.completion.registered" : "games.completion.anonymous") %>"
-     data-games--nback-n-value="<%= @game_session.setup_game["n"] %>"
      data-games--nback-stimulus-duration-value="<%= @game_session.setup_game["stimulus_duration"] %>"
      data-games--nback-sequence-value="<%= @game_session.setup_game["sequence"].to_json %>">
 
@@ -47,7 +46,6 @@
       <%= t("games.nback.ui.match") %>
     </button>
   </div>
-
   <div data-games--nback-target="serverResult" aria-live="polite"></div>
 
 
