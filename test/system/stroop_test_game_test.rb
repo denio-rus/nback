@@ -81,7 +81,7 @@ class StroopTestGameTest < ApplicationSystemTestCase
 
     result = session.result
     assert_equal 80, result["trials"].size
-    assert(result["trials"].all? { |trial| trial["answer"].nil? && trial["rt_ms"].nil? && trial["correct"] == false })
+    assert(result["trials"].all? { |trial| trial["answer"].nil? && trial["rt_ms"].nil? && trial["outcome"] == "miss" })
     assert(result["trials"].all? { |trial| %w[congruent incongruent neutral].include?(trial["condition"]) })
     assert_equal({ "congruent" => 30, "incongruent" => 30, "neutral" => 20 },
       result["trials"].map { |trial| trial["condition"] }.tally)
