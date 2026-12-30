@@ -77,10 +77,12 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
     submit(session, valid_result(session))
 
     assert_in_delta 100.0, session.reload.metric, 0.01
-    non_target_trials = session.setup_game["sequence"].size - session.setup_game["sequence"].each_index.count do |index|
-      index >= session.setup_game["n"] &&
-        session.setup_game["sequence"][index] == session.setup_game["sequence"][index - session.setup_game["n"]]
+    sequence = session.setup_game["sequence"]
+    n = session.setup_game["n"]
+    target_trials = sequence.each_index.count do |index|
+      index >= n && sequence[index] == sequence[index - n]
     end
+    non_target_trials = sequence.size - target_trials
     assert_in_delta (1.0 / non_target_trials * 100).round(1), session.metric_secondary, 0.01
   end
 
