@@ -95,7 +95,7 @@ class Games::StroopTestStrategyTest < ActiveSupport::TestCase
   test "server derives condition, stimulus and correctness from stored setup" do
     raw = @payload.deep_dup
     raw["trials"][0]["answer"] = "red"
-    raw["trials"][0]["answer"] = "red"
+    raw["trials"][0]["outcome"] = "incorrect"
     raw["trials"][0]["condition"] = "neutral"
     result = @strategy.handle_result(@setup, raw)
     stimulus = @setup["sequence"][0]
