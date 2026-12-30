@@ -2,7 +2,7 @@ id:
   games:
     nback:
       title: "N-Back"
-      description: "Respons hanya ketika angka saat ini sama dengan angka yang ditampilkan dua langkah sebelumnya. Tes terdiri dari 50 stimulus, termasuk 12 target."
+      description: "Tugas ini terdiri dari 50 stimulus. Respons hanya ketika angka saat ini sama dengan angka yang ditampilkan dua langkah sebelumnya."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Tekan Cocok hanya jika angka saat ini sama dengan angka yang ditampilkan dua stimulus sebelumnya. Dua stimulus pertama tidak mungkin menjadi target."
@@ -10,6 +10,7 @@ id:
         start: "Mulai"
         match: "Cocok"
         started: "Tes dimulai..."
+        progress: "Progres tes"
         hits: "Jawaban tepat"
         misses: "Target terlewat"
         false_alarms: "Alarm palsu"

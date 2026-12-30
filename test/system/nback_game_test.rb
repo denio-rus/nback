@@ -46,8 +46,8 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_text "Первые два стимула не могут быть целевыми"
     assert_button "Начать"
     assert_no_button "Совпадает"
-    assert_text "Попадания"
-    assert_text "Ложные срабатывания"
+    assert_no_text "Попадания"
+    assert_no_text "Ложные срабатывания"
   end
 
   test "a full play-through stores 50 trials and server-derived metrics" do
@@ -65,9 +65,9 @@ class NbackGameTest < ApplicationSystemTestCase
     result = session.result
     assert_equal 50, result["trials"].size
     assert(result["trials"].all? { |trial| [ true, false ].include?(trial["pressed"]) })
-    assert_equal 12, result["metrics"]["target_trials"]
-    assert_equal 38, result["metrics"]["non_target_trials"]
-    assert_equal 12, result["metrics"]["misses"]
+    assert_includes 12..14, result["metrics"]["target_trials"]
+    assert_equal 50 - result["metrics"]["target_trials"], result["metrics"]["non_target_trials"]
+    assert_equal result["metrics"]["target_trials"], result["metrics"]["misses"]
     assert_equal 0, result["metrics"]["hits"]
     assert_equal 0, result["metrics"]["false_alarms"]
     assert_equal 0.0, result["metrics"]["hit_rate"]
@@ -85,6 +85,8 @@ class NbackGameTest < ApplicationSystemTestCase
 
     find("[data-games--nback-target='stimulus']", text: /\A[1-9]\z/, wait: 5)
     click_on "Match"
+    stimulus = find("[data-games--nback-target='stimulus']")
+    assert_includes stimulus["class"].split, "!bg-danger"
 
     controller = find("[data-controller='games--nback']", visible: true)
     page.execute_script(
@@ -108,17 +110,30 @@ class NbackGameTest < ApplicationSystemTestCase
     click_on "Start"
   end
 
-  test "the server-rendered result replaces the live counters when the game ends" do
+  test "the test shows neutral progress without live scoring feedback" do
     start_game(:en)
-    set_stimulus_duration(10)
-    assert_selector "[data-games--nback-target='liveStats']"
-    play_to_the_end
+    set_stimulus_duration(1_000)
+    assert_no_selector "[role='progressbar']"
+    assert_no_text "Hits:"
+    assert_no_text "Misses:"
+    assert_no_text "False alarms:"
+    click_on "Start"
+    assert_selector "[role='progressbar']"
+    assert_equal "0", find("[role='progressbar']")["aria-valuenow"]
+    assert_selector "[role='progressbar'][aria-valuenow='2']", wait: 5
+    controller = find("[data-controller='games--nback']", visible: true)
+    page.execute_script(
+      "arguments[0].setAttribute(arguments[1], arguments[2])",
+      controller,
+      "data-games--nback-stimulus-duration-value",
+      "10"
+    )
 
     assert_selector "[data-games--nback-target='serverResult'] [data-nback-results]", wait: 30
     assert_selector "[data-games--nback-target='serverResult'] [data-metric]"
     assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
     assert_no_match(/\d/, status_text)
-    assert_no_selector "[data-games--nback-target='liveStats']"
+    assert_no_selector "[role='progressbar']"
     assert_no_text "Hits:"
     assert_link I18n.t("game_sessions.result.repeat", locale: :en), href: game_game_sessions_path(game_id: @game, locale: :en)
     assert_link I18n.t("game_sessions.result.back_to_games", locale: :en), href: games_path(locale: :en)
@@ -137,13 +152,12 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_selector "[data-games--nback-target='serverResult'] [data-stub-result]", exact_text: "SERVER", wait: 30
     assert_no_selector "[data-nback-results]"
     assert_equal I18n.t("games.completion.anonymous", locale: :en), status_text
-    assert_no_selector "[data-games--nback-target='liveStats']"
+    assert_no_selector "[role='progressbar']"
   end
 
   test "a failed submission shows an unconfirmed message and no result" do
     start_game(:en)
     set_stimulus_duration(10)
-    assert_selector "[data-games--nback-target='liveStats']"
     controller = find("[data-controller='games--nback']", visible: true)
     page.execute_script(
       "arguments[0].setAttribute(arguments[1], arguments[2])",
@@ -156,7 +170,7 @@ class NbackGameTest < ApplicationSystemTestCase
     assert_text I18n.t("games.nback.ui.submission_failed", locale: :en), wait: 30
     assert_no_selector "[data-nback-results]"
     assert_no_selector "[data-metric]"
-    assert_no_selector "[data-games--nback-target='liveStats']"
+    assert_no_selector "[role='progressbar']"
     assert_no_text "Test complete."
     assert_no_selector "[data-result-action]"
   end

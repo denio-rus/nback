@@ -2,14 +2,14 @@ import { Controller } from "@hotwired/stimulus"
 import { t, createTimers, submitResult, resultHtml } from "controllers/games/base"
 
 export default class extends Controller {
-  static targets = ["stimulus", "status", "startBtn", "matchBtn", "hits", "misses", "falseAlarms", "liveStats", "serverResult"]
+  static targets = ["stimulus", "status", "startBtn", "matchBtn", "progress", "progressFill", "serverResult"]
   static values = {
     submitUrl: String,
     messages: Object,
     completionMessage: String,
-    n: Number,
     stimulusDuration: Number,
-    sequence: Array
+    sequence: Array,
+    n: Number
   }
 
   connect() {
@@ -25,21 +25,21 @@ export default class extends Controller {
 
   resetGame() {
     this.currentIndex = 0
-    this.hitCount = 0
-    this.missCount = 0
-    this.falseAlarmCount = 0
     this.trials = []
     this.isGameActive = false
     this.isTrialActive = false
     this.hasAnswered = false
     this.expectedMatch = false
+    if (this.feedbackTimer) this.timers.clear(this.feedbackTimer)
+    this.feedbackTimer = null
+    this.stimulusTarget.classList.remove("!bg-success", "!bg-danger")
     this.startBtnTarget.hidden = false
     this.startBtnTarget.disabled = false
     this.matchBtnTarget.hidden = true
     this.matchBtnTarget.disabled = true
-    this.liveStatsTarget.hidden = false
+    this.progressTarget.hidden = true
+    this.updateProgress(0)
     this.serverResultTarget.innerHTML = ""
-    this.updateStats()
   }
 
   start() {
@@ -48,6 +48,7 @@ export default class extends Controller {
     this.startBtnTarget.hidden = true
     this.matchBtnTarget.hidden = false
     this.matchBtnTarget.disabled = true
+    this.progressTarget.hidden = false
     this.statusTarget.textContent = this.message("started")
     this.timers.set(() => this.showNextStimulus(), 1200)
   }
@@ -59,9 +60,12 @@ export default class extends Controller {
     }
 
     this.hasAnswered = false
+    if (this.feedbackTimer) this.timers.clear(this.feedbackTimer)
+    this.feedbackTimer = null
+    this.stimulusTarget.classList.remove("!bg-success", "!bg-danger")
     const current = this.sequenceValue[this.currentIndex]
-    const previous = this.sequenceValue[this.currentIndex - this.nValue]
-    this.expectedMatch = this.currentIndex >= this.nValue && current === previous
+    this.expectedMatch = this.currentIndex >= this.nValue &&
+      current === this.sequenceValue[this.currentIndex - this.nValue]
     this.isTrialActive = true
     this.matchBtnTarget.disabled = false
 
@@ -73,10 +77,11 @@ export default class extends Controller {
     this.timers.set(() => {
       this.isTrialActive = false
       this.matchBtnTarget.disabled = true
-      this.checkIfMissed()
+      this.recordTrial()
       this.stimulusTarget.textContent = "?"
       this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-accent")
       this.currentIndex++
+      this.updateProgress(this.currentIndex)
       this.showNextStimulus()
     }, this.stimulusDurationValue)
   }
@@ -85,34 +90,21 @@ export default class extends Controller {
     this.trials.push({ pressed: this.hasAnswered })
   }
 
-  checkIfMissed() {
-    if (!this.hasAnswered && this.expectedMatch) {
-      this.missCount++
-      this.flash("!bg-danger")
-    }
-
-    this.recordTrial()
-    this.updateStats()
-  }
-
   match() {
     if (!this.isGameActive || !this.isTrialActive || this.hasAnswered) return
 
     this.hasAnswered = true
-    if (this.expectedMatch) {
-      this.hitCount++
-      this.flash("!bg-success")
-    } else {
-      this.falseAlarmCount++
-      this.flash("!bg-danger")
-    }
-
-    this.updateStats()
+    this.flash(this.expectedMatch ? "!bg-success" : "!bg-danger")
   }
 
   flash(colorClass) {
+    this.stimulusTarget.classList.remove("!bg-success", "!bg-danger")
     this.stimulusTarget.classList.add(colorClass)
-    this.timers.set(() => this.stimulusTarget.classList.remove(colorClass), 300)
+    if (this.feedbackTimer) this.timers.clear(this.feedbackTimer)
+    this.feedbackTimer = this.timers.set(() => {
+      this.stimulusTarget.classList.remove(colorClass)
+      this.feedbackTimer = null
+    }, 300)
   }
 
   finish() {
@@ -121,16 +113,15 @@ export default class extends Controller {
     this.startBtnTarget.hidden = true
     this.matchBtnTarget.hidden = true
     this.matchBtnTarget.disabled = true
-    // Live counters are in-play feedback only; the server result is the final figure.
-    this.liveStatsTarget.hidden = true
+    this.progressTarget.hidden = true
     this.statusTarget.textContent = this.message("saving")
     this.saveResults()
   }
 
-  updateStats() {
-    this.hitsTarget.textContent = this.hitCount
-    this.missesTarget.textContent = this.missCount
-    this.falseAlarmsTarget.textContent = this.falseAlarmCount
+  updateProgress(completed) {
+    const percentage = Math.round((completed / this.sequenceValue.length) * 100)
+    this.progressFillTarget.style.width = `${percentage}%`
+    this.progressTarget.setAttribute("aria-valuenow", percentage)
   }
 
   // The server validates every response against the sequence stored for this session.

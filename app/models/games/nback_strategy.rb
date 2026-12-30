@@ -2,7 +2,7 @@
 class Games::NbackStrategy < Games::BaseStrategy
   N = 2
   STEPS = 50
-  TARGET_COUNT = 12
+  TARGET_COUNT_RANGE = (12..14).freeze
   DIGITS = (1..9).to_a.freeze
   STIMULUS_DURATION_MS = 1_500
 
@@ -81,7 +81,8 @@ class Games::NbackStrategy < Games::BaseStrategy
   private
 
   def build_sequence(random)
-    target_positions = (N...STEPS).to_a.sample(TARGET_COUNT, random: random)
+    target_count = random.rand(TARGET_COUNT_RANGE)
+    target_positions = (N...STEPS).to_a.sample(target_count, random: random)
     sequence = []
 
     STEPS.times do |index|
@@ -105,7 +106,7 @@ class Games::NbackStrategy < Games::BaseStrategy
     return false unless sequence.is_a?(Array) && sequence.size == STEPS
     return false unless sequence.all? { |digit| digit.is_a?(Integer) && DIGITS.include?(digit) }
 
-    sequence.each_index.count { |index| target?(sequence, index) } == TARGET_COUNT
+    TARGET_COUNT_RANGE.cover?(sequence.each_index.count { |index| target?(sequence, index) })
   end
 
   def target?(sequence, index)

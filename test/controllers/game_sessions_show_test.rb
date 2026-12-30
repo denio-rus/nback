@@ -71,9 +71,11 @@ class GameSessionsShowTest < ActionDispatch::IntegrationTest
     assert_select "[data-block]", 0
     assert_includes response.body, "Hit rate"
     assert_includes response.body, "False-alarm rate"
-    assert_includes response.body, "(0/12)"
-    assert_includes response.body, "(0/38)"
-    assert_includes response.body, "Rates use 12 target trials and 38 non-target trials"
+    targets = result.dig("metrics", "target_trials")
+    non_targets = result.dig("metrics", "non_target_trials")
+    assert_includes response.body, "(0/#{targets})"
+    assert_includes response.body, "(0/#{non_targets})"
+    assert_includes response.body, "Rates use #{targets} target trials and #{non_targets} non-target trials"
   end
 
   test "Stroop session shows condition metrics and contrasts" do

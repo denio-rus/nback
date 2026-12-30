@@ -2,7 +2,7 @@ pl:
   games:
     nback:
       title: "N-Back"
-      description: "Odpowiadaj tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa kroki wcześniej. Test obejmuje 50 bodźców, w tym 12 celów."
+      description: "Zadanie obejmuje 50 bodźców. Odpowiadaj tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa kroki wcześniej."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Naciśnij przycisk „Pasuje” tylko wtedy, gdy bieżąca cyfra jest taka sama jak cyfra pokazana dwa bodźce wcześniej. Dwa pierwsze bodźce nie mogą być celami."
@@ -10,6 +10,7 @@ pl:
         start: "Start"
         match: "Pasuje"
         started: "Test się rozpoczął..."
+        progress: "Postęp testu"
         hits: "Trafienia"
         misses: "Pominięcia"
         false_alarms: "Fałszywe alarmy"

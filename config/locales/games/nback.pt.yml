@@ -2,7 +2,7 @@ pt:
   games:
     nback:
       title: "N-Back"
-      description: "Responda apenas quando o número atual for igual ao mostrado duas posições antes. A tarefa tem 50 estímulos, incluindo 12 alvos."
+      description: "Uma tarefa com 50 estímulos. Responda apenas quando o número atual for igual ao mostrado duas posições antes."
       ui:
         title: "N-Back (N=%{n})"
         instructions: "Pressione Combina apenas quando o número atual for igual ao mostrado dois estímulos antes. Os dois primeiros estímulos não podem ser alvos."
@@ -10,6 +10,7 @@ pt:
         start: "Começar"
         match: "Combina"
         started: "O teste começou..."
+        progress: "Progresso do teste"
         hits: "Acertos"
         misses: "Alvos não detectados"
         false_alarms: "Falsos alarmes"
