@@ -2,7 +2,7 @@ zh:
   games:
     nback:
       title: "N-Back 测试"
-      description: "仅当当前数字与前两步显示的数字相同时作出反应。测试包含 50 个刺激，其中有 12 个目标。"
+      description: "这项任务包含 50 个刺激。仅当当前数字与前两步显示的数字相同时作出反应。"
       ui:
         title: "N-Back（N=%{n}）"
         instructions: "仅当当前数字与前两个刺激中显示的数字相同时，点击“匹配”。前两个刺激不会是目标。"
@@ -10,6 +10,7 @@ zh:
         start: "开始"
         match: "匹配"
         started: "测试已开始……"
+        progress: "测试进度"
         hits: "命中"
         misses: "漏报"
         false_alarms: "误报"
