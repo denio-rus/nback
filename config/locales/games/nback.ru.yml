@@ -11,7 +11,6 @@ ru:
         match: "Совпадает"
         started: "Тест начался..."
         progress: "Ход теста"
-        progress: "Ход теста"
         hits: "Попадания"
         misses: "Пропуски"
         false_alarms: "Ложные срабатывания"
