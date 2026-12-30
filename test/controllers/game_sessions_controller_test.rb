@@ -101,7 +101,10 @@ class GameSessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :conflict
     kept = session.reload.result
-    expected_hits = session.setup_game["sequence"].each_index.count { |index| index >= session.setup_game["n"] && session.setup_game["sequence"][index] == session.setup_game["sequence"][index - session.setup_game["n"]] }
+    expected_hits = session.setup_game["sequence"].each_index.count do |index|
+      index >= session.setup_game["n"] &&
+        session.setup_game["sequence"][index] == session.setup_game["sequence"][index - session.setup_game["n"]]
+    end
     assert_equal expected_hits, kept["trials"].count { |trial| trial["outcome"] == "hit" }
     assert_equal 100.0, kept.dig("metrics", "hit_rate")
     assert_equal 1, kept.dig("metrics", "false_alarms")
