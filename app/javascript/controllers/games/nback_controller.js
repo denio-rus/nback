@@ -8,7 +8,8 @@ export default class extends Controller {
     messages: Object,
     completionMessage: String,
     stimulusDuration: Number,
-    sequence: Array
+    sequence: Array,
+    n: Number
   }
 
   connect() {
@@ -28,6 +29,7 @@ export default class extends Controller {
     this.isGameActive = false
     this.isTrialActive = false
     this.hasAnswered = false
+    this.expectedMatch = false
     this.startBtnTarget.hidden = false
     this.startBtnTarget.disabled = false
     this.matchBtnTarget.hidden = true
@@ -55,7 +57,10 @@ export default class extends Controller {
     }
 
     this.hasAnswered = false
+    this.stimulusTarget.classList.remove("!bg-success", "!bg-danger")
     const current = this.sequenceValue[this.currentIndex]
+    this.expectedMatch = this.currentIndex >= this.nValue &&
+      current === this.sequenceValue[this.currentIndex - this.nValue]
     this.isTrialActive = true
     this.matchBtnTarget.disabled = false
 
@@ -67,6 +72,7 @@ export default class extends Controller {
     this.timers.set(() => {
       this.isTrialActive = false
       this.matchBtnTarget.disabled = true
+      if (this.expectedMatch && !this.hasAnswered) this.flash("!bg-danger")
       this.recordTrial()
       this.stimulusTarget.textContent = "?"
       this.stimulusTarget.classList.remove("scale-110", "ring-4", "ring-accent")
@@ -84,6 +90,13 @@ export default class extends Controller {
     if (!this.isGameActive || !this.isTrialActive || this.hasAnswered) return
 
     this.hasAnswered = true
+    this.flash(this.expectedMatch ? "!bg-success" : "!bg-danger")
+  }
+
+  flash(colorClass) {
+    this.stimulusTarget.classList.remove("!bg-success", "!bg-danger")
+    this.stimulusTarget.classList.add(colorClass)
+    this.timers.set(() => this.stimulusTarget.classList.remove(colorClass), 300)
   }
 
   finish() {
