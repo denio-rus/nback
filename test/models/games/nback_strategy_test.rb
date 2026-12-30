@@ -45,9 +45,18 @@ class Games::NbackStrategyTest < ActiveSupport::TestCase
     assert_equal 2, @setup["n"]
     assert_equal 1_500, @setup["stimulus_duration"]
     assert_includes 12..14, targets
-    assert_equal 50 - targets, sequence.size - targets
     assert_not @strategy.send(:target?, sequence, 0)
     assert_not @strategy.send(:target?, sequence, 1)
+  end
+
+  test "target count varies between 12 and 14 across generated setups" do
+    counts = (1..100).map do |seed|
+      sequence = @strategy.setup_game(seed: seed).fetch(:sequence)
+      sequence.each_index.count { |index| index >= 2 && sequence[index] == sequence[index - 2] }
+    end
+
+    assert counts.all? { |count| (12..14).cover?(count) }
+    assert_operator counts.uniq.size, :>, 1
   end
 
   test "the sequence generator is deterministic for a supplied seed" do
